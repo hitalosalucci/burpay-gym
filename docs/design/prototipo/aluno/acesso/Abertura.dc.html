@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Abertura do box</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}a{color:var(--on-accent)}</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--accent);color:var(--on-accent);font-family:Barlow, sans-serif;padding:48px 24px 32px;display:flex;flex-direction:column;position:relative;overflow:hidden">
+
+<div aria-hidden="true" style="position:absolute;right:-60px;top:120px;width:260px;height:260px;box-sizing:border-box;border:28px solid var(--on-accent);border-radius:{{ring}};opacity:0.08"></div>
+<div aria-hidden="true" style="position:absolute;right:20px;top:200px;width:100px;height:100px;box-sizing:border-box;border:20px solid var(--on-accent);border-radius:{{ring}};opacity:0.08"></div>
+
+<a href="Entrar.dc.html" aria-label="Entrar" style="position:absolute;inset:0;z-index:3"></a>
+<span style="font-size:13px;font-weight:600;letter-spacing:1px">{{brand.UNIT}} · {{brand.CITY}}</span>
+
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;position:relative">
+<div aria-hidden="true" style="width:112px;height:112px;background:var(--on-accent);color:var(--accent);border-radius:var(--r-card);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:60px;letter-spacing:-1px">{{brand.mono}}</div>
+<h1 style="margin:0;font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:104px;line-height:0.84;letter-spacing:-1px">{{brand.L1}}<br>{{brand.L2}}</h1>
+<p style="margin:0;font-size:19px;font-weight:600">{{brand.slogan}}</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:18px;position:relative">
+<div role="progressbar" aria-label="Abrindo o app" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" style="height:4px;background:rgba(11,12,10,0.18)"><div style="width:70%;height:4px;background:var(--on-accent)"></div></div>
+<div style="display:flex;justify-content:space-between;align-items:center">
+<span style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600">feito com <span style="font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:15px">BURPAY</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:10px;border:1.5px solid currentColor;padding:0 3px">GYM</span></span>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"anilhas":{"editor":"boolean","default":true},"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  _vals() {
+    const B = burpayBrand();
+    const show = this.props.anilhas ?? true;
+    return { ring: show ? '50%' : '0' };
+  }
+}
+</script>
+</body>
+</html>

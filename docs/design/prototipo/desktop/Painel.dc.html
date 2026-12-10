@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dono · painel gerencial (desktop)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:var(--bg)}
+a{color:var(--accent-ink)}
+.cell:hover{outline:2px solid var(--text);outline-offset:-2px}
+</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};min-height:1180px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-wrap:wrap">
+
+<nav aria-label="Menu do dono" style="flex:1 1 220px;max-width:240px;box-sizing:border-box;padding:24px 16px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="width:40px;height:40px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:17px;border-radius:var(--r-ctl)">{{brand.mono}}</span>
+<span style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;line-height:1">{{brand.NAME}}</span><span style="font-size:12px;color:var(--text-muted)">2 unidades</span></span>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="12">
+<a href="{{m.href}}" style="height:40px;padding:0 12px;display:flex;align-items:center;gap:10px;text-decoration:none;font-size:15px;font-weight:600;color:{{m.fg}};background:{{m.bg}}">{{m.n}}</a>
+</sc-for>
+</div>
+<div style="margin-top:auto;display:flex;align-items:center;gap:6px;color:var(--text-disabled)">
+<span style="font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:16px">BURPAY</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:10px;border:1px solid var(--text-disabled);padding:0 3px">GYM</span>
+</div>
+</nav>
+
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px 40px;display:flex;flex-direction:column;gap:24px">
+
+<header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">DEZEMBRO 2026 · ATÉ QUARTA, 09/12</span>
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:48px;line-height:1">PAINEL GERENCIAL</h1>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<div style="display:flex;border:1px solid var(--border)" role="group" aria-label="Unidade">
+<button type="button" aria-pressed="false" style="height:40px;padding:0 14px;border:0;background:transparent;color:var(--text-muted);font-family:Barlow;font-weight:600;font-size:14px">Todas</button>
+<button type="button" aria-pressed="true" style="height:40px;padding:0 14px;border:0;background:var(--text);color:var(--bg);font-family:Barlow;font-weight:600;font-size:14px">{{brand.unit}}</button>
+<button type="button" aria-pressed="false" style="height:40px;padding:0 14px;border:0;background:transparent;color:var(--text-muted);font-family:Barlow;font-weight:600;font-size:14px">Campinas</button>
+</div>
+<button type="button" style="height:42px;padding:0 14px;background:transparent;border:1px solid var(--border);color:var(--text);font-family:Barlow;font-weight:600;font-size:14px;border-radius:var(--r-ctl)">Exportar CSV</button>
+</div>
+</header>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:12px">
+<div style="background:var(--surface);border:1px solid var(--border);padding:16px;display:flex;flex-direction:column;gap:6px;border-radius:var(--r-card)">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">RECEBIDO NO MÊS</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1">R$ 31.480</span>
+<div style="height:6px;background:var(--border)"><div style="width:51%;height:6px;background:var(--accent)"></div></div>
+<span style="font-size:13px;color:var(--text-muted)">51% de R$ 61.300 previstos</span>
+</div>
+<div style="background:var(--surface);border:1px solid var(--border);padding:16px;display:flex;flex-direction:column;gap:6px;border-radius:var(--r-card)">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">RECEITA RECORRENTE</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1">R$ 58.900</span>
+<span style="font-size:13px;color:var(--success)">▲ R$ 1.740 sobre novembro</span>
+</div>
+<div style="background:var(--surface);border:1px solid var(--border);padding:16px;display:flex;flex-direction:column;gap:6px;border-radius:var(--r-card)">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">EM ATRASO</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1">R$ 2.890</span>
+<span style="font-size:13px;color:var(--danger)">10 alunos · 4 com check-in bloqueado</span>
+</div>
+<div style="background:var(--surface);border:1px solid var(--border);padding:16px;display:flex;flex-direction:column;gap:6px;border-radius:var(--r-card)">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">ALUNOS ATIVOS</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1">212</span>
+<span style="font-size:13px;color:var(--text-muted)">+9 novos · 3 cancelaram (1,4%)</span>
+</div>
+<div style="background:var(--surface);border:1px solid var(--border);padding:16px;display:flex;flex-direction:column;gap:6px;border-radius:var(--r-card)">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">BATENDO A META SEMANAL</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1">58%</span>
+<span style="font-size:13px;color:var(--text-muted)">média de 2,6 aulas por aluno</span>
+</div>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+
+<section aria-label="Ocupação por horário" style="flex:3 1 520px;min-width:0;border:1px solid var(--border);padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">OCUPAÇÃO POR HORÁRIO · ÚLTIMAS 4 SEMANAS</h2>
+<span style="font-size:13px;color:var(--text-muted)">% das vagas usadas</span>
+</div>
+<div style="overflow-x:auto">
+<div style="min-width:480px;display:grid;grid-template-columns:64px repeat(6, minmax(0, 1fr));gap:3px">
+<span></span>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="6"><span style="font-size:12px;font-weight:600;color:var(--text-muted);text-align:center;padding-bottom:4px">{{c}}</span></sc-for>
+<sc-for list="{{cells}}" as="x" hint-placeholder-count="49">
+<div class="cell" title="{{x.tip}}" style="height:40px;display:flex;align-items:center;justify-content:{{x.align}};background:{{x.bg}};color:{{x.fg}};font-family:'Barlow Condensed';font-weight:700;font-size:{{x.fs}};font-variant-numeric:tabular-nums">{{x.v}}</div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-muted)">
+<span>0%</span>
+<div style="display:flex;height:10px;width:180px"><div style="flex:1;background:var(--surface-raised)"></div><div style="flex:1;background:color-mix(in oklch, var(--accent) 16%, var(--surface-raised))"></div><div style="flex:1;background:color-mix(in oklch, var(--accent) 32%, var(--surface-raised))"></div><div style="flex:1;background:color-mix(in oklch, var(--accent) 50%, var(--surface-raised))"></div><div style="flex:1;background:color-mix(in oklch, var(--accent) 68%, var(--surface-raised))"></div><div style="flex:1;background:color-mix(in oklch, var(--accent) 84%, var(--surface-raised))"></div><div style="flex:1;background:var(--accent)"></div></div>
+<span>100%</span>
+<span style="margin-left:auto">19:00 de segunda a quinta lotou em 11 de 16 aulas: candidato a horário extra.</span>
+</div>
+</section>
+
+<section aria-label="Inadimplência por faixa de atraso" style="flex:2 1 320px;min-width:0;border:1px solid var(--border);padding:20px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">ATRASO POR FAIXA</h2>
+<sc-for list="{{debt}}" as="d" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:6px" title="{{d.tip}}">
+<div style="display:flex;justify-content:space-between;font-size:14px"><span>{{d.label}}</span><span style="font-weight:600;font-variant-numeric:tabular-nums">{{d.value}}</span></div>
+<div style="height:12px;background:var(--surface-raised)"><div style="height:12px;width:{{d.w}};background:var(--danger);border-radius:0 4px 4px 0"></div></div>
+</div>
+</sc-for>
+<button type="button" style="margin-top:auto;height:44px;background:transparent;border:1px solid var(--border);color:var(--text);font-family:Barlow;font-weight:600;font-size:14px;border-radius:var(--r-ctl)">Reenviar Pix para os 10 alunos</button>
+</section>
+</div>
+
+<section aria-label="Alunos em risco" style="border:1px solid var(--border);padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">ALUNOS EM RISCO</h2>
+<span style="font-size:13px;color:var(--text-muted)">Sem presença há 10+ dias ou frequência 50% abaixo da média de 4 semanas</span>
+</div>
+<div style="overflow-x:auto">
+<table style="width:100%;min-width:720px;border-collapse:collapse;font-size:14px">
+<thead><tr style="text-align:left;color:var(--text-muted);font-size:12px;letter-spacing:1px">
+<th style="padding:8px 8px 8px 0;font-weight:600">ALUNO</th><th style="padding:8px;font-weight:600">ÚLTIMA PRESENÇA</th><th style="padding:8px;font-weight:600">MÉDIA 4 SEM.</th><th style="padding:8px;font-weight:600">PLANO</th><th style="padding:8px;font-weight:600">SITUAÇÃO</th><th style="padding:8px 0 8px 8px;font-weight:600;text-align:right">AÇÃO</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{risk}}" as="r" hint-placeholder-count="5">
+<tr style="border-top:1px solid var(--border)">
+<td style="padding:10px 8px 10px 0;font-weight:600">{{r.n}}</td><td style="padding:10px 8px">{{r.last}}</td><td style="padding:10px 8px;font-variant-numeric:tabular-nums">{{r.avg}}</td><td style="padding:10px 8px">{{r.plan}}</td>
+<td style="padding:10px 8px;color:{{r.sc}};font-weight:600">{{r.status}}</td>
+<td style="padding:10px 0 10px 8px;text-align:right"><button type="button" style="height:36px;padding:0 12px;background:transparent;border:1px solid var(--border-strong);color:var(--accent-ink);font-family:Barlow;font-weight:600;font-size:13px;border-radius:var(--r-ctl)">{{r.action}}</button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  _vals() {
+    const B = burpayBrand();
+    const pages = [['Painel','Painel'],['Alunos','Alunos'],['Financeiro','Financeiro'],['Planos','Planos'],['Agenda','Agenda'],['Eventos','Eventos'],['Avisos','Avisos'],['Equipe e permissões','Equipe'],['Regras','Regras'],['Cadastro do aluno','Formulario'],['Unidades','Unidades'],['Marca','Marca']];
+    const names = pages.map((p) => p[0]);
+    const menu = names.map((n, i) => ({
+      n, href: pages[i][1] + '.dc.html',
+      fg: i === 0 ? 'var(--on-accent)' : 'var(--text-muted)', bg: i === 0 ? 'var(--accent)' : 'transparent'
+    }));
+    const cols = ['SEG','TER','QUA','QUI','SEX','SÁB'];
+    const times = ['06:00','07:00','12:00','17:00','18:00','19:00','20:00'];
+    const data = [
+      [82, 75, 88, 70, 64, 0],
+      [48, 52, 46, 50, 38, 0],
+      [61, 58, 66, 55, 49, 0],
+      [34, 41, 29, 38, 22, 0],
+      [92, 88, 94, 86, 71, 0],
+      [100, 98, 100, 97, 63, 0],
+      [44, 39, 47, 35, 18, 0]
+    ];
+    const ramp = ['var(--surface-raised)','color-mix(in oklch, var(--accent) 16%, var(--surface-raised))','color-mix(in oklch, var(--accent) 32%, var(--surface-raised))','color-mix(in oklch, var(--accent) 50%, var(--surface-raised))','color-mix(in oklch, var(--accent) 68%, var(--surface-raised))','color-mix(in oklch, var(--accent) 84%, var(--surface-raised))','var(--accent)'];
+    const cells = [];
+    times.forEach((t, r) => {
+      cells.push({ v: t, bg: 'transparent', fg: 'var(--text-muted)', fs: '14px', align: 'flex-start', tip: t });
+      data[r].forEach((v, c) => {
+        if (c === 5) {
+          const s = r === 0 ? 81 : (r === 1 ? 64 : null);
+          if (s === null) { cells.push({ v: '', bg: 'var(--surface)', fg: 'var(--text-disabled)', fs: '14px', align: 'center', tip: 'Sábado ' + t + ': sem aula' }); return; }
+          v = s;
+        }
+        const step = Math.min(6, Math.floor(v / 100 * 6.99));
+        cells.push({ v: v + '%', bg: ramp[step], fg: step >= 4 ? 'var(--on-accent)' : 'var(--text)', fs: '17px', align: 'center', tip: cols[c] + ' ' + t + ': ' + v + '% das vagas' });
+      });
+    });
+    const debt = [
+      { label: '1 a 5 dias · 4 alunos', value: 'R$ 1.156', w: '100%', tip: '4 alunos, R$ 1.156' },
+      { label: '6 a 15 dias · 3 alunos', value: 'R$ 867', w: '75%', tip: '3 alunos, R$ 867' },
+      { label: '16 a 30 dias · 2 alunos', value: 'R$ 578', w: '50%', tip: '2 alunos, R$ 578' },
+      { label: 'Mais de 30 dias · 1 aluno', value: 'R$ 289', w: '25%', tip: '1 aluno, R$ 289' }
+    ];
+    const risk = [
+      { n: 'Caio Ribeiro', last: '22/11 · 17 dias', avg: '2,8 → 0', plan: 'Livre mensal', status: 'Em atraso', sc: 'var(--danger)', action: 'Cobrar e avisar' },
+      { n: 'Fernanda Lopes', last: '25/11 · 14 dias', avg: '3,1 → 0,5', plan: '3x semestral', status: 'Em dia', sc: 'var(--success)', action: 'Mandar aviso' },
+      { n: 'Gustavo Prado', last: '27/11 · 12 dias', avg: '2,0 → 0,5', plan: '2x mensal', status: 'Em dia', sc: 'var(--success)', action: 'Mandar aviso' },
+      { n: 'Helena Costa', last: '28/11 · 11 dias', avg: '4,2 → 1,5', plan: 'Livre anual', status: 'Vence em 9 dias', sc: 'var(--warning)', action: 'Oferecer renovação' },
+      { n: 'Igor Martins', last: '29/11 · 10 dias', avg: '3,0 → 1,0', plan: '3x mensal', status: 'Em dia', sc: 'var(--success)', action: 'Mandar aviso' }
+    ];
+    return { menu, cols, cells, debt, risk };
+  }
+}
+</script>
+</body>
+</html>

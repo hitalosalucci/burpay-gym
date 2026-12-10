@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Estados do app: sem internet, vazio e sem permissão</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}a{color:var(--accent-ink)}</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-direction:column">
+
+
+<sc-if value="{{offline}}" hint-placeholder-val="{{true}}">
+<main style="flex:1;min-height:0;padding:14px 16px 12px;display:flex;flex-direction:column;gap:12px">
+<div role="status" style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--warning);border-radius:var(--r-card);background:var(--warning-soft);color:var(--warning)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M3 3l18 18M8.5 12.5a5 5 0 0 1 4-1.5M5 9a10 10 0 0 1 4-2.3M16.5 9.6A10 10 0 0 1 19 11M12 18h.01"/></svg>
+<span style="font-size:14px;line-height:1.4;color:var(--text)"><strong style="font-weight:600">Sem internet.</strong> Seu check-in é enviado quando a conexão voltar.</span>
+</div>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1">AGENDA</span>
+<sc-for list="{{classes}}" as="k" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--surface);border:{{k.bd}};border-radius:var(--r-card)">
+<span style="width:66px;flex:none;font-family:'Barlow Condensed';font-weight:800;font-size:28px">{{k.h}}</span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:18px">{{k.a}}</span><span style="font-size:13px;color:{{k.sc}}">{{k.s}}</span></span>
+</div>
+</sc-for>
+<span style="font-size:13px;color:var(--text-muted)">Agenda salva às 17:42.</span>
+</main>
+</sc-if>
+
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}">
+<main style="flex:1;padding:14px 16px 12px;display:flex;flex-direction:column;gap:12px">
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1">AGENDA</span>
+<div aria-hidden="true" style="display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:4px"><sc-for list="{{days}}" as="d" hint-placeholder-count="7"><span style="height:52px;box-sizing:border-box;border:{{d.bd}};border-radius:var(--r-day);background:{{d.bg}};color:{{d.fg}};display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:600">{{d.l}}<span style="font-family:'Barlow Condensed';font-weight:800;font-size:20px">{{d.n}}</span></span></sc-for></div>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 16px">
+<svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" style="color:var(--border-strong)"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:32px;line-height:1">NATAL: BOX FECHADO</span>
+<span style="font-size:15px;line-height:1.45;color:var(--text-muted)">Sem aulas na sexta, 25/12. Esta semana não quebra sua sequência.</span>
+<a href="../Agenda.dc.html" style="margin-top:6px;height:48px;padding:0 18px;display:flex;align-items:center;border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);text-decoration:none;font-weight:600">Ver sábado, 26/12</a>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{denied}}" hint-placeholder-val="{{false}}">
+<main style="flex:1;padding:14px 16px 24px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">RECEPÇÃO · {{brand.NAME}}</span>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:0 16px">
+<svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" style="color:var(--border-strong)"><path d="M12 3l6 17H6zM8.7 12h6.6M7.4 16h9.2M4 20h16"/></svg>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:32px;line-height:1">FINANCEIRO FECHADO PARA VOCÊ</span>
+<span style="font-size:15px;line-height:1.45;color:var(--text-muted)">Só o dono da {{brand.short}} libera esta área.</span>
+<button type="button" style="margin-top:6px;height:48px;padding:0 18px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:15px">Pedir acesso ao dono</button>
+</div>
+<a href="../../recepcao/Hoje.dc.html" style="height:56px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px">VOLTAR PARA HOJE</a>
+</main>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"estado":{"editor":"enum","options":["sem internet","dia vazio","sem permissão"],"default":"sem internet"},"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { s: 0 }; }
+  _vals() {
+    const B = burpayBrand();
+    const s = ({ 'sem internet': 0, 'dia vazio': 1, 'sem permissão': 2 })[this.props.estado] || 0;
+    const states = ['Sem internet', 'Dia vazio', 'Sem permissão'].map((l, i) => ({ l, on: i === s, bg: i === s ? 'var(--text)' : 'transparent', fg: i === s ? 'var(--bg)' : 'var(--text-muted)', pick: () => this.setState({ s: i }) }));
+    const classes = [
+      { h: '18:00', a: 'CROSSFIT', s: 'Check-in salvo · envia quando voltar', sc: 'var(--warning)', bd: '2px solid var(--warning)' },
+      { h: '19:00', a: 'CROSSFIT', s: 'Coach Davi · 2 vagas às 17:42', sc: 'var(--text-muted)', bd: '1px solid var(--border)' },
+      { h: '20:00', a: 'LPO', s: 'Coach Davi · 5 vagas às 17:42', sc: 'var(--text-muted)', bd: '1px solid var(--border)' }
+    ];
+    const days = [['SEG', '21'], ['TER', '22'], ['QUA', '23'], ['QUI', '24'], ['SEX', '25'], ['SÁB', '26'], ['DOM', '27']].map(([l, n]) => {
+      const cur = n === '25';
+      return { l, n, bg: cur ? 'var(--text)' : 'transparent', fg: cur ? 'var(--bg)' : 'var(--text)', bd: cur ? '1px solid var(--text)' : '1px solid var(--border)' };
+    });
+    return { states, classes, days, offline: s === 0, empty: s === 1, denied: s === 2 };
+  }
+}
+</script>
+</body>
+</html>

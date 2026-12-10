@@ -1,0 +1,13 @@
+docs/
+pnpm-lock.yaml
+**/dist/
+**/.next/
+**/storybook-static/
+**/playwright-report/
+**/test-results/
+**/coverage/
+**/public/sw.js
+CLAUDE.md
+README.md
+.claude/
+backend/README.md

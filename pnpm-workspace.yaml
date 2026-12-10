@@ -1,0 +1,11 @@
+packages:
+  - frontend/apps/*
+  - frontend/packages/*
+  - shared/*
+  - backend/*
+
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - '@tailwindcss/oxide'
+  - unrs-resolver

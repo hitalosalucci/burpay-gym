@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Criar conta e confirmar celular</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}a{color:var(--accent-ink)}input:focus{outline:2px solid var(--accent-ink);outline-offset:0}</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;padding:20px 20px 28px;display:flex;flex-direction:column;gap:20px">
+
+<header style="display:flex;align-items:center;gap:12px">
+<a href="Entrar.dc.html" aria-label="Voltar" style="width:44px;height:44px;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:var(--r-ctl);color:var(--text)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">PASSO {{stepN}} DE 7</span>
+<div aria-hidden="true" style="display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:4px"><sc-for list="{{bar}}" as="s" hint-placeholder-count="7"><span style="height:4px;border-radius:2px;background:{{s}}"></span></sc-for></div>
+</div>
+</header>
+
+<sc-if value="{{isForm}}" hint-placeholder-val="{{true}}">
+<div style="flex:1;display:flex;flex-direction:column;gap:18px">
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:52px;line-height:0.92">CRIE SUA<br>CONTA</h1>
+<p style="margin:0;font-size:16px;line-height:1.45;color:var(--text-muted)">Sua conta na {{brand.short}}.</p>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="nome" style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">NOME COMPLETO</label>
+<input id="nome" value="Rafael Nunes" readonly autocomplete="name" style="height:52px;box-sizing:border-box;padding:0 14px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-size:17px">
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="cel" style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">CELULAR</label>
+<input id="cel" value="(11) 98765-4321" readonly autocomplete="tel" inputmode="tel" style="height:52px;box-sizing:border-box;padding:0 14px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-size:17px">
+<span style="font-size:13px;color:var(--text-muted)">Para entrar e receber lembretes.</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="mail" style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">E-MAIL</label>
+<input id="mail" value="rafa.nunes@email.com" readonly autocomplete="email" inputmode="email" style="height:52px;box-sizing:border-box;padding:0 14px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-size:17px">
+<span style="font-size:13px;color:var(--text-muted)">Para os recibos.</span>
+</div>
+<button type="button" onClick="{{next}}" style="margin-top:auto;height:56px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px;cursor:pointer">CONTINUAR</button>
+<p style="margin:0;text-align:center;font-size:14px;color:var(--text-muted)">Já tem conta? <a href="Entrar.dc.html" style="font-weight:600">Entrar</a></p>
+</div>
+</sc-if>
+
+<sc-if value="{{isCode}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;display:flex;flex-direction:column;gap:18px">
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:52px;line-height:0.92">CONFIRME SEU<br>CELULAR</h1>
+<p style="margin:0;font-size:16px;line-height:1.45;color:var(--text-muted)">Digite os 6 números que mandamos para <strong style="color:var(--text);font-weight:600">(11) 98765-4321</strong>.</p>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="code" style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">CÓDIGO</label>
+<div style="position:relative;display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:8px">
+<sc-for list="{{boxes}}" as="b" hint-placeholder-count="6">
+<span aria-hidden="true" style="height:60px;box-sizing:border-box;border:{{b.bd}};border-radius:var(--r-ctl);background:var(--surface);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:34px">{{b.d}}</span>
+</sc-for>
+<input id="code" value="{{code}}" onChange="{{onCode}}" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="position:absolute;inset:0;width:100%;height:100%;opacity:0.01;border:0;font-size:16px">
+</div>
+</div>
+<span style="font-size:14px;color:var(--text-muted)">Não chegou? <a href="#" style="font-weight:600">Reenviar por WhatsApp</a></span>
+<sc-if value="{{complete}}" hint-placeholder-val="{{true}}">
+<a href="Dados.dc.html" style="margin-top:auto;height:56px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px">CONFIRMAR</a>
+</sc-if>
+<sc-if value="{{incomplete}}" hint-placeholder-val="{{false}}">
+<button type="button" disabled style="margin-top:auto;height:56px;border:0;border-radius:var(--r-ctl);background:var(--surface-raised);color:var(--text-disabled);font-family:'Barlow Condensed';font-weight:700;font-size:22px">FALTAM {{missing}} NÚMEROS</button>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { step: 'form', code: '4812' }; }
+  _vals() {
+    const B = burpayBrand();
+    const { step, code } = this.state;
+    const n = step === 'form' ? 1 : 2;
+    const bar = [1, 2, 3, 4, 5, 6, 7].map((i) => (i <= n ? 'var(--accent)' : 'var(--border)'));
+    const boxes = [0, 1, 2, 3, 4, 5].map((i) => ({ d: code[i] || '', bd: i === Math.min(code.length, 5) ? '2px solid var(--accent)' : '1px solid var(--border-strong)' }));
+    return {
+      stepN: n, bar, boxes, code, isForm: step === 'form', isCode: step === 'code',
+      complete: code.length === 6, incomplete: code.length < 6, missing: 6 - code.length,
+      next: () => this.setState({ step: 'code' }),
+      onCode: (e) => this.setState({ code: e.target.value.replace(/\D/g, '').slice(0, 6) })
+    };
+  }
+}
+</script>
+</body>
+</html>

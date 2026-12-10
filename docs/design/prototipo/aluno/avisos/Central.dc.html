@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Central de avisos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}a{color:var(--accent-ink)}</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-direction:column">
+
+<header style="padding:20px 16px 10px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:12px">
+<a href="../Home.dc.html" aria-label="Voltar ao início" style="width:44px;height:44px;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:var(--r-ctl);color:var(--text)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+<h1 style="flex:1;margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:36px;line-height:1">AVISOS</h1>
+<button type="button" style="height:44px;padding:0 4px;border:0;background:transparent;color:var(--accent-ink);font-family:Barlow;font-weight:600;font-size:14px">Marcar lidos</button>
+</div>
+<div role="tablist" aria-label="Filtrar por tipo" style="display:flex;gap:6px;overflow-x:auto;padding-bottom:2px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="6">
+<button type="button" role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="height:36px;flex:none;padding:0 12px;border:1px solid {{f.bd}};border-radius:var(--r-ctl);background:{{f.bg}};color:{{f.fg}};font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">{{f.l}}</button>
+</sc-for>
+</div>
+</header>
+
+<main style="flex:1;min-height:0;overflow-y:auto;padding:4px 16px 16px;display:flex;flex-direction:column;gap:8px">
+<sc-if value="{{hasNone}}" hint-placeholder-val="{{false}}">
+<div style="padding:40px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="color:var(--border-strong)"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+<span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px">NADA DESTE TIPO</span>
+<span style="font-size:14px;color:var(--text-muted)">Quando a {{brand.short}} mandar, aparece aqui.</span>
+</div>
+</sc-if>
+<sc-for list="{{items}}" as="n" hint-placeholder-count="6">
+<a href="{{n.href}}" style="display:flex;gap:12px;align-items:flex-start;padding:12px;background:{{n.bg}};border:1px solid {{n.bd}};border-radius:var(--r-card);color:var(--text);text-decoration:none">
+<span style="width:36px;height:36px;flex:none;border-radius:calc(var(--r-card) / 2);background:{{n.c}};color:#0B0C0A;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{n.i}}"/></svg></span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+<span style="display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--text-muted)"><span style="font-weight:600;letter-spacing:1px">{{n.cat}}</span><span>{{n.when}}</span></span>
+<span style="font-weight:{{n.w}};font-size:15px;line-height:1.3">{{n.t}}</span>
+<span style="font-size:13px;line-height:1.4;color:var(--text-muted)">{{n.s}}</span>
+<sc-if value="{{n.must}}" hint-placeholder-val="{{false}}"><span style="align-self:flex-start;margin-top:4px;height:26px;padding:0 8px;display:inline-flex;align-items:center;border:1px solid var(--warning);border-radius:var(--r-ctl);color:var(--warning);font-size:12px;font-weight:600">Pede confirmação de leitura</span></sc-if>
+</span>
+<sc-if value="{{n.unread}}" hint-placeholder-val="{{true}}"><span aria-label="Não lido" style="width:10px;height:10px;flex:none;margin-top:4px;border-radius:5px;background:var(--accent)"></span></sc-if>
+</a>
+</sc-for>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { f: 'Todos' }; }
+  _vals() {
+    const B = burpayBrand();
+    const f = this.state.f;
+    const I = {
+      Geral: ['M3 10v4h4l7 4V6L7 10zM17 9a4 4 0 0 1 0 6', 'var(--notice-general)'],
+      Aula: ['M4 6h16v15H4zM4 10h16M8 3v4M16 3v4', 'var(--notice-class)'],
+      Evento: ['M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z', 'var(--notice-event)'],
+      Pagamento: ['M3 7h18v10H3zM3 11h18M7 15h3', 'var(--notice-payment)'],
+      Treino: ['M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8', 'var(--notice-workout)'],
+      Lembrete: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', 'var(--notice-reminder)']
+    };
+    const all = [
+      { cat: 'Geral', t: 'Sábado muda de horário a partir de 12/12', s: 'Aulas às 08:00 e 09:30. A das 10:00 sai da grade.', when: '2 h', unread: true, must: true, href: 'Modal.dc.html' },
+      { cat: 'Evento', t: (B.short + ' Throwdown 2027: inscrições abertas'), s: 'Sáb 30/01 · Iniciante, Scaled e RX · R$ 120', when: 'ontem', unread: true, href: 'Evento.dc.html' },
+      { cat: 'Pagamento', t: 'Mensalidade vence em 3 dias', s: 'R$ 229,00 no cartão final 1234, dia 12/12.', when: 'ontem', unread: false, href: '../Plano.dc.html' },
+      { cat: 'Treino', t: 'Semana de teste de força', s: 'De 14 a 18/12, back squat e deadlift. Venha descansado.', when: 'seg', unread: false, href: '../Treino.dc.html' },
+      { cat: 'Aula', t: 'Aula das 06:00 de quinta cancelada', s: 'Coach Davi em curso. Sua reserva passou para as 07:00.', when: 'seg', unread: false, href: '../Agenda.dc.html' },
+      { cat: 'Lembrete', t: 'Confirme a aula de amanhã, 07:00', s: 'Prazo até 22:00.', when: 'dom', unread: false, href: '../aula/Lembrete.dc.html' }
+    ];
+    const names = ['Todos', 'Geral', 'Aula', 'Evento', 'Pagamento', 'Treino', 'Lembrete'];
+    const filters = names.map((l) => {
+      const on = l === f;
+      return { l, on, bg: on ? 'var(--text)' : 'transparent', fg: on ? 'var(--bg)' : 'var(--text)', bd: on ? 'var(--text)' : 'var(--border-strong)', pick: () => this.setState({ f: l }) };
+    });
+    const items = all.filter((n) => f === 'Todos' || n.cat === f).map((n) => Object.assign({}, n, {
+      cat: n.cat.toUpperCase(), i: I[n.cat][0], c: I[n.cat][1], must: !!n.must,
+      w: n.unread ? 700 : 500, bg: n.unread ? 'var(--surface)' : 'transparent', bd: n.unread ? 'var(--border)' : 'var(--border)'
+    }));
+    return { filters, items, hasNone: items.length === 0 };
+  }
+}
+</script>
+</body>
+</html>

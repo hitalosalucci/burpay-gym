@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Burpay Gym · sistema visual</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F3F1EA}a:hover{color:#ffffff}
+.num{font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width:1440px;height:1800px;box-sizing:border-box;padding:72px;background:#0F0F0E;color:#F3F1EA;font-family:Barlow, sans-serif;display:flex;flex-direction:column;gap:48px">
+
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:48px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:14px">
+<h1 style="margin:0;font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:112px;line-height:0.85;letter-spacing:-1px">BURPAY</h1>
+<span style="font-family:'Barlow Condensed';font-weight:700;font-size:32px;line-height:1;border:3px solid #F3F1EA;padding:4px 10px 2px">GYM</span>
+</div>
+<p style="margin:0;font-size:30px;font-weight:500">Menos planilha, mais burpee.</p>
+<p style="margin:0;font-size:16px;color:#A8A59C">Sistema visual v0.1 · a plataforma é neutra; cada academia entra com 2 cores e o logo, e o resto é gerado.</p>
+</div>
+<div style="display:flex;gap:12px">
+<div style="width:132px;display:flex;flex-direction:column;gap:8px"><div style="height:72px;background:#121212;border:1px solid #3A3936"></div><span style="font-size:13px;color:#A8A59C">Grafite #121212</span></div>
+<div style="width:132px;display:flex;flex-direction:column;gap:8px"><div style="height:72px;background:#F3F1EA"></div><span style="font-size:13px;color:#A8A59C">Giz #F3F1EA</span></div>
+<div style="width:132px;display:flex;flex-direction:column;gap:8px"><div style="height:72px;background:#3D5AFE"></div><span style="font-size:13px;color:#A8A59C">Cobalto #3D5AFE</span></div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:28px;letter-spacing:0.5px">TOKENS EM TRÊS CAMADAS · MESMA TELA, DUAS ACADEMIAS</h2>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:24px">
+
+<div style="background:#0B0C0A;border:1px solid #2C3029;padding:28px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;align-items:center;gap:14px">
+<div style="width:48px;height:48px;background:#C8F03C;color:#0B0C0A;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:24px">UB</div>
+<div style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:26px">USINA BOX</span><span style="font-size:14px;color:#A3AB9C">Entrada: primária #C8F03C · secundária #3DD6C4 · tema escuro</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A3AB9C">1 · PRIMITIVOS GERADOS (OKLCH)</span>
+<div style="display:flex;height:40px"><sc-for list="{{lime}}" as="s" hint-placeholder-count="11"><div style="flex:1;background:{{s}}"></div></sc-for></div>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#A3AB9C" class="num"><span>50</span><span>500</span><span>950</span></div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A3AB9C">2 · SEMÂNTICOS</span>
+<div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:8px"><sc-for list="{{darkSem}}" as="t" hint-placeholder-count="8"><div style="display:flex;flex-direction:column;gap:6px"><div style="height:36px;background:{{t.c}};border:1px solid #3A3F36"></div><span style="font-size:12px;color:#D9DDD3">{{t.n}}</span><span style="font-size:11px;color:#A3AB9C" class="num">{{t.c}}</span></div></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A3AB9C">3 · COMPONENTES</span>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<button type="button" style="height:48px;padding:0 22px;border:0;background:#C8F03C;color:#0B0C0A;font-family:'Barlow Condensed';font-weight:700;font-size:20px;letter-spacing:0.5px">FAZER CHECK-IN</button>
+<span style="height:28px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;background:#1E211C;border:1px solid #2C3029;font-size:13px;font-weight:600;color:#2FBF71"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Em dia</span>
+<div style="display:flex;gap:4px" aria-label="Semana: 2 presenças"><div style="width:28px;height:28px;background:#C8F03C"></div><div style="width:28px;height:28px;border:1px solid #2C3029"></div><div style="width:28px;height:28px;background:#C8F03C"></div><div style="width:28px;height:28px;border:2px solid #F2F4EE"></div><div style="width:28px;height:28px;border:1px dashed #C8F03C"></div></div>
+</div></div>
+</div>
+
+<div style="background:#F6F4F0;color:#16130F;border:1px solid #E4E0D8;padding:28px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;align-items:center;gap:14px">
+<div style="width:48px;height:48px;border-radius:24px;background:#FF6A13;color:#16130F;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:24px">M</div>
+<div style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:26px">ACADEMIA MARÉ</span><span style="font-size:14px;color:#655E54">Entrada: primária #FF6A13 · secundária #1D3557 · tema claro</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#655E54">1 · PRIMITIVOS GERADOS (OKLCH)</span>
+<div style="display:flex;height:40px"><sc-for list="{{orange}}" as="s" hint-placeholder-count="11"><div style="flex:1;background:{{s}}"></div></sc-for></div>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#655E54" class="num"><span>50</span><span>500</span><span>950</span></div></div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#655E54">2 · SEMÂNTICOS</span>
+<div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:8px"><sc-for list="{{lightSem}}" as="t" hint-placeholder-count="8"><div style="display:flex;flex-direction:column;gap:6px"><div style="height:36px;background:{{t.c}};border:1px solid #D8D3C9"></div><span style="font-size:12px;color:#16130F">{{t.n}}</span><span style="font-size:11px;color:#655E54" class="num">{{t.c}}</span></div></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#655E54">3 · COMPONENTES</span>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<button type="button" style="height:48px;padding:0 22px;border:0;border-radius:24px;background:#FF6A13;color:#16130F;font-family:'Barlow Condensed';font-weight:700;font-size:20px;letter-spacing:0.5px">FAZER CHECK-IN</button>
+<span style="height:28px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;background:#FFFFFF;border:1px solid #E4E0D8;border-radius:14px;font-size:13px;font-weight:600;color:#8A5A00"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Vence em 3 dias</span>
+<div style="display:flex;gap:4px" aria-label="Semana: 2 presenças"><div style="width:28px;height:28px;border-radius:14px;background:#FF6A13"></div><div style="width:28px;height:28px;border-radius:14px;border:1px solid #D8D3C9"></div><div style="width:28px;height:28px;border-radius:14px;background:#FF6A13"></div><div style="width:28px;height:28px;border-radius:14px;border:2px solid #16130F"></div><div style="width:28px;height:28px;border-radius:14px;border:1px dashed #B84300"></div></div>
+</div></div>
+<p style="margin:0;font-size:13px;color:#655E54">Contraste: texto sobre o laranja sai em #16130F (7,1:1). Links e texto de destaque usam #B84300, ajustado para passar AA no fundo claro.</p>
+</div>
+
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:24px">
+
+<div style="border:1px solid #2E2D2A;padding:28px;display:flex;flex-direction:column;gap:18px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">TIPOGRAFIA</h2>
+<div style="display:flex;align-items:baseline;gap:16px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:96px;line-height:0.9" class="num">18:00</span><span style="font-size:13px;color:#A8A59C">Numeral de placar<br>Barlow Condensed 800 · 96</span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:40px;line-height:1">PRÓXIMA AULA</span><span style="font-size:13px;color:#A8A59C">Título · Condensed 700 · 40 · caixa alta</span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-family:'Barlow Condensed';font-weight:600;font-size:22px;letter-spacing:0.5px">CROSSFIT · COACH BIA</span><span style="font-size:13px;color:#A8A59C">Rótulo · Condensed 600 · 22</span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:17px;line-height:1.45">Check-in fecha 10 min antes. Cancelamento até 1 h antes da aula.</span><span style="font-size:13px;color:#A8A59C">Texto · Barlow 400 · 17 / 1,45</span></div>
+<p style="margin:0;font-size:13px;color:#A8A59C">Números sempre tabulares: contadores e horários não pulam quando mudam.</p>
+</div>
+
+<div style="border:1px solid #2E2D2A;padding:28px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">CARD DE AULA · ESTADOS</h2>
+<sc-for list="{{states}}" as="s" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:14px;padding:12px 14px;background:#171715;border:1px solid #2E2D2A">
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:34px;width:78px" class="num">{{s.time}}</span>
+<div style="display:flex;flex-direction:column;flex:1;min-width:0"><span style="font-family:'Barlow Condensed';font-weight:600;font-size:18px">{{s.title}}</span><span style="font-size:13px;color:#A8A59C">{{s.sub}}</span></div>
+<span style="font-size:13px;font-weight:600;padding:6px 10px;background:{{s.bg}};color:{{s.fg}};border:1px solid {{s.bd}}">{{s.label}}</span>
+</div>
+</sc-for>
+<h2 style="margin:8px 0 0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">SITUAÇÃO DO PLANO</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span style="padding:6px 10px;font-size:13px;font-weight:600;color:#2FBF71;border:1px solid #2FBF71">Em dia</span>
+<span style="padding:6px 10px;font-size:13px;font-weight:600;color:#F5B83D;border:1px solid #F5B83D">Vence em 3 dias</span>
+<span style="padding:6px 10px;font-size:13px;font-weight:600;color:#FF5A4E;border:1px solid #FF5A4E">Em atraso · 2 dias</span>
+<span style="padding:6px 10px;font-size:13px;font-weight:600;color:#0F0F0E;background:#FF5A4E">Check-in bloqueado</span>
+</div>
+<p style="margin:0;font-size:13px;color:#A8A59C">Cores de situação são da plataforma e não mudam com a marca da academia.</p>
+</div>
+
+<div style="border:1px solid #2E2D2A;padding:28px;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">TIPOS DE AVISO</h2>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:10px">
+<sc-for list="{{notices}}" as="n" hint-placeholder-count="6">
+<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start"><div style="width:44px;height:44px;background:{{n.c}};display:flex;align-items:center;justify-content:center;color:#0F0F0E"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{n.d}}"/></svg></div><span style="font-size:14px">{{n.n}}</span></div>
+</sc-for>
+</div>
+<h2 style="margin:8px 0 0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">CONQUISTAS · CORES DE ANILHA</h2>
+<div style="display:flex;gap:14px">
+<sc-for list="{{plates}}" as="p" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div style="width:64px;height:64px;border-radius:32px;border:8px solid {{p.c}};box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:20px" class="num">{{p.v}}</div><span style="font-size:12px;color:#A8A59C;text-align:center">{{p.n}}</span></div>
+</sc-for>
+</div>
+<p style="margin:0;font-size:13px;color:#A8A59C">Vermelho, azul, amarelo e verde das anilhas olímpicas marcam o nível da conquista.</p>
+</div>
+
+</div>
+<div style="margin-top:auto;padding-top:20px;border-top:1px solid #2E2D2A;display:flex;justify-content:space-between;font-size:13px;color:#A8A59C">
+<span>Burpay Gym · sistema visual v0.1 · 09/12/2026</span>
+<span>Barlow Condensed + Barlow · tokens em 3 camadas · claro e escuro</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1800}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      lime: ['#F7FDE6','#EEFBC9','#DDF694','#D0F264','#C8F03C','#A9D11E','#84A513','#627B10','#465811','#2E3A0C','#1A2205'],
+      orange: ['#FFF3EB','#FFE3D1','#FFC4A0','#FF9F66','#FF8139','#FF6A13','#E2540A','#B84300','#8F3505','#66270A','#3A1503'],
+      darkSem: [
+        {n:'bg',c:'#0B0C0A'},{n:'surface',c:'#151714'},{n:'border',c:'#2C3029'},{n:'text',c:'#F2F4EE'},
+        {n:'text-muted',c:'#A3AB9C'},{n:'accent',c:'#C8F03C'},{n:'on-accent',c:'#0B0C0A'},{n:'secondary',c:'#3DD6C4'}
+      ],
+      lightSem: [
+        {n:'bg',c:'#F6F4F0'},{n:'surface',c:'#FFFFFF'},{n:'border',c:'#E4E0D8'},{n:'text',c:'#16130F'},
+        {n:'text-muted',c:'#655E54'},{n:'accent',c:'#FF6A13'},{n:'on-accent',c:'#16130F'},{n:'accent-ink',c:'#B84300'}
+      ],
+      states: [
+        {time:'06:00',title:'CROSSFIT',sub:'Coach Bia · 4 de 16 vagas',label:'Disponível',bg:'transparent',fg:'#F3F1EA',bd:'#4A4944'},
+        {time:'07:00',title:'LPO',sub:'Coach Davi · check-in feito',label:'Reservada',bg:'#C8F03C',fg:'#0B0C0A',bd:'#C8F03C'},
+        {time:'18:00',title:'CROSSFIT',sub:'Lotada · 3 na fila',label:'Fila · 2º',bg:'transparent',fg:'#F5B83D',bd:'#F5B83D'},
+        {time:'05:00',title:'MOBILIDADE',sub:'Check-in fechado',label:'Encerrada',bg:'transparent',fg:'#A8A59C',bd:'#2E2D2A'}
+      ],
+      notices: [
+        {n:'Geral',c:'#F3F1EA',d:'M4 11v2a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1zM16 9a4 4 0 0 1 0 6'},
+        {n:'Aula',c:'#C8F03C',d:'M8 3v4M16 3v4M4 9h16M5 5h14v15H5z'},
+        {n:'Evento',c:'#B79CFF',d:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z'},
+        {n:'Pagamento',c:'#F5B83D',d:'M3 7h18v10H3zM3 11h18M7 15h3'},
+        {n:'Treino',c:'#3DD6C4',d:'M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12'},
+        {n:'Lembrete',c:'#4DA3FF',d:'M12 4a6 6 0 0 1 6 6v4l2 3H4l2-3v-4a6 6 0 0 1 6-6zM10 20h4'}
+      ],
+      plates: [
+        {c:'#2E9E5B',v:'10',n:'10 aulas'},{c:'#F2C230',v:'50',n:'50 aulas'},{c:'#2F6FE4',v:'12',n:'12 semanas'},{c:'#E0322F',v:'1',n:'1 ano de box'}
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

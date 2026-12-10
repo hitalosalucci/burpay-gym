@@ -1,0 +1,25 @@
+{
+  "v": 3,
+  "assetGroups": {},
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-12-09T18:57:00Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "groups": [],
+  "lastChange": {
+    "at": "2026-12-09T20:07:00Z",
+    "by": "Claude",
+    "note": "Agenda e check-in: cores de sequência (streak) e avatares, ClassCard com ícones de estado, novos DayPicker, AvatarStack e AttendeesSheet, guia de avisos.",
+    "via": "Claude.ai"
+  },
+  "layout": "files",
+  "libraries": [],
+  "namespace": "BurpayGym",
+  "sections": {},
+  "title": "Burpay Gym"
+}

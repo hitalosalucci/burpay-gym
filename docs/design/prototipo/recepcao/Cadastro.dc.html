@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recepção: cadastro rápido e convite</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}a{color:var(--accent-ink)}</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-direction:column">
+
+<header style="padding:20px 16px 12px;display:flex;align-items:center;gap:12px">
+<a href="Hoje.dc.html" aria-label="Voltar" style="width:44px;height:44px;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:var(--r-ctl);color:var(--text)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">RECEPÇÃO</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:28px;line-height:1">NOVO ALUNO</span></span>
+</header>
+
+<sc-if value="{{form}}" hint-placeholder-val="{{true}}">
+<main style="flex:1;min-height:0;overflow-y:auto;padding:4px 16px 16px;display:flex;flex-direction:column;gap:14px">
+<p style="margin:0;font-size:15px;line-height:1.45;color:var(--text-muted)">Preencha o básico no balcão. O aluno termina pelo celular: confirma o número, responde saúde e termos e paga.</p>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="n" style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">NOME</label><input id="n" value="Rafael Nunes" readonly style="height:50px;box-sizing:border-box;padding:0 12px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-size:17px"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="c" style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">CELULAR</label><input id="c" value="(11) 98765-4321" readonly inputmode="tel" style="height:50px;box-sizing:border-box;padding:0 12px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-size:17px"></div>
+
+<fieldset style="margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px">
+<legend style="padding:0 0 8px;font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">PLANO</legend>
+<sc-for list="{{plans}}" as="p" hint-placeholder-count="4">
+<button type="button" role="radio" aria-checked="{{p.on}}" onClick="{{p.pick}}" style="height:48px;padding:0 12px;display:flex;align-items:center;gap:10px;border:{{p.bd}};border-radius:var(--r-ctl);background:{{p.bg}};color:var(--text);font-family:Barlow;font-size:15px;cursor:pointer;text-align:left">
+<span style="width:20px;height:20px;flex:none;box-sizing:border-box;border-radius:10px;border:2px solid {{p.dot}};display:flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;border-radius:4px;background:{{p.dotIn}}"></span></span>
+<span style="flex:1;font-weight:600">{{p.l}}</span><span style="color:var(--text-muted)">{{p.v}}</span>
+</button>
+</sc-for>
+</fieldset>
+
+<div style="display:flex;flex-direction:column;gap:6px"><label for="a" style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">PRIMEIRA AULA</label><input id="a" value="Qui 10/12 · 07:00 · CrossFit (2 vagas)" readonly style="height:50px;box-sizing:border-box;padding:0 12px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-size:16px"></div>
+</main>
+<footer style="padding:12px 16px 24px;border-top:1px solid var(--border)">
+<button type="button" onClick="{{send}}" style="width:100%;height:56px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px;cursor:pointer">MANDAR CONVITE NO WHATSAPP</button>
+</footer>
+</sc-if>
+
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+<main style="flex:1;padding:4px 16px 24px;display:flex;flex-direction:column;gap:16px">
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:52px;line-height:0.9">CONVITE<br>ENVIADO</span>
+<p style="margin:0;font-size:15px;line-height:1.45;color:var(--text-muted)">Rafael recebeu o link no WhatsApp. A vaga de quinta, 07:00, está guardada.</p>
+<section style="padding:14px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--surface);display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">LINK DO CONVITE · VALE 7 DIAS</span>
+<span style="font-family:'Barlow Condensed';font-weight:700;font-size:24px;word-break:break-all">{{brand.slug}}.burpay.app/c/R4F7Q</span>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+<button type="button" style="height:44px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:14px">Copiar link</button>
+<button type="button" style="height:44px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:14px">Compartilhar</button>
+</div>
+</section>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4"><li style="display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--border);font-size:14px"><span style="width:24px;height:24px;flex:none;border-radius:12px;border:1px solid {{s.bd}};background:{{s.bg}};color:var(--on-accent);display:flex;align-items:center;justify-content:center"><sc-if value="{{s.done}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></sc-if></span><span style="color:{{s.c}}">{{s.t}}</span></li></sc-for>
+</ol>
+<a href="Hoje.dc.html" style="margin-top:auto;height:56px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px">VOLTAR AO BALCÃO</a>
+</main>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { st: 'form', plan: 0 }; }
+  _vals() {
+    const B = burpayBrand();
+    const { st, plan } = this.state;
+    const plans = [['Livre · mensal', 'R$ 289'], ['3x por semana · mensal', 'R$ 229'], ['2x por semana · mensal', 'R$ 189'], ['O aluno escolhe no app', '']].map(([l, v], i) => {
+      const on = i === plan;
+      return { l, v, on, bd: on ? '2px solid var(--accent)' : '1px solid var(--border)', bg: on ? 'var(--accent-soft)' : 'var(--surface)', dot: on ? 'var(--accent)' : 'var(--border-strong)', dotIn: on ? 'var(--accent)' : 'transparent', pick: () => this.setState({ plan: i }) };
+    });
+    const steps = [['Dados do balcão', true], ['Confirmar celular', false], ['Saúde e termos', false], ['Pagamento', false]].map(([t, d]) => ({ t, done: d, bg: d ? 'var(--accent)' : 'transparent', bd: d ? 'var(--accent)' : 'var(--border-strong)', c: d ? 'var(--text)' : 'var(--text-muted)' }));
+    return { plans, steps, form: st === 'form', sent: st === 'sent', send: () => this.setState({ st: 'sent' }) };
+  }
+}
+</script>
+</body>
+</html>

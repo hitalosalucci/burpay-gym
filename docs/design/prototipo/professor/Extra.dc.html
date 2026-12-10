@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Agenda do professor e aula extra</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}a{color:var(--accent-ink)}</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden">
+
+<main style="flex:1;min-height:0;padding:20px 16px 12px;display:flex;flex-direction:column;gap:12px">
+<header style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<span style="display:flex;flex-direction:column"><span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">SUAS AULAS · 07 A 13/12</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1">AGENDA</span></span>
+<button type="button" onClick="{{open}}" aria-label="Criar aula extra" style="height:44px;padding:0 14px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);font-family:'Barlow Condensed';font-weight:700;font-size:18px;display:flex;align-items:center;gap:6px;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>AULA EXTRA</button>
+</header>
+
+<sc-for list="{{days}}" as="d" hint-placeholder-count="4">
+<section aria-label="{{d.l}}" style="display:flex;gap:12px">
+<span style="width:44px;flex:none;display:flex;flex-direction:column;align-items:center;padding-top:4px"><span style="font-size:11px;font-weight:600;color:var(--text-muted)">{{d.w}}</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:26px;line-height:1;color:{{d.nc}}">{{d.n}}</span></span>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{d.cls}}" as="c" hint-placeholder-count="2">
+<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border:{{c.bd}};border-radius:var(--r-card);background:{{c.bg}}">
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:22px;width:54px">{{c.h}}</span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-weight:600;font-size:14px">{{c.a}}</span><span style="font-size:12px;color:{{c.sc}}">{{c.s}}</span></span>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</main>
+
+<nav aria-label="Navegação do professor" style="height:72px;flex:none;border-top:1px solid var(--border);background:var(--bg);display:grid;grid-template-columns:repeat(5, minmax(0, 1fr))">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a href="{{t.href}}" aria-current="{{t.cur}}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:{{t.fg}};font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{t.i}}"/></svg>{{t.l}}</a>
+</sc-for>
+</nav>
+
+<sc-if value="{{sheet}}" hint-placeholder-val="{{true}}">
+<div aria-hidden="true" onClick="{{close}}" style="position:absolute;inset:0;background:rgba(0,0,0,0.6)"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="ex-t" style="position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--border);border-radius:var(--r-card) var(--r-card) 0 0;box-shadow:var(--shadow-sheet);padding:12px 16px 24px;display:flex;flex-direction:column;gap:12px">
+<span aria-hidden="true" style="width:40px;height:4px;border-radius:2px;background:var(--border-strong);align-self:center"></span>
+<span id="ex-t" style="font-family:'Barlow Condensed';font-weight:800;font-size:30px;line-height:1">NOVA AULA EXTRA</span>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+<div style="display:flex;flex-direction:column;gap:6px"><label for="dia" style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">DIA</label><input id="dia" value="Sex, 11/12" readonly style="height:48px;box-sizing:border-box;padding:0 12px;background:var(--bg);border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-size:16px;min-width:0"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="hora" style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">HORÁRIO</label><input id="hora" value="19:00 · 60 min" readonly style="height:48px;box-sizing:border-box;padding:0 12px;background:var(--bg);border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-size:16px;min-width:0"></div>
+</div>
+<div role="group" aria-label="Tipo de aula" style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));border:1px solid var(--border-strong);border-radius:var(--r-ctl);overflow:hidden">
+<sc-for list="{{types}}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}" style="height:42px;border:0;background:{{t.bg}};color:{{t.fg}};font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">{{t.l}}</button></sc-for>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+<span style="display:flex;flex-direction:column"><span style="font-size:15px;font-weight:600">Vagas</span><span style="font-size:12px;color:var(--text-muted)">A fila de quinta tem 3 pessoas</span></span>
+<span style="display:flex;align-items:center;gap:6px"><button type="button" onClick="{{minus}}" aria-label="Menos vagas" style="width:44px;height:44px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:transparent;color:var(--text);font-size:22px;cursor:pointer">−</button><span style="width:44px;text-align:center;font-family:'Barlow Condensed';font-weight:800;font-size:30px">{{vagas}}</span><button type="button" onClick="{{plus}}" aria-label="Mais vagas" style="width:44px;height:44px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:transparent;color:var(--text);font-size:22px;cursor:pointer">+</button></span>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+<span id="avisar" style="display:flex;flex-direction:column"><span style="font-size:15px;font-weight:600">Avisar alunos</span><span style="font-size:12px;color:var(--text-muted)">Push e card na home de quem treina 19:00</span></span>
+<button type="button" role="switch" aria-checked="true" aria-labelledby="avisar" style="width:52px;height:32px;flex:none;border-radius:16px;border:1px solid var(--accent);background:var(--accent);padding:3px;display:flex;justify-content:flex-end"><span style="width:24px;height:24px;border-radius:12px;background:var(--on-accent)"></span></button>
+</div>
+<button type="button" onClick="{{create}}" style="height:56px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px;cursor:pointer">CRIAR AULA</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { sheet: true, type: 0, vagas: 12, created: false }; }
+  _vals() {
+    const B = burpayBrand();
+    const { sheet, type, vagas, created } = this.state;
+    const reg = (h, a, s) => ({ h, a, s, bd: '1px solid var(--border)', bg: 'var(--surface)', sc: 'var(--text-muted)' });
+    const days = [
+      { w: 'QUA', n: '09', l: 'Quarta', nc: 'var(--accent-ink)', cls: [reg('18:00', 'CrossFit', '10 de 16 · agora'), reg('19:00', 'CrossFit', '16 de 16 · fila 3')] },
+      { w: 'QUI', n: '10', l: 'Quinta', nc: 'var(--text)', cls: [reg('07:00', 'CrossFit', '14 de 16'), reg('19:00', 'CrossFit', '16 de 16 · fila 3')] },
+      { w: 'SEX', n: '11', l: 'Sexta', nc: 'var(--text)', cls: created ? [reg('18:00', 'CrossFit', '6 de 16'), { h: '19:00', a: 'CrossFit · extra', s: '0 de ' + vagas + ' · alunos avisados', bd: '2px solid var(--accent)', bg: 'var(--accent-soft)', sc: 'var(--accent-ink)' }] : [reg('18:00', 'CrossFit', '6 de 16')] },
+      { w: 'SÁB', n: '12', l: 'Sábado', nc: 'var(--text)', cls: [reg('08:00', 'Mobilidade', 'Horário novo · 4 de 12')] }
+    ];
+    const types = ['CrossFit', 'LPO', 'Mobilidade'].map((l, i) => ({ l, on: i === type, bg: i === type ? 'var(--text)' : 'transparent', fg: i === type ? 'var(--bg)' : 'var(--text-muted)', pick: () => this.setState({ type: i }) }));
+    const I = ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', 'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4', 'M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M18 14a6 6 0 0 1 4 6', 'M5 12h.01M12 12h.01M19 12h.01'];
+    const tabs = [['Hoje', 'Hoje.dc.html'], ['Agenda', 'Extra.dc.html'], ['Treinos', 'Wod.dc.html'], ['Alunos', 'Alunos.dc.html'], ['Mais', '../aluno/conta/Trocar.dc.html']]
+      .map(([l, href], n) => ({ l, href, i: I[n], cur: n === 1 ? 'page' : 'false', fg: n === 1 ? 'var(--accent-ink)' : 'var(--text-muted)' }));
+    return {
+      days, types, tabs, vagas, sheet,
+      open: () => this.setState({ sheet: true }), close: () => this.setState({ sheet: false }),
+      minus: () => this.setState({ vagas: Math.max(1, vagas - 1) }), plus: () => this.setState({ vagas: vagas + 1 }),
+      create: () => this.setState({ sheet: false, created: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

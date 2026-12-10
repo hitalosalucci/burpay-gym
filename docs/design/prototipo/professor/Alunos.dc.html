@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Alunos do box (professor)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}a{color:var(--accent-ink)}.row:hover{background:var(--surface)}</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-direction:column">
+
+<header style="padding:20px 16px 10px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:baseline;justify-content:space-between">
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1">ALUNOS</h1>
+<span style="font-size:13px;color:var(--text-muted)">212 ativos</span>
+</div>
+<div style="position:relative">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="position:absolute;left:14px;top:15px;color:var(--text-muted)"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-4.5-4.5"/></svg>
+<label for="q" style="position:absolute;left:-9999px">Buscar aluno</label>
+<input id="q" placeholder="Nome ou celular" readonly style="width:100%;height:48px;box-sizing:border-box;padding:0 12px 0 42px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-size:16px">
+</div>
+<div role="tablist" aria-label="Filtros" style="display:flex;gap:6px;overflow-x:auto">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button type="button" role="tab" aria-selected="{{f.on}}" onClick="{{f.pick}}" style="height:36px;flex:none;padding:0 12px;border:1px solid {{f.bd}};border-radius:var(--r-ctl);background:{{f.bg}};color:{{f.fg}};font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">{{f.l}}</button></sc-for>
+</div>
+</header>
+
+<main style="flex:1;min-height:0;overflow-y:auto;padding:0 16px 12px;display:flex;flex-direction:column">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="9">
+<a class="row" href="Aluno.dc.html" style="display:flex;align-items:center;gap:12px;padding:8px 4px;border-top:1px solid var(--border);color:var(--text);text-decoration:none">
+<span style="width:38px;height:38px;flex:none;border-radius:19px;background:var(--surface-raised);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">{{r.i}}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:600;font-size:15px">{{r.n}}</span><span style="font-size:12px;color:{{r.sc}}">{{r.s}}</span></span>
+<span aria-label="{{r.freqLabel}}" style="display:flex;gap:2px">
+<sc-for list="{{r.bars}}" as="b" hint-placeholder-count="4"><span style="width:6px;height:18px;background:{{b}}"></span></sc-for>
+</span>
+</a>
+</sc-for>
+<span style="padding:12px 4px;font-size:12px;line-height:1.4;color:var(--text-muted)">Barras: presença nas últimas 4 semanas.</span>
+</main>
+
+<nav aria-label="Navegação do professor" style="height:72px;flex:none;border-top:1px solid var(--border);background:var(--bg);display:grid;grid-template-columns:repeat(5, minmax(0, 1fr))">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a href="{{t.href}}" aria-current="{{t.cur}}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:{{t.fg}};font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{t.i}}"/></svg>{{t.l}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { f: 0 }; }
+  _vals() {
+    const B = burpayBrand();
+    const f = this.state.f;
+    const all = [
+      ['CS', 'Carla Souza', 'Primeira semana · objetivo: perder peso', 'info', [0, 0, 0, 2], 'new'],
+      ['DS', 'Diego Santos', 'Sumiu há 17 dias', 'warning', [3, 2, 0, 0], 'risk'],
+      ['MA', 'Marina Alves', 'Restrição: ombro direito', 'warning', [3, 3, 3, 3], 'today'],
+      ['RN', 'Rafa Nunes', '7 semanas na meta', 'muted', [3, 3, 3, 2], 'today'],
+      ['FE', 'Fernanda Lopes', 'Sumiu há 14 dias', 'warning', [3, 1, 0, 0], 'risk'],
+      ['GP', 'Gustavo Prado', '2x por semana', 'muted', [2, 2, 1, 1], ''],
+      ['GR', 'Gabi Rocha', 'RX desde outubro', 'muted', [4, 4, 3, 4], 'today'],
+      ['HC', 'Helena Costa', 'Frequência caiu pela metade', 'warning', [4, 4, 2, 1], 'risk'],
+      ['TL', 'Thiago Lima', '', 'muted', [3, 3, 4, 3], 'today']
+    ];
+    const keys = ['', 'today', 'risk', 'new'];
+    const names = ['Todos', 'Hoje', 'Em risco', 'Novos'];
+    const filters = names.map((l, i) => ({ l, on: i === f, bg: i === f ? 'var(--text)' : 'transparent', fg: i === f ? 'var(--bg)' : 'var(--text)', bd: i === f ? 'var(--text)' : 'var(--border-strong)', pick: () => this.setState({ f: i }) }));
+    const col = { info: 'var(--info)', warning: 'var(--warning)', muted: 'var(--text-muted)' };
+    const rows = all.filter((r) => !keys[f] || r[5] === keys[f]).map(([i, n, s, c, w]) => ({
+      i, n, s: s || 'Em dia', sc: col[c],
+      bars: w.map((v) => (v === 0 ? 'var(--border)' : v >= 3 ? 'var(--accent)' : 'var(--text-muted)')),
+      freqLabel: 'Presenças por semana: ' + w.join(', ')
+    }));
+    const I = ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', 'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4', 'M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M18 14a6 6 0 0 1 4 6', 'M5 12h.01M12 12h.01M19 12h.01'];
+    const tabs = [['Hoje', 'Hoje.dc.html'], ['Agenda', 'Extra.dc.html'], ['Treinos', 'Wod.dc.html'], ['Alunos', 'Alunos.dc.html'], ['Mais', '../aluno/conta/Trocar.dc.html']]
+      .map(([l, href], n) => ({ l, href, i: I[n], cur: n === 3 ? 'page' : 'false', fg: n === 3 ? 'var(--accent-ink)' : 'var(--text-muted)' }));
+    return { filters, rows, tabs };
+  }
+}
+</script>
+</body>
+</html>

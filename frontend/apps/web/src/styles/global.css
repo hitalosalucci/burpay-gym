@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+@import '@burpay/tokens/tokens.css';
+@import '@burpay/tokens/tema.css';
+
+@source '../../../../packages/ui/src';
+
+@theme {
+  --color-*: initial; /* só existem as cores do Design System */
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-disabled: var(--text-disabled);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-secondary: var(--secondary);
+  --color-streak: var(--streak);
+  --color-streak-soft: var(--streak-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-notice-general: var(--notice-general);
+  --color-notice-class: var(--notice-class);
+  --color-notice-event: var(--notice-event);
+  --color-notice-payment: var(--notice-payment);
+  --color-notice-workout: var(--notice-workout);
+  --color-notice-reminder: var(--notice-reminder);
+  --color-plate-green: var(--plate-green);
+  --color-plate-yellow: var(--plate-yellow);
+  --color-plate-blue: var(--plate-blue);
+  --color-plate-red: var(--plate-red);
+  --color-avatar-1: var(--avatar-1);
+  --color-avatar-2: var(--avatar-2);
+  --color-avatar-3: var(--avatar-3);
+  --color-avatar-4: var(--avatar-4);
+  --color-avatar-5: var(--avatar-5);
+  --color-avatar-6: var(--avatar-6);
+  --color-platform-graphite: var(--platform-graphite);
+  --color-platform-chalk: var(--platform-chalk);
+  --color-platform-cobalt: var(--platform-cobalt);
+
+  --radius-card: var(--r-card);
+  --radius-ctl: var(--r-ctl);
+  --radius-day: var(--r-day);
+
+  --shadow-sheet: var(--shadow-sheet);
+
+  --ease-saida: var(--curva-saida);
+  --ease-entrada: var(--curva-entrada);
+}
+
+@custom-variant tema-claro ([data-theme='claro'] &);
+
+/* Marca da plataforma: telas neutras (antes de identificar a academia) e super-admin. */
+[data-plataforma] {
+  --bg: var(--platform-graphite);
+  --text: var(--platform-chalk);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    background: var(--bg);
+  }
+  body {
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+  }
+  input,
+  select,
+  textarea {
+    font-size: max(16px, 1em); /* iPhone não dá zoom ao focar (ADR 0005) */
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}

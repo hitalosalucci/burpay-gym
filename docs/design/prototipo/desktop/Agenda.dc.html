@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dono · agenda e exceções</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0B0C0A}
+a{color:var(--accent-ink)}
+.hov:hover{background:var(--surface-raised)}
+
+</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};min-height:1100px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-wrap:wrap">
+<nav aria-label="Menu do dono" style="flex:1 1 220px;max-width:240px;box-sizing:border-box;padding:24px 16px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="width:40px;height:40px;background:var(--accent);color:var(--on-accent);border-radius:var(--r-ctl);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:17px">{{brand.mono}}</span>
+<span style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;line-height:1">{{brand.NAME}}</span><span style="font-size:12px;color:var(--text-muted)">2 unidades</span></span>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="12">
+<a href="{{m.href}}" aria-current="{{m.cur}}" class="{{m.cls}}" style="height:40px;padding:0 12px;display:flex;align-items:center;text-decoration:none;font-size:15px;font-weight:600;border-radius:var(--r-ctl);color:{{m.fg}};background:{{m.bg}}">{{m.n}}</a>
+</sc-for>
+</div>
+<div style="margin-top:auto;display:flex;align-items:center;gap:6px;color:var(--text-disabled)"><span style="font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:16px">BURPAY</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:10px;border:1px solid currentColor;padding:0 3px">GYM</span></div>
+</nav>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px 40px;display:flex;flex-direction:column;gap:24px">
+<header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">{{brand.UNIT}} · 52 AULAS POR SEMANA</span>
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:48px;line-height:1">AGENDA</h1>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><div role="group" aria-label="Unidade" style="display:flex;border:1px solid var(--border-strong);border-radius:var(--r-ctl);overflow:hidden">
+<sc-for list="{{units}}" as="s" hint-placeholder-count="3"><button type="button" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="height:40px;padding:0 14px;border:0;background:{{s.bg}};color:{{s.fg}};font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">{{s.l}}</button></sc-for>
+</div><button type="button" style="height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:19px;letter-spacing:0.5px;cursor:pointer">NOVA AULA</button></div>
+</header>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<section aria-label="Grade semanal" style="flex:3 1 620px;min-width:0;border:1px solid var(--border);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">GRADE · SEMANA DE 07 A 13/12</h2>
+<div style="display:flex;gap:12px;font-size:12px;color:var(--text-muted)">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;background:var(--accent)"></span>CrossFit</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;background:var(--secondary)"></span>LPO</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;background:var(--info)"></span>Mobilidade</span>
+</div>
+</div>
+<div style="overflow-x:auto">
+<div style="min-width:760px;display:grid;grid-template-columns:56px repeat(7, minmax(0, 1fr));gap:4px">
+<span></span>
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="7"><span style="padding:0 4px 6px;font-size:12px;font-weight:600;color:{{c.fc}}">{{c.l}}</span></sc-for>
+<sc-for list="{{cells}}" as="x" hint-placeholder-count="64">
+<div title="{{x.tip}}" style="min-height:54px;box-sizing:border-box;padding:6px 8px;border-radius:calc(var(--r-card) / 2);background:{{x.bg}};border:{{x.bd}};display:flex;flex-direction:column;justify-content:center;gap:2px">
+<span style="display:flex;align-items:center;gap:6px;font-size:{{x.fs}};font-weight:600;color:{{x.fc}}"><span style="width:8px;height:8px;flex:none;background:{{x.dot}};display:{{x.dd}}"></span>{{x.t}}</span>
+<span style="font-size:11px;color:var(--text-muted)">{{x.s}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<span style="font-size:13px;color:var(--text-muted)">Clique numa aula para mudar coach, vagas ou horário. A mudança vale para as próximas semanas; uma data só vira exceção.</span>
+</section>
+<section aria-label="Exceções" style="flex:1 1 320px;min-width:0;border:1px solid var(--border);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">EXCEÇÕES</h2><button type="button" style="height:44px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">Nova exceção</button></div>
+<sc-for list="{{exc}}" as="e" hint-placeholder-count="5">
+<div style="display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--border)">
+<span style="width:52px;flex:none;display:flex;flex-direction:column;align-items:center"><span style="font-size:11px;font-weight:600;color:var(--text-muted)">{{e.w}}</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:26px;line-height:1">{{e.d}}</span></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:600;color:{{e.c}}">{{e.t}}</span><span style="font-size:13px;line-height:1.35;color:var(--text-muted)">{{e.s}}</span></span>
+</div>
+</sc-for>
+<div style="display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--text-muted);padding-top:6px;border-top:1px solid var(--border)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8h.01M11 12h1v5h1"/></svg><span>Dia fechado avisa os alunos com reserva e não quebra a sequência de quem bate a meta.</span></div>
+</section>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  _vals() {
+    const B = burpayBrand();
+    const menu = [['Painel', 'Painel'], ['Alunos', 'Alunos'], ['Financeiro', 'Financeiro'], ['Planos', 'Planos'], ['Agenda', 'Agenda'], ['Eventos', 'Eventos'], ['Avisos', 'Avisos'], ['Equipe e permissões', 'Equipe'], ['Regras', 'Regras'], ['Cadastro do aluno', 'Formulario'], ['Unidades', 'Unidades'], ['Marca', 'Marca']].map(([n, f]) => ({ n, href: f + '.dc.html', cur: f === 'Agenda' ? 'page' : 'false', cls: f === 'Agenda' ? '' : 'hov', fg: f === 'Agenda' ? 'var(--on-accent)' : 'var(--text-muted)', bg: f === 'Agenda' ? 'var(--accent)' : 'transparent' }));
+
+    const days = ['SEG 07', 'TER 08', 'QUA 09', 'QUI 10', 'SEX 11', 'SÁB 12', 'DOM 13'];
+    const cols = days.map((l, i) => ({ l, fc: i === 2 ? 'var(--accent-ink)' : 'var(--text-muted)' }));
+    const T = { C: ['CrossFit', 'var(--accent)'], L: ['LPO', 'var(--secondary)'], M: ['Mobilidade', 'var(--info)'] };
+    const grid = {
+      '06:00': ['C Bia 16', 'C Bia 16', 'C Bia 16', 'C Bia 16', 'C Bia 16', '', ''],
+      '07:00': ['C Davi 16', 'C Davi 16', 'C Davi 16', 'C Davi 16', 'C Davi 16', '', ''],
+      '08:00': ['', '', '', '', '', 'M Lu 12', ''],
+      '09:30': ['', '', '', '', '', 'C Bia 20', ''],
+      '12:00': ['C Lu 12', 'L Davi 10', 'C Lu 12', 'L Davi 10', 'C Lu 12', '', ''],
+      '17:00': ['M Lu 12', '', 'M Lu 12', '', '', '', ''],
+      '18:00': ['C Bia 16', 'C Bia 16', 'C Bia 16', 'C Bia 16', 'C Bia 16', '', ''],
+      '19:00': ['C Davi 16', 'C Davi 16', 'C Davi 16', 'C Davi 16', 'C Rafa 12*', '', '']
+    };
+    const cells = [];
+    Object.keys(grid).forEach((h) => {
+      cells.push({ t: h, s: '', bg: 'transparent', bd: '0', fs: '13px', fc: 'var(--text-muted)', dot: 'transparent', dd: 'none', tip: h });
+      grid[h].forEach((v, i) => {
+        if (!v) { cells.push({ t: '', s: '', bg: 'transparent', bd: '1px dashed var(--border)', fs: '12px', fc: 'var(--text)', dot: 'transparent', dd: 'none', tip: days[i] + ' ' + h + ': sem aula' }); return; }
+        const [k, coach, vagas] = v.split(' ');
+        const extra = vagas.endsWith('*');
+        const sat = i === 5;
+        cells.push({ t: T[k][0], s: coach + ' · ' + vagas.replace('*', '') + ' vagas' + (extra ? ' · extra' : sat ? ' · novo' : ''), bg: 'var(--surface)', bd: extra || sat ? '1px dashed var(--accent)' : '1px solid var(--border)', fs: '12px', fc: 'var(--text)', dot: T[k][1], dd: 'block', tip: days[i] + ' ' + h + ': ' + T[k][0] + ' com ' + coach });
+      });
+    });
+    const exc = [
+      { w: 'SÁB', d: '12', t: 'Sábado com nova grade', s: '08:00 Mobilidade e 09:30 CrossFit. 18 reservas das 10:00 movidas para 09:30.', c: 'var(--text)' },
+      { w: 'QUI', d: '24', t: 'Véspera de Natal: até 12:00', s: '18:00 e 19:00 canceladas. 31 alunos avisados.', c: 'var(--warning)' },
+      { w: 'SEX', d: '25', t: 'Natal: box fechado', s: 'Sem aulas. A semana não quebra sequência.', c: 'var(--danger)' },
+      { w: 'QUI', d: '31', t: 'Réveillon: só 07:00 e 08:00', s: 'Aulão às 08:00 no lugar do 12:00.', c: 'var(--warning)' },
+      { w: 'SEX', d: '01', t: 'Ano-novo: box fechado', s: 'Volta no sábado, 02/01.', c: 'var(--danger)' }
+    ];
+    const units = [{ l: (B.unit), on: true, bg: 'var(--text)', fg: 'var(--bg)', pick: () => {} }, { l: 'Campinas', on: false, bg: 'transparent', fg: 'var(--text-muted)', pick: () => {} }];
+    return { menu, cols, cells, exc, units };
+  }
+}
+</script>
+</body>
+</html>

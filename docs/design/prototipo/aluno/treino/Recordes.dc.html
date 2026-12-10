@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Recordes pessoais</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}a{color:var(--accent-ink)}</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-direction:column">
+
+<main style="flex:1;min-height:0;padding:20px 16px 12px;display:flex;flex-direction:column;gap:14px">
+<header style="display:flex;align-items:center;gap:12px">
+<a href="../Evolucao.dc.html" aria-label="Voltar para evolução" style="width:44px;height:44px;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:var(--r-ctl);color:var(--text)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+<h1 style="flex:1;margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:36px;line-height:1">RECORDES</h1>
+<button type="button" aria-label="Adicionar recorde" style="width:44px;height:44px;flex:none;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+</header>
+
+<section aria-label="Último recorde" style="padding:14px;border:1px solid var(--plate-yellow);border-radius:var(--r-card);display:flex;align-items:center;gap:14px">
+<span aria-hidden="true" style="width:56px;height:56px;flex:none;box-sizing:border-box;border-radius:28px;border:8px solid var(--plate-yellow)"></span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">NOVO · HOJE</span><span style="font-weight:600">Fran (benchmark)</span><span style="font-size:13px;color:var(--text-muted)">48 s melhor que em outubro</span></span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">7:42</span>
+</section>
+
+<div role="tablist" aria-label="Categorias" style="display:flex;gap:6px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="4">
+<button type="button" role="tab" aria-selected="{{c.on}}" onClick="{{c.pick}}" style="height:38px;padding:0 12px;border:1px solid {{c.bd}};border-radius:var(--r-ctl);background:{{c.bg}};color:{{c.fg}};font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">{{c.l}}</button>
+</sc-for>
+</div>
+
+<ul role="tabpanel" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<li style="display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--border)">
+<span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:600;font-size:15px">{{r.n}}</span><span style="font-size:13px;color:var(--text-muted)">{{r.d}}</span></span>
+<span style="display:flex;flex-direction:column;align-items:flex-end"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:30px;line-height:1;font-variant-numeric:tabular-nums">{{r.v}}</span><span style="font-size:12px;font-weight:600;color:{{r.tc}}">{{r.t}}</span></span>
+</li>
+</sc-for>
+</ul>
+</main>
+
+<nav aria-label="Navegação principal" style="height:72px;flex:none;border-top:1px solid var(--border);background:var(--bg);display:grid;grid-template-columns:repeat(5, minmax(0, 1fr))">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a href="{{t.href}}" aria-current="{{t.cur}}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:{{t.fg}};font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{t.i}}"/></svg>{{t.l}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { cat: 0 }; }
+  _vals() {
+    const B = burpayBrand();
+    const cat = this.state.cat;
+    const data = [
+      [['Back squat', '125 kg', '12/11/2026', '+5 kg'], ['Deadlift', '160 kg', '28/10/2026', '+10 kg'], ['Front squat', '100 kg', '03/09/2026', ''], ['Strict press', '57,5 kg', '19/11/2026', '+2,5 kg'], ['Push press', '80 kg', '05/08/2026', '']],
+      [['Clean', '90 kg', '25/11/2026', '+5 kg'], ['Snatch', '65 kg', '14/10/2026', ''], ['Clean & jerk', '85 kg', '25/11/2026', '+2,5 kg'], ['Power snatch', '57,5 kg', '30/09/2026', '']],
+      [['Pull-up seguidos', '22', '02/12/2026', '+4'], ['Toes to bar seguidos', '18', '11/11/2026', ''], ['Handstand push-up', '9', '20/11/2026', '+3'], ['Muscle-up', '3', '06/12/2026', 'primeiro']],
+      [['Fran', '7:42', 'hoje', '−48 s'], ['Grace', '4:15', '08/10/2026', ''], ['Helen', '11:02', '17/09/2026', '−21 s'], ['Cindy', '17 rounds', '22/10/2026', '+2']]
+    ];
+    const cats = ['Força', 'LPO', 'Ginástica', 'Benchmarks'].map((l, i) => {
+      const on = i === cat;
+      return { l, on, bg: on ? 'var(--text)' : 'transparent', fg: on ? 'var(--bg)' : 'var(--text)', bd: on ? 'var(--text)' : 'var(--border-strong)', pick: () => this.setState({ cat: i }) };
+    });
+    const rows = data[cat].map(([n, v, d, t]) => ({ n, v, d: d === 'hoje' ? 'Hoje' : 'Em ' + d, t: t || 'mantido', tc: t ? 'var(--success)' : 'var(--text-muted)' }));
+    const I = ['M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z', 'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4', 'M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8', 'M3 17l6-6 4 4 8-8M15 7h6v6', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'];
+    const tabs = [['Início', '../Home.dc.html'], ['Agenda', '../Agenda.dc.html'], ['Treino', '../Treino.dc.html'], ['Evolução', '../Evolucao.dc.html'], ['Conta', '../conta/Conta.dc.html']]
+      .map(([l, href], n) => ({ l, href, i: I[n], cur: n === 3 ? 'page' : 'false', fg: n === 3 ? 'var(--accent-ink)' : 'var(--text-muted)' }));
+    return { cats, rows, tabs };
+  }
+}
+</script>
+</body>
+</html>

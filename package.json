@@ -1,0 +1,51 @@
+{
+  "name": "burpay-gym",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@10.34.10",
+  "engines": {
+    "node": ">=24 <25",
+    "pnpm": ">=10 <11"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=@burpay/web",
+    "build": "turbo run build --filter=@burpay/web",
+    "start": "pnpm --filter @burpay/web start",
+    "storybook": "pnpm --filter @burpay/web storybook",
+    "storybook:test": "pnpm --filter @burpay/web storybook:test",
+    "test": "turbo run test",
+    "e2e": "pnpm --filter @burpay/web e2e",
+    "typecheck": "turbo run typecheck",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,mjs,js}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,css,yml,yaml}": [
+      "prettier --write"
+    ]
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@next/eslint-plugin-next": "16.5.1",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.5.1",
+    "eslint-import-resolver-typescript": "4.4.6",
+    "eslint-plugin-boundaries": "7.4.5",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.0",
+    "prettier": "3.10.2",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "turbo": "2.11.14",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0"
+  }
+}

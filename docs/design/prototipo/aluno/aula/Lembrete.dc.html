@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Confirmação obrigatória da aula</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}a{color:var(--accent-ink)}</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;padding:20px 16px 24px;display:flex;flex-direction:column;gap:16px">
+
+<section aria-label="Notificação recebida" style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">VOCÊ TOCOU NESTE AVISO</span>
+<div style="display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:var(--surface-raised)">
+<span aria-hidden="true" style="width:36px;height:36px;flex:none;border-radius:9px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:15px">{{brand.mono}}</span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="display:flex;justify-content:space-between;font-size:13px"><strong style="font-weight:600">{{brand.name}}</strong><span style="color:var(--text-muted)">20:00</span></span><span style="font-size:14px;line-height:1.35">Confirme a aula de amanhã, 07:00. Sem confirmação até 22:00, a vaga vai para a fila.</span></span>
+</div>
+</section>
+
+<sc-if value="{{isAsk}}" hint-placeholder-val="{{true}}">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;gap:4px;padding-top:10px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--warning)">CONFIRMAÇÃO FECHA EM</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:112px;line-height:0.82;font-variant-numeric:tabular-nums">1:58</span>
+<span style="font-size:14px;color:var(--text-muted)">horas · até 22:00 de hoje</span>
+</div>
+<div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--surface)">
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:36px;line-height:1">07:00</span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-weight:600">Quinta, 10/12 · CrossFit</span><span style="font-size:13px;color:var(--text-muted)">Coach Bia · 14 de 16 confirmados · 2 na fila</span></span>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.45;color:var(--text-muted)">Confirme até 22:00 para manter sua vaga.</p>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+<button type="button" onClick="{{yes}}" style="height:56px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px;cursor:pointer">CONFIRMO, VOU</button>
+<button type="button" onClick="{{no}}" style="height:48px;background:transparent;border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-weight:600;font-size:15px;cursor:pointer">Não vou, liberar a vaga</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isYes}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">
+<div aria-hidden="true" style="width:104px;height:104px;border-radius:var(--r-card);background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;transform:rotate(-6deg)"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></div>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:56px;line-height:0.9">CONFIRMADO.<br>07:00 AMANHÃ</span>
+<span style="font-size:15px;line-height:1.45;color:var(--text-muted)">Mudou de ideia? Cancele até 06:00.</span>
+<a href="../Home.dc.html" style="margin-top:24px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px">VOLTAR AO INÍCIO</a>
+</div>
+</sc-if>
+
+<sc-if value="{{isNo}}" hint-placeholder-val="{{false}}">
+<div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px">
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:56px;line-height:0.9">VAGA LIBERADA</span>
+<span style="font-size:15px;line-height:1.45;color:var(--text-muted)">Obrigado por avisar. Não conta como falta.</span>
+<a href="../Agenda.dc.html" style="height:56px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px">ESCOLHER OUTRO HORÁRIO</a>
+<button type="button" onClick="{{undo}}" style="height:44px;border:0;background:transparent;color:var(--accent-ink);font-family:Barlow;font-weight:600;font-size:15px;cursor:pointer">Desfazer</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { st: 'ask' }; }
+  _vals() {
+    const B = burpayBrand();
+    const st = this.state.st;
+    return {
+      isAsk: st === 'ask', isYes: st === 'yes', isNo: st === 'no',
+      yes: () => this.setState({ st: 'yes' }), no: () => this.setState({ st: 'no' }), undo: () => this.setState({ st: 'ask' })
+    };
+  }
+}
+</script>
+</body>
+</html>

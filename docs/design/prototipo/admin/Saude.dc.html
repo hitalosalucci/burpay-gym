@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Super-admin · suporte e saúde</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#121212}
+a{color:#8FA2FF}
+.hov:hover{background:var(--surface-raised)}
+
+</style>
+</helmet>
+<div style="min-height:1000px;box-sizing:border-box;background:#121212;color:#F3F1EA;font-family:Barlow, sans-serif;display:flex;flex-wrap:wrap;--bg:#121212;--surface:#1A1A1A;--surface-raised:#242424;--border:#2E2E2E;--border-strong:#6E6A62;--text:#F3F1EA;--text-muted:#A9A59B;--text-disabled:#6E6A62;--accent:#3D5AFE;--on-accent:#FFFFFF;--accent-ink:#8FA2FF;--accent-soft:#161C3A">
+<nav aria-label="Menu da plataforma" style="flex:1 1 220px;max-width:240px;box-sizing:border-box;padding:24px 16px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="display:flex;align-items:center;gap:6px"><span style="font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:24px">BURPAY</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:12px;border:1.5px solid currentColor;padding:0 4px">GYM</span></span>
+<span style="font-size:12px;color:#A9A59B">Plataforma · super-admin</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="4">
+<a href="{{m.href}}" aria-current="{{m.cur}}" class="{{m.cls}}" style="height:40px;padding:0 12px;display:flex;align-items:center;text-decoration:none;font-size:15px;font-weight:600;border-radius:var(--r-ctl);color:{{m.fg}};background:{{m.bg}}">{{m.n}}</a>
+</sc-for>
+</div>
+<div style="margin-top:auto;display:flex;align-items:center;gap:6px;color:var(--text-disabled)"></div>
+</nav>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px 40px;display:flex;flex-direction:column;gap:24px">
+<header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">HOJE, 09/12 · 13:52</span>
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:48px;line-height:1">SUPORTE E SAÚDE</h1>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" style="height:44px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">Página de status</button></div>
+</header>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:12px">
+<sc-for list="{{status}}" as="s" hint-placeholder-count="4">
+<div style="padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:5px;background:{{s.c}}"></span><span style="font-weight:600">{{s.n}}</span></span>
+<span style="font-size:13px;color:{{s.tc}};font-weight:600">{{s.st}}</span>
+<span style="font-size:13px;color:var(--text-muted)">{{s.d}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<section aria-label="Fila de suporte" style="border:1px solid var(--border);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0;flex:3 1 560px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">FILA DE SUPORTE</h2>
+</div>
+
+<div style="overflow-x:auto">
+<table style="width:100%;min-width:640px;border-collapse:collapse;font-size:14px">
+<thead><tr><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap;padding-left:0">ACADEMIA</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">ASSUNTO</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">PRIORIDADE</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">RESPONDER ATÉ</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap;text-align:right;padding-right:0">ACESSO</th></tr></thead>
+<tbody><sc-for list="{{tickets}}" as="t" hint-placeholder-count="5"><tr><td style="padding:10px 12px;border-top:1px solid var(--border);padding-left:0;font-weight:600">{{t.g}}</td><td style="padding:10px 12px;border-top:1px solid var(--border)">{{t.a}}</td><td style="padding:10px 12px;border-top:1px solid var(--border);color:{{t.pc}};font-weight:600">{{t.p}}</td><td style="padding:10px 12px;border-top:1px solid var(--border);font-variant-numeric:tabular-nums">{{t.sla}}</td><td style="padding:10px 12px;border-top:1px solid var(--border);text-align:right;padding-right:0"><button type="button" style="height:34px;padding:0 12px;border:1px solid var(--border-strong);border-radius:6px;background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:13px;white-space:nowrap">{{t.ac}}</button></td></tr></sc-for></tbody>
+</table>
+</div>
+<span style="font-size:13px;line-height:1.4;color:var(--text-muted)">Entrar no painel de uma academia pede permissão do dono, vale por 2 horas e fica no histórico dela.</span>
+</section><section aria-label="Incidentes" style="border:1px solid var(--border);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0;flex:2 1 320px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">ÚLTIMOS INCIDENTES</h2>
+</div>
+
+<sc-for list="{{inc}}" as="i" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--border)"><span style="display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--text-muted)"><span>{{i.d}}</span><span style="color:{{i.c}};font-weight:600">{{i.s}}</span></span><span style="font-weight:600">{{i.t}}</span><span style="font-size:13px;line-height:1.4;color:var(--text-muted)">{{i.x}}</span></div></sc-for>
+</section>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const menu = [['Academias', 'Academias'], ['Nova academia', 'Nova'], ['Cobrança SaaS', 'Cobranca'], ['Suporte e saúde', 'Saude']].map(([n, f]) => ({ n, href: f + '.dc.html', cur: f === 'Saude' ? 'page' : 'false', cls: f === 'Saude' ? '' : 'hov', fg: f === 'Saude' ? 'var(--on-accent)' : 'var(--text-muted)', bg: f === 'Saude' ? 'var(--accent)' : 'transparent' }));
+
+    const status = [
+      ['App e PWA', 'Funcionando', 'Tempo de resposta 180 ms', 'var(--success)'],
+      ['Mercado Pago (avisos de pagamento)', 'Funcionando', 'Último aviso há 40 s', 'var(--success)'],
+      ['Push', 'Lento', 'iPhone: entrega média de 3 min', 'var(--warning)'],
+      ['SMS de código', 'Funcionando', '99,2% entregues hoje', 'var(--success)']
+    ].map(([n, st, d, c]) => ({ n, st, d, c, tc: c }));
+    const tickets = [
+      ['Studio Tração', 'Não consegue conectar o Mercado Pago', 'Alta', '14:30', 'Pedir acesso'],
+      ['Kettle 9', 'Aluno cobrado duas vezes no cartão', 'Alta', '15:10', 'Pedir acesso'],
+      ['Forja Barbell Club', 'Como exportar a lista de alunos?', 'Normal', 'amanhã 10:00', 'Responder'],
+      ['Academia Maré', 'Quer ranking separado por unidade', 'Baixa', 'sex 18:00', 'Responder'],
+      ['Usina Box', 'Push de lembrete chegando atrasado', 'Normal', '17:00', 'Acesso ativo · 1h20']
+    ].map(([g, a, p, sla, ac]) => ({ g, a, p, sla, ac, pc: p === 'Alta' ? 'var(--danger)' : p === 'Normal' ? 'var(--text)' : 'var(--text-muted)' }));
+    const inc = [
+      ['Hoje, 11:40', 'Em andamento', 'Push lento no iPhone', 'Fila de envio com atraso. Lembretes de aula saem até 3 min depois.', 'var(--warning)'],
+      ['02/12, 07:05', 'Resolvido em 18 min', 'Check-in fora do ar às 7h', 'Pico de acesso. Aumentamos a capacidade no horário.', 'var(--text-muted)'],
+      ['21/11, 22:10', 'Resolvido em 6 min', 'Avisos do Mercado Pago atrasados', 'Pagamentos confirmados com atraso; nenhum aluno bloqueado por engano.', 'var(--text-muted)']
+    ].map(([d, s, t, x, c]) => ({ d, s, t, x, c }));
+    return { menu, status, tickets, inc };
+  }
+}
+</script>
+</body>
+</html>

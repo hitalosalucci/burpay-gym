@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dono · avisos e métricas</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0B0C0A}
+a{color:var(--accent-ink)}
+.hov:hover{background:var(--surface-raised)}
+
+</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};min-height:900px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-wrap:wrap">
+<nav aria-label="Menu do dono" style="flex:1 1 220px;max-width:240px;box-sizing:border-box;padding:24px 16px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="width:40px;height:40px;background:var(--accent);color:var(--on-accent);border-radius:var(--r-ctl);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:17px">{{brand.mono}}</span>
+<span style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;line-height:1">{{brand.NAME}}</span><span style="font-size:12px;color:var(--text-muted)">2 unidades</span></span>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="12">
+<a href="{{m.href}}" aria-current="{{m.cur}}" class="{{m.cls}}" style="height:40px;padding:0 12px;display:flex;align-items:center;text-decoration:none;font-size:15px;font-weight:600;border-radius:var(--r-ctl);color:{{m.fg}};background:{{m.bg}}">{{m.n}}</a>
+</sc-for>
+</div>
+<div style="margin-top:auto;display:flex;align-items:center;gap:6px;color:var(--text-disabled)"><span style="font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:16px">BURPAY</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:10px;border:1px solid currentColor;padding:0 3px">GYM</span></div>
+</nav>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px 40px;display:flex;flex-direction:column;gap:24px">
+<header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">5 AVISOS NA ÚLTIMA SEMANA</span>
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:48px;line-height:1">AVISOS</h1>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><a href="../dono/Aviso.dc.html" style="height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:19px;letter-spacing:0.5px;cursor:pointer">NOVO AVISO</a></div>
+</header>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<section aria-label="Avisos enviados" style="flex:3 1 600px;min-width:0;border:1px solid var(--border);border-radius:var(--r-card);overflow-x:auto">
+<table style="width:100%;min-width:720px;border-collapse:collapse;font-size:14px">
+<thead><tr><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">AVISO</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">FORMATOS</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">PÚBLICO</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap;text-align:right">ABRIRAM</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap;text-align:right">CONFIRMARAM</th></tr></thead>
+<tbody>
+<sc-for list="{{list}}" as="a" hint-placeholder-count="6">
+<tr onClick="{{a.pick}}" style="cursor:pointer;background:{{a.bg}}">
+<td style="padding:10px 12px;border-top:1px solid var(--border)"><span style="display:flex;align-items:center;gap:10px"><span style="width:28px;height:28px;flex:none;border-radius:calc(var(--r-card) / 2);background:{{a.c}};color:#0B0C0A;display:flex;align-items:center;justify-content:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{a.i}}"/></svg></span><span style="display:flex;flex-direction:column"><button type="button" onClick="{{a.pick}}" style="padding:0;border:0;background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:14px;text-align:left;cursor:pointer">{{a.t}}</button><span style="font-size:12px;color:var(--text-muted)">{{a.when}} · {{a.by}}</span></span></span></td>
+<td style="padding:10px 12px;border-top:1px solid var(--border);font-size:13px">{{a.f}}</td>
+<td style="padding:10px 12px;border-top:1px solid var(--border);font-size:13px;white-space:nowrap">{{a.p}}</td>
+<td style="padding:10px 12px;border-top:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums">{{a.o}}</td>
+<td style="padding:10px 12px;border-top:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums;color:{{a.cc}}">{{a.k}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</section>
+<section aria-label="Métricas do aviso" style="flex:2 1 380px;min-width:0;border:1px solid var(--border);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:16px">
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">{{sel.when}} · {{sel.f}}</span><h2 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:30px;line-height:1">{{sel.t}}</h2></span>
+<div style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{funnel}}" as="x" hint-placeholder-count="3">
+<div title="{{x.tip}}" style="display:flex;flex-direction:column;gap:4px">
+<div style="display:flex;justify-content:space-between;font-size:14px"><span>{{x.l}}</span><span style="font-weight:600;font-variant-numeric:tabular-nums">{{x.v}}</span></div>
+<div style="height:14px;background:var(--surface-raised)"><div style="height:14px;width:{{x.w}};background:{{x.c}};border-radius:0 4px 4px 0"></div></div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{sel.hasMust}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:6px"><span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">AINDA NÃO CONFIRMARAM · {{sel.missing}}</span><button type="button" style="height:34px;padding:0 12px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:13px">Lembrar todos</button></div>
+<sc-for list="{{missingPeople}}" as="m" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--border);font-size:14px"><span>{{m.n}}</span><span style="color:var(--text-muted)">{{m.s}}</span></div></sc-for>
+</div>
+</sc-if>
+</section>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { sel: 0 }; }
+  _vals() {
+    const B = burpayBrand();
+    const menu = [['Painel', 'Painel'], ['Alunos', 'Alunos'], ['Financeiro', 'Financeiro'], ['Planos', 'Planos'], ['Agenda', 'Agenda'], ['Eventos', 'Eventos'], ['Avisos', 'Avisos'], ['Equipe e permissões', 'Equipe'], ['Regras', 'Regras'], ['Cadastro do aluno', 'Formulario'], ['Unidades', 'Unidades'], ['Marca', 'Marca']].map(([n, f]) => ({ n, href: f + '.dc.html', cur: f === 'Avisos' ? 'page' : 'false', cls: f === 'Avisos' ? '' : 'hov', fg: f === 'Avisos' ? 'var(--on-accent)' : 'var(--text-muted)', bg: f === 'Avisos' ? 'var(--accent)' : 'transparent' }));
+
+    const I = {
+      Geral: ['M3 10v4h4l7 4V6L7 10zM17 9a4 4 0 0 1 0 6', 'var(--notice-general)'],
+      Evento: ['M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z', 'var(--notice-event)'],
+      Treino: ['M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8', 'var(--notice-workout)'],
+      Aula: ['M4 6h16v15H4zM4 10h16M8 3v4M16 3v4', 'var(--notice-class)'],
+      Pagamento: ['M3 7h18v10H3zM3 11h18M7 15h3', 'var(--notice-payment)']
+    };
+    const A = [
+      { cat: 'Geral', t: 'Sábado muda de horário', when: 'Hoje, 18:12', by: 'Marcos (dono)', f: 'Push · Modal · Card', p: (B.unit + ' · 162'), sent: 162, open: 131, must: 109 },
+      { cat: 'Evento', t: 'Throwdown: inscrições abertas', when: 'Ontem, 12:00', by: 'Marcos (dono)', f: 'Push · Banner', p: 'Todos · 212', sent: 212, open: 148, must: null },
+      { cat: 'Treino', t: 'Semana de teste de força', when: 'Seg, 07:30', by: 'Coach Bia', f: 'Card', p: 'Todos · 212', sent: 212, open: 97, must: null },
+      { cat: 'Aula', t: 'Aula das 06:00 de quinta cancelada', when: 'Seg, 20:04', by: 'Coach Davi', f: 'Push', p: 'Reservas · 14', sent: 14, open: 14, must: null },
+      { cat: 'Pagamento', t: 'Pix de dezembro disponível', when: '30/11', by: 'automático', f: 'Push · Banner', p: 'Pix mensal · 49', sent: 49, open: 44, must: null }
+    ];
+    const sel = this.state.sel;
+    const pct = (a, b) => Math.round(a / b * 100) + '%';
+    const list = A.map((a, i) => ({ t: a.t, when: a.when, by: a.by, f: a.f, p: a.p, i: I[a.cat][0], c: I[a.cat][1], o: pct(a.open, a.sent), k: a.must === null ? 'não pede' : a.must + ' · ' + pct(a.must, a.sent), cc: a.must === null ? 'var(--text-muted)' : 'var(--text)', bg: i === sel ? 'var(--accent-soft)' : 'transparent', pick: () => this.setState({ sel: i }) }));
+    const s = A[sel];
+    const funnel = [['Entregues', s.sent, 'var(--text-muted)'], ['Abriram', s.open, 'var(--text-muted)']].concat(s.must === null ? [] : [['Confirmaram leitura', s.must, 'var(--accent)']])
+      .map(([l, v, c]) => ({ l, v: v + ' · ' + pct(v, s.sent), w: pct(v, s.sent), c, tip: l + ': ' + v + ' de ' + s.sent }));
+    const missingPeople = [['Caio Ribeiro', 'não abriu'], ['Helena Costa', 'abriu 18:40'], ['Diego Santos', 'não abriu'], ['Fernanda Lopes', 'abriu 19:02']].map(([n, st]) => ({ n, s: st }));
+    return { menu, list, funnel, missingPeople, sel: { t: s.t, when: s.when, f: s.f, hasMust: s.must !== null, missing: s.must === null ? 0 : s.sent - s.must } };
+  }
+}
+</script>
+</body>
+</html>

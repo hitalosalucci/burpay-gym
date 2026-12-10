@@ -1,0 +1,125 @@
+import { NextResponse, type NextRequest } from 'next/server';
+import { z } from 'zod';
+import { Perfil, type CookieSessao, type ErroApi } from '@burpay/contracts';
+import { fonte, mockPermitido } from '@/data/config';
+import { servicos } from '@/data/servicos';
+import {
+  CODIGO_LOGIN_MOCK,
+  contaPorCelular,
+  contaPorId,
+  montarSessaoMock,
+} from '@/data/sessao/sessao.mock';
+import {
+  assinarSessao,
+  lerSessao,
+  NOME_COOKIE_SESSAO,
+  opcoesDoCookie,
+  segredoDaSessao,
+} from '@/lib/sessao/cookie';
+
+/**
+ * Sessão simulada (ADR 0014). Só existe com NEXT_PUBLIC_DADOS_SESSAO=mock e fora de produção
+ * (ou com PERMITIR_MOCK_EM_PRODUCAO=1 em prévias).
+ */
+const Pedido = z.object({
+  academia: z.string().nullable(),
+  celular: z.string().optional(),
+  codigo: z.string().optional(),
+  contaId: z.string().optional(),
+  perfilAtivo: Perfil.optional(),
+});
+
+const erro = (codigo: ErroApi['codigo'], status: number) =>
+  NextResponse.json({ codigo, mensagem: codigo } satisfies ErroApi, { status });
+
+function disponivel() {
+  return fonte.sessao === 'mock' && mockPermitido();
+}
+
+async function contexto(slug: string | null) {
+  if (slug === null) return { academia: null, academiaId: null } as const;
+  const academia = await servicos.academias.porSlug(slug);
+  return academia ? ({ academia, academiaId: academia.id } as const) : null;
+}
+
+const seguro = (req: NextRequest) => req.nextUrl.protocol === 'https:';
+
+async function gravar(req: NextRequest, slug: string | null, dados: CookieSessao) {
+  const ctx = await contexto(slug);
+  const sessao = montarSessaoMock(dados);
+  if (!ctx || !sessao) return erro('SESSAO_EXPIRADA', 401);
+  const resposta = NextResponse.json(sessao);
+  resposta.cookies.set(
+    NOME_COOKIE_SESSAO,
+    await assinarSessao(dados, segredoDaSessao()),
+    opcoesDoCookie(ctx.academia?.endereco ?? null, seguro(req)),
+  );
+  return resposta;
+}
+
+async function atual(req: NextRequest, slug: string | null) {
+  const ctx = await contexto(slug);
+  if (!ctx) return null;
+  const cookie = await lerSessao(req.cookies.get(NOME_COOKIE_SESSAO)?.value, segredoDaSessao());
+  if (!cookie || cookie.academiaId !== ctx.academiaId) return null;
+  return cookie;
+}
+
+const slugDaBusca = (req: NextRequest) => req.nextUrl.searchParams.get('academia');
+
+export async function GET(req: NextRequest) {
+  if (!disponivel()) return erro('NAO_ENCONTRADO', 404);
+  const cookie = await atual(req, slugDaBusca(req));
+  return NextResponse.json(cookie ? montarSessaoMock(cookie) : null);
+}
+
+/** Entrar: por celular + código (tela Entrar) ou direto por conta (barra de desenvolvimento). */
+export async function POST(req: NextRequest) {
+  if (!disponivel()) return erro('NAO_ENCONTRADO', 404);
+  const pedido = Pedido.safeParse(await req.json().catch(() => null));
+  if (!pedido.success) return erro('ERRO_INTERNO', 400);
+  const { academia: slug, celular, codigo, contaId } = pedido.data;
+  const ctx = await contexto(slug);
+  if (!ctx) return erro('NAO_ENCONTRADO', 404);
+
+  let conta;
+  if (contaId) {
+    conta = contaPorId(ctx.academiaId, contaId);
+  } else {
+    if (codigo !== CODIGO_LOGIN_MOCK || !celular || ctx.academiaId === null) {
+      return erro('CODIGO_INVALIDO', 400);
+    }
+    conta = contaPorCelular(ctx.academiaId, celular);
+  }
+  if (!conta) return erro('CODIGO_INVALIDO', 400);
+  const perfilAtivo =
+    pedido.data.perfilAtivo && (conta.perfis as string[]).includes(pedido.data.perfilAtivo)
+      ? pedido.data.perfilAtivo
+      : conta.perfis[0]!;
+  return gravar(req, slug, { contaId: conta.id, academiaId: ctx.academiaId, perfilAtivo });
+}
+
+/** Trocar de perfil dentro da mesma conta. */
+export async function PATCH(req: NextRequest) {
+  if (!disponivel()) return erro('NAO_ENCONTRADO', 404);
+  const pedido = Pedido.safeParse(await req.json().catch(() => null));
+  if (!pedido.success || !pedido.data.perfilAtivo) return erro('ERRO_INTERNO', 400);
+  const cookie = await atual(req, pedido.data.academia);
+  if (!cookie) return erro('SESSAO_EXPIRADA', 401);
+  const conta = contaPorId(cookie.academiaId, cookie.contaId);
+  if (!conta || !(conta.perfis as string[]).includes(pedido.data.perfilAtivo)) {
+    return erro('SEM_PERMISSAO', 403);
+  }
+  return gravar(req, pedido.data.academia, { ...cookie, perfilAtivo: pedido.data.perfilAtivo });
+}
+
+export async function DELETE(req: NextRequest) {
+  if (!disponivel()) return erro('NAO_ENCONTRADO', 404);
+  const ctx = await contexto(slugDaBusca(req));
+  const resposta = new NextResponse(null, { status: 204 });
+  resposta.cookies.set(NOME_COOKIE_SESSAO, '', {
+    ...opcoesDoCookie(ctx?.academia?.endereco ?? null, seguro(req)),
+    maxAge: 0,
+  });
+  return resposta;
+}

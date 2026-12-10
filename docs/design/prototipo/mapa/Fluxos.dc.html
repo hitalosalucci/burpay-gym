@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mapa de fluxos · Burpay Gym</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#121212}
+a{color:#F3F1EA}
+.chip:hover{border-color:#F3F1EA;background:#1D1D1D}
+</style>
+</helmet>
+<div style="width:1440px;min-height:1500px;box-sizing:border-box;background:#121212;color:#F3F1EA;font-family:Barlow, sans-serif;padding:40px;display:flex;flex-direction:column;gap:28px">
+
+<header style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;align-items:center;gap:8px"><span style="font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:22px">BURPAY</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:13px;border:1.5px solid #F3F1EA;padding:0 4px">GYM</span></span>
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:56px;line-height:0.95">MAPA DE FLUXOS</h1>
+</div>
+<div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">{{readyCount}} <span style="color:#A9A59B">de {{total}} telas</span></span>
+<div style="display:flex;gap:16px;font-size:13px;color:#C9C5BB">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border:1.5px solid #F3F1EA;background:#1D1D1D"></span>Pronta: toque para abrir</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border:1.5px dashed #6E6A62"></span>Na fila de produção</span>
+</div>
+</div>
+</header>
+
+<sc-for list="{{profiles}}" as="p" hint-placeholder-count="6">
+<section aria-label="{{p.name}}" style="display:flex;flex-direction:column;gap:10px;padding-top:18px;border-top:1px solid #2E2E2E">
+<div style="display:flex;align-items:baseline;gap:12px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:32px;line-height:1">{{p.name}}</h2>
+<span style="font-size:14px;color:#A9A59B">{{p.note}}</span>
+</div>
+<sc-for list="{{p.flows}}" as="f" hint-placeholder-count="3">
+<div style="display:flex;gap:16px;align-items:flex-start">
+<span style="width:200px;flex:none;padding-top:9px;font-size:13px;font-weight:600;letter-spacing:1px;color:#A9A59B">{{f.name}}</span>
+<div style="flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+<sc-for list="{{f.screens}}" as="s" hint-placeholder-count="5">
+<sc-if value="{{s.ready}}" hint-placeholder-val="{{true}}">
+<a class="chip" href="{{s.href}}" style="height:36px;box-sizing:border-box;padding:0 12px 0 6px;display:inline-flex;align-items:center;gap:8px;border:1.5px solid #6E6A62;text-decoration:none;color:#F3F1EA;font-size:14px;font-weight:600"><span style="min-width:22px;height:22px;padding:0 4px;box-sizing:border-box;background:#F3F1EA;color:#121212;display:inline-flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:14px">{{s.n}}</span>{{s.label}}</a>
+</sc-if>
+<sc-if value="{{s.planned}}" hint-placeholder-val="{{false}}">
+<span style="height:36px;box-sizing:border-box;padding:0 12px 0 6px;display:inline-flex;align-items:center;gap:8px;border:1.5px dashed #6E6A62;color:#A9A59B;font-size:14px;font-weight:600"><span style="min-width:22px;height:22px;padding:0 4px;box-sizing:border-box;border:1px solid #6E6A62;display:inline-flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:14px">{{s.n}}</span>{{s.label}}</span>
+</sc-if>
+<sc-if value="{{s.arrow}}" hint-placeholder-val="{{true}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#6E6A62" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></sc-if>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+</sc-for>
+
+<p style="margin:0;font-size:13px;line-height:1.5;color:#A9A59B;max-width:900px">As setas mostram a ordem do fluxo. Telas do aluno usam a Usina Box (escuro) e a Academia Maré (claro) como exemplos; o dono configura cor, tema e cantos no editor de marca. Super-admin usa só a marca da plataforma.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    // Telas já publicadas no canvas. Ao publicar uma tela nova, acrescente o caminho aqui.
+    const ready = new Set([
+      'aluno/Encontre', 'aluno/Meta', 'aluno/Home', 'aluno/HomeMare', 'aluno/Agenda', 'aluno/Checkin', 'aluno/Treino', 'aluno/Evolucao', 'aluno/Plano',
+      'professor/Hoje', 'professor/Chamada', 'professor/Wod', 'dono/Painel', 'dono/Aviso', 'desktop/Painel', 'desktop/Marca',
+      'aluno/acesso/Convite', 'aluno/acesso/Abertura', 'aluno/acesso/Entrar', 'aluno/acesso/Conta', 'aluno/acesso/Dados', 'aluno/acesso/Saude', 'aluno/acesso/Planos', 'aluno/acesso/Pagamento', 'aluno/acesso/Notificacoes', 'aluno/acesso/Instalar',
+      'aluno/aula/Aula', 'aluno/aula/Fila', 'aluno/aula/Limite', 'aluno/aula/Lembrete',
+      'aluno/treino/Resultado', 'aluno/treino/Recordes', 'aluno/treino/Ficha', 'aluno/treino/Conquista',
+      'aluno/avisos/Central', 'aluno/avisos/Modal', 'aluno/avisos/Eventos', 'aluno/avisos/Evento',
+      'aluno/conta/Conta', 'aluno/conta/Upgrade', 'aluno/conta/Cancelar', 'aluno/conta/Preferencias', 'aluno/conta/Trocar', 'aluno/conta/Estados',
+      'professor/Lista', 'professor/Alunos', 'professor/Aluno', 'professor/Ficha', 'professor/Extra',
+      'recepcao/Hoje', 'recepcao/Cadastro', 'recepcao/Baixa',
+      'desktop/Alunos', 'desktop/Financeiro', 'desktop/Planos', 'desktop/Agenda', 'desktop/Eventos', 'desktop/Avisos', 'desktop/Equipe', 'desktop/Regras', 'desktop/Formulario', 'desktop/Unidades',
+      'admin/Academias', 'admin/Nova', 'admin/Cobranca', 'admin/Saude'
+    ]);
+    const P = [
+      { name: 'ALUNO', note: 'App e PWA · 37 telas', flows: [
+        ['ACESSO E CADASTRO', [['Encontre seu box', 'aluno/Encontre'], ['Convite', 'aluno/acesso/Convite'], ['Abertura do box', 'aluno/acesso/Abertura'], ['Entrar', 'aluno/acesso/Entrar'], ['Criar conta', 'aluno/acesso/Conta'], ['Dados e campos extras', 'aluno/acesso/Dados'], ['Meta semanal', 'aluno/Meta'], ['Saúde e termos', 'aluno/acesso/Saude'], ['Escolher plano', 'aluno/acesso/Planos'], ['Pagamento', 'aluno/acesso/Pagamento'], ['Notificações', 'aluno/acesso/Notificacoes'], ['Instalar no iPhone', 'aluno/acesso/Instalar']]],
+        ['DIA A DIA', [['Início', 'aluno/Home'], ['Agenda', 'aluno/Agenda'], ['Check-in feito', 'aluno/Checkin'], ['Início claro (Maré)', 'aluno/HomeMare']]],
+        ['EXCEÇÕES DE AULA', [['Detalhe da aula', 'aluno/aula/Aula'], ['Fila de espera', 'aluno/aula/Fila'], ['Limite do plano', 'aluno/aula/Limite'], ['Confirmação obrigatória', 'aluno/aula/Lembrete']]],
+        ['TREINO E EVOLUÇÃO', [['WOD do dia', 'aluno/Treino'], ['Registrar resultado', 'aluno/treino/Resultado'], ['Recordes', 'aluno/treino/Recordes'], ['Ficha em execução', 'aluno/treino/Ficha'], ['Evolução', 'aluno/Evolucao'], ['Conquista nova', 'aluno/treino/Conquista']]],
+        ['AVISOS E EVENTOS', [['Central de avisos', 'aluno/avisos/Central'], ['Aviso obrigatório', 'aluno/avisos/Modal'], ['Eventos', 'aluno/avisos/Eventos'], ['Inscrição paga', 'aluno/avisos/Evento']]],
+        ['CONTA E PLANO', [['Conta', 'aluno/conta/Conta'], ['Meu plano e Pix', 'aluno/Plano'], ['Subir de plano', 'aluno/conta/Upgrade'], ['Cancelar recorrência', 'aluno/conta/Cancelar'], ['Notificações', 'aluno/conta/Preferencias'], ['Trocar box ou papel', 'aluno/conta/Trocar'], ['Estados do app', 'aluno/conta/Estados']]]
+      ] },
+      { name: 'PROFESSOR', note: 'App · 8 telas', flows: [
+        ['AULA', [['Hoje', 'professor/Hoje'], ['Lista e encaixe', 'professor/Lista'], ['Chamada', 'professor/Chamada'], ['Agenda e aula extra', 'professor/Extra']]],
+        ['TREINO E ALUNOS', [['Montar WOD', 'professor/Wod'], ['Alunos', 'professor/Alunos'], ['Perfil do aluno', 'professor/Aluno'], ['Editor de ficha', 'professor/Ficha']]]
+      ] },
+      { name: 'RECEPÇÃO', note: 'App · 3 telas', flows: [
+        ['BALCÃO', [['Hoje', 'recepcao/Hoje'], ['Cadastro rápido', 'recepcao/Cadastro'], ['Baixa manual', 'recepcao/Baixa']]]
+      ] },
+      { name: 'DONO NO CELULAR', note: 'App · 2 telas', flows: [
+        ['DIA', [['Painel', 'dono/Painel'], ['Novo aviso', 'dono/Aviso']]]
+      ] },
+      { name: 'DONO NO DESKTOP', note: 'Web · 12 telas', flows: [
+        ['GESTÃO', [['Painel', 'desktop/Painel'], ['Alunos', 'desktop/Alunos'], ['Financeiro', 'desktop/Financeiro'], ['Planos', 'desktop/Planos'], ['Agenda e exceções', 'desktop/Agenda'], ['Eventos', 'desktop/Eventos']]],
+        ['CONFIGURAÇÃO', [['Avisos e métricas', 'desktop/Avisos'], ['Equipe e permissões', 'desktop/Equipe'], ['Regras', 'desktop/Regras'], ['Formulário de cadastro', 'desktop/Formulario'], ['Unidades', 'desktop/Unidades'], ['Marca', 'desktop/Marca']]]
+      ] },
+      { name: 'SUPER-ADMIN', note: 'Web da plataforma · 4 telas', flows: [
+        ['PLATAFORMA', [['Academias', 'admin/Academias'], ['Nova academia', 'admin/Nova'], ['Cobrança SaaS', 'admin/Cobranca'], ['Suporte e saúde', 'admin/Saude']]]
+      ] }
+    ];
+    let total = 0, readyCount = 0;
+    const profiles = P.map((p) => ({
+      name: p.name, note: p.note,
+      flows: p.flows.map(([name, list]) => ({
+        name,
+        screens: list.map(([label, path], i) => {
+          const ok = ready.has(path);
+          total += 1; if (ok) readyCount += 1;
+          return { n: i + 1, label, href: '/' + path + '.dc.html', ready: ok, planned: !ok, arrow: i < list.length - 1 };
+        })
+      }))
+    }));
+    return { profiles, total, readyCount };
+  }
+}
+</script>
+</body>
+</html>

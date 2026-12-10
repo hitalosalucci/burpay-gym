@@ -1,0 +1,25 @@
+{
+  "name": "@burpay/tokens",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./tokens.css": "./dist/tokens.css",
+    "./tema.css": "./dist/tema.css",
+    "./tokens": "./dist/tokens.ts",
+    "./marca": "./src/marca.ts",
+    "./contraste": "./src/contraste.ts"
+  },
+  "scripts": {
+    "gerar": "tsx scripts/gerar.ts",
+    "typecheck": "pnpm gerar && tsc",
+    "test": "pnpm gerar && vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

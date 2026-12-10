@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Evento: inscrição paga</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}a{color:var(--accent-ink)}</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-direction:column">
+
+<header style="padding:20px 16px 12px;display:flex;align-items:center;gap:12px">
+<a href="Eventos.dc.html" aria-label="Voltar para eventos" style="width:44px;height:44px;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:var(--r-ctl);color:var(--text)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+<span style="flex:1;font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">EVENTO · {{stepLabel}}</span>
+</header>
+
+<sc-if value="{{isForm}}" hint-placeholder-val="{{true}}">
+<main style="flex:1;min-height:0;overflow-y:auto;padding:0 16px 16px;display:flex;flex-direction:column;gap:16px">
+<section style="display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:52px;line-height:0.9">{{brand.SHORT}}<br>THROWDOWN 2027</h1>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+<span style="padding:10px 0;display:flex;flex-direction:column"><span style="font-size:11px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">DATA</span><span style="font-weight:600">Sáb 30/01</span></span>
+<span style="padding:10px 0 10px 10px;border-left:1px solid var(--border);display:flex;flex-direction:column"><span style="font-size:11px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">HORA</span><span style="font-weight:600">08:00–17:00</span></span>
+<span style="padding:10px 0 10px 10px;border-left:1px solid var(--border);display:flex;flex-direction:column"><span style="font-size:11px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">VAGAS</span><span style="font-weight:600">22 de 60</span></span>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.45;color:var(--text-muted)">Três provas no box, premiação por categoria e camiseta do evento. Inscrição até 24/01.</p>
+</section>
+
+<fieldset style="margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px">
+<legend style="padding:0 0 8px;font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">CATEGORIA</legend>
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{c.on}}" onClick="{{c.pick}}" style="text-align:left;height:56px;padding:0 14px;border:{{c.bd}};border-radius:var(--r-ctl);background:{{c.bg}};color:var(--text);font-family:Barlow;display:flex;align-items:center;gap:12px;cursor:pointer">
+<span style="width:22px;height:22px;flex:none;box-sizing:border-box;border-radius:11px;border:2px solid {{c.dot}};display:flex;align-items:center;justify-content:center"><span style="width:10px;height:10px;border-radius:5px;background:{{c.dotIn}}"></span></span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-weight:700;font-size:15px">{{c.l}}</span><span style="font-size:12px;color:var(--text-muted)">{{c.s}}</span></span>
+<span style="font-size:13px;font-weight:600;color:{{c.vc}}">{{c.v}}</span>
+</button>
+</sc-for>
+</fieldset>
+
+<fieldset style="margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:8px">
+<legend style="padding:0 0 8px;font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">CAMISETA</legend>
+<div role="group" style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));border:1px solid var(--border-strong);border-radius:var(--r-ctl);overflow:hidden">
+<sc-for list="{{sizes}}" as="s" hint-placeholder-count="5"><button type="button" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="height:42px;border:0;background:{{s.bg}};color:{{s.fg}};font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">{{s.l}}</button></sc-for>
+</div>
+</fieldset>
+</main>
+<footer style="padding:12px 16px 24px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;font-size:14px"><span style="color:var(--text-muted)">Inscrição · {{catName}}</span><strong style="font-weight:600">R$ 120,00</strong></div>
+<button type="button" onClick="{{toPix}}" style="height:56px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px;cursor:pointer">INSCREVER E PAGAR COM PIX</button>
+</footer>
+</sc-if>
+
+<sc-if value="{{isPix}}" hint-placeholder-val="{{false}}">
+<main style="flex:1;padding:0 16px 16px;display:flex;flex-direction:column;gap:14px;align-items:stretch">
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:44px;line-height:0.92">R$ 120,00<br><span style="font-size:22px;color:var(--text-muted)">THROWDOWN · {{catName}}</span></span>
+<div role="img" aria-label="QR Code Pix" style="align-self:center;width:210px;height:210px;padding:12px;box-sizing:border-box;background:#FFFFFF;display:grid;grid-template-columns:repeat(21, minmax(0, 1fr))"><sc-for list="{{qr}}" as="q" hint-placeholder-count="441"><span style="background:{{q}}"></span></sc-for></div>
+<button type="button" style="height:48px;background:transparent;border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-weight:600;font-size:15px">Copiar código Pix</button>
+<span style="font-size:14px;line-height:1.45;color:var(--text-muted);text-align:center">Pague em até <strong style="color:var(--text)">30 min</strong> para garantir a vaga.</span>
+</main>
+<footer style="padding:12px 16px 24px;border-top:1px solid var(--border)"><div role="status" style="height:56px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--border);border-radius:var(--r-ctl);color:var(--text-muted);font-size:15px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></svg>Esperando o pagamento</div></footer>
+</sc-if>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{false}}">
+<main style="flex:1;padding:0 16px 24px;display:flex;flex-direction:column;gap:16px">
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:56px;line-height:0.9">INSCRIÇÃO<br>CONFIRMADA</span>
+<section aria-label="Sua inscrição" style="border:2px solid var(--accent);border-radius:var(--r-card);overflow:hidden">
+<div style="padding:16px;background:var(--accent);color:var(--on-accent);display:flex;justify-content:space-between;align-items:flex-end">
+<span style="display:flex;flex-direction:column"><span style="font-size:12px;font-weight:700;letter-spacing:1px">{{brand.SHORT}} THROWDOWN 2027</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:36px;line-height:1">{{catName}}</span></span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:44px;line-height:0.9">#038</span>
+</div>
+<div style="padding:14px 16px;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px;background:var(--surface)">
+<span style="display:flex;flex-direction:column"><span style="font-size:11px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">ATLETA</span><span style="font-weight:600">Rafael Nunes</span></span>
+<span style="display:flex;flex-direction:column"><span style="font-size:11px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">CAMISETA</span><span style="font-weight:600">{{size}}</span></span>
+<span style="display:flex;flex-direction:column"><span style="font-size:11px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">CHEGADA</span><span style="font-weight:600">Sáb 30/01, 07:30</span></span>
+<span style="display:flex;flex-direction:column"><span style="font-size:11px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">PAGO</span><span style="font-weight:600">R$ 120 · Pix</span></span>
+</div>
+</section>
+<span style="font-size:14px;line-height:1.45;color:var(--text-muted)">As provas saem em 24/01.</span>
+<a href="Eventos.dc.html" style="margin-top:auto;height:56px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px">VER MEUS EVENTOS</a>
+</main>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { st: 'form', cat: 1, size: 'M' }; }
+  _vals() {
+    const B = burpayBrand();
+    const { st, cat, size } = this.state;
+    const C = [
+      { l: 'Iniciante', s: 'Até 1 ano de CrossFit, sem movimentos de ginástica avançada', v: '9 vagas', vc: 'var(--text-muted)' },
+      { l: 'Scaled', s: 'Cargas e movimentos adaptados', v: '3 vagas', vc: 'var(--warning)' },
+      { l: 'RX', s: 'Padrão completo', v: '10 vagas', vc: 'var(--text-muted)' }
+    ];
+    const cats = C.map((c, i) => {
+      const on = i === cat;
+      return Object.assign({}, c, { on, bd: on ? '2px solid var(--accent)' : '1px solid var(--border)', bg: on ? 'var(--accent-soft)' : 'var(--surface)', dot: on ? 'var(--accent)' : 'var(--border-strong)', dotIn: on ? 'var(--accent)' : 'transparent', pick: () => this.setState({ cat: i }) });
+    });
+    const sizes = ['PP', 'P', 'M', 'G', 'GG'].map((l) => ({ l, on: l === size, bg: l === size ? 'var(--text)' : 'transparent', fg: l === size ? 'var(--bg)' : 'var(--text-muted)', pick: () => this.setState({ size: l }) }));
+    let seed = 23;
+    const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+    const qr = [];
+    for (let r = 0; r < 21; r++) for (let c = 0; c < 21; c++) {
+      const box = (r0, c0) => r >= r0 && r < r0 + 7 && c >= c0 && c < c0 + 7;
+      const ring = (r0, c0) => { const y = r - r0, x = c - c0; return y === 0 || y === 6 || x === 0 || x === 6 || (y >= 2 && y <= 4 && x >= 2 && x <= 4); };
+      let on;
+      if (box(0, 0)) on = ring(0, 0); else if (box(0, 14)) on = ring(0, 14); else if (box(14, 0)) on = ring(14, 0); else on = rnd() > 0.52;
+      qr.push(on ? '#0B0C0A' : '#FFFFFF');
+    }
+    return {
+      cats, sizes, qr, size, catName: C[cat].l.toUpperCase(),
+      isForm: st === 'form', isPix: st === 'pix', isDone: st === 'done',
+      stepLabel: st === 'form' ? 'INSCRIÇÃO' : st === 'pix' ? 'PAGAMENTO' : 'CONFIRMADO',
+      toPix: () => { this.setState({ st: 'pix' }); clearTimeout(this._t); this._t = setTimeout(() => { if (this.state.st === 'pix') this.setState({ st: 'done' }); }, 7000); }
+    };
+  }
+}
+</script>
+</body>
+</html>

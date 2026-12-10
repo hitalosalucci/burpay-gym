@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Conquista desbloqueada</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}a{color:var(--accent-ink)}</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;padding:20px 20px 28px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden">
+
+<header style="display:flex;justify-content:flex-end">
+<a href="../Home.dc.html" aria-label="Fechar" style="width:44px;height:44px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:var(--r-ctl);color:var(--text)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+</header>
+
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center">
+<div aria-hidden="true" style="position:relative;width:250px;height:250px">
+<div style="position:absolute;inset:0;box-sizing:border-box;border-radius:50%;border:34px solid {{plate}}"></div>
+<div style="position:absolute;inset:58px;box-sizing:border-box;border-radius:50%;border:2px solid var(--border)"></div>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:88px;line-height:0.85;font-variant-numeric:tabular-nums">{{num}}</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:18px;letter-spacing:1px;color:var(--text-muted)">{{unit}}</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;align-items:center">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">CONQUISTA NOVA · {{level}}</span>
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:52px;line-height:0.92">{{title}}</h1>
+<p style="margin:0;max-width:300px;font-size:16px;line-height:1.45;color:var(--text-muted)">{{text}}</p>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<button type="button" style="height:56px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg>COMPARTILHAR NO STORY</button>
+<a href="../Evolucao.dc.html" style="height:44px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px">Ver todas as conquistas</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"nivel":{"editor":"enum","options":["verde","amarelo","azul","vermelho"],"default":"amarelo"},"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  _vals() {
+    const B = burpayBrand();
+    const L = {
+      verde: { plate: 'var(--plate-green)', num: '10', unit: 'AULAS', level: 'ANILHA VERDE', title: ('10 AULAS NA ' + B.SHORT), text: 'O começo de tudo. A próxima anilha é a amarela, com 50 aulas.' },
+      amarelo: { plate: 'var(--plate-yellow)', num: '50', unit: 'AULAS', level: 'ANILHA AMARELA', title: ('50 AULAS NA ' + B.SHORT), text: 'Desde março, sem sumir. A próxima anilha é a azul, com 100 aulas.' },
+      azul: { plate: 'var(--plate-blue)', num: '12', unit: 'SEMANAS', level: 'ANILHA AZUL', title: '12 SEMANAS DE META', text: 'Três meses batendo a meta toda semana. Feriado não quebrou a sequência.' },
+      vermelho: { plate: 'var(--plate-red)', num: '1', unit: 'ANO', level: 'ANILHA VERMELHA', title: ('1 ANO DE ' + B.SHORT), text: 'Um ano de box. Isso é carga.' }
+    };
+    return L[this.props.nivel ?? 'amarelo'] || L.amarelo;
+  }
+}
+</script>
+</body>
+</html>

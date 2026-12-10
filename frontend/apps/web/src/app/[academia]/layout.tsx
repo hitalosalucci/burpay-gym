@@ -1,0 +1,49 @@
+import type { Metadata, Viewport } from 'next';
+import type { ReactNode } from 'react';
+import { notFound } from 'next/navigation';
+import { calcularMarca } from '@burpay/tokens';
+import { academiaDoServidor } from '@/data/academias/academias.servidor';
+import { sessaoDoServidor } from '@/data/sessao/sessao.servidor';
+import { DocumentoBase } from '../documento-base';
+
+type Props = { params: Promise<{ academia: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const academia = await academiaDoServidor((await params).academia);
+  if (!academia) return {};
+  return {
+    title: academia.marca.nome,
+    description: academia.marca.frase,
+    applicationName: academia.marca.nomeCurto,
+    appleWebApp: {
+      capable: true,
+      title: academia.marca.nomeCurto,
+      statusBarStyle: academia.marca.tema === 'escuro' ? 'black-translucent' : 'default',
+    },
+  };
+}
+
+export async function generateViewport({ params }: Props): Promise<Viewport> {
+  const academia = await academiaDoServidor((await params).academia);
+  return {
+    width: 'device-width',
+    initialScale: 1,
+    viewportFit: 'cover',
+    themeColor: academia ? calcularMarca(academia.marca).cores.accent : undefined,
+  };
+}
+
+/** Root layout da academia: <html> com marca, tema e cantos já no HTML do servidor (ADR 0006). */
+export default async function LayoutAcademia({
+  params,
+  children,
+}: Props & { children: ReactNode }) {
+  const academia = await academiaDoServidor((await params).academia);
+  if (!academia) notFound();
+  const sessao = await sessaoDoServidor(academia.id);
+  return (
+    <DocumentoBase academia={academia} sessao={sessao}>
+      {children}
+    </DocumentoBase>
+  );
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Instalar o app na tela de início</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}a{color:var(--accent-ink)}</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;padding:24px 20px 28px;display:flex;flex-direction:column;gap:18px">
+
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:48px;line-height:0.9">A {{brand.SHORT}} NA SUA<br>TELA DE INÍCIO</h1>
+
+<div role="group" aria-label="Seu celular" style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));border:1px solid var(--border-strong);border-radius:var(--r-ctl);overflow:hidden">
+<button type="button" aria-pressed="{{ios}}" onClick="{{toIos}}" style="height:44px;border:0;background:{{iosBg}};color:{{iosFg}};font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">iPhone</button>
+<button type="button" aria-pressed="{{android}}" onClick="{{toAndroid}}" style="height:44px;border:0;background:{{andBg}};color:{{andFg}};font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">Android</button>
+</div>
+
+<div aria-hidden="true" style="padding:14px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--surface);display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:12px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="8">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px">
+<div style="width:48px;height:48px;border-radius:12px;background:{{t.bg}};color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:24px;outline:{{t.ring}};outline-offset:3px">{{t.l}}</div>
+<span style="font-size:11px;color:{{t.fg}}">{{t.n}}</span>
+</div>
+</sc-for>
+</div>
+
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<li style="display:flex;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--border)">
+<span style="width:34px;flex:none;font-family:'Barlow Condensed';font-weight:800;font-size:36px;line-height:1;color:var(--accent-ink)">{{s.n}}</span>
+<span style="flex:1;font-size:15px;line-height:1.4">{{s.t}}</span>
+<span style="width:40px;height:40px;flex:none;box-sizing:border-box;border:1px solid var(--border-strong);border-radius:var(--r-ctl);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{s.icon}}"/></svg></span>
+</li>
+</sc-for>
+</ol>
+
+<sc-if value="{{ios}}" hint-placeholder-val="{{true}}">
+<span style="font-size:13px;line-height:1.4;color:var(--text-muted)">No iPhone, os avisos só chegam com o app na tela de início.</span>
+</sc-if>
+
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+<a href="../Home.dc.html" style="height:56px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px">JÁ INSTALEI</a>
+<a href="../Home.dc.html" style="height:44px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:15px">Fazer depois</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { os: 'ios' }; }
+  _vals() {
+    const B = burpayBrand();
+    const ios = this.state.os === 'ios';
+    const names = ['Fotos', 'Mapas', 'Notas', 'Banco', 'Música', 'Clima', (B.name), 'Agenda'];
+    const tiles = names.map((n) => {
+      const me = n === (B.name);
+      return { n, l: me ? B.mono : '', bg: me ? 'var(--accent)' : 'var(--surface-raised)', fg: me ? 'var(--text)' : 'var(--text-muted)', ring: me ? '2px solid var(--text)' : '0' };
+    });
+    const share = 'M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1';
+    const plus = 'M4 4h16v16H4zM12 8v8M8 12h8';
+    const dots = 'M12 5h.01M12 12h.01M12 19h.01';
+    const tap = 'M9 11V5a2 2 0 0 1 4 0v6M13 9a2 2 0 0 1 4 0v3a6 6 0 0 1-6 6H10a4 4 0 0 1-3.5-2L4 12a1.6 1.6 0 0 1 2.7-1.6L9 13';
+    const steps = ios
+      ? [
+        { n: '1', t: 'No Safari, toque em Compartilhar, na barra de baixo.', icon: share },
+        { n: '2', t: 'Role e toque em Adicionar à Tela de Início.', icon: plus },
+        { n: '3', t: ('Abra a ' + B.short + ' pelo ícone novo e entre de novo.'), icon: tap }
+      ]
+      : [
+        { n: '1', t: 'No Chrome, toque no menu de três pontos.', icon: dots },
+        { n: '2', t: 'Toque em Instalar app ou Adicionar à tela inicial.', icon: plus },
+        { n: '3', t: ('Abra a ' + B.short + ' pelo ícone novo.'), icon: tap }
+      ];
+    return {
+      ios, android: !ios, tiles, steps,
+      iosBg: ios ? 'var(--text)' : 'transparent', iosFg: ios ? 'var(--bg)' : 'var(--text-muted)',
+      andBg: !ios ? 'var(--text)' : 'transparent', andFg: !ios ? 'var(--bg)' : 'var(--text-muted)',
+      toIos: () => this.setState({ os: 'ios' }), toAndroid: () => this.setState({ os: 'android' })
+    };
+  }
+}
+</script>
+</body>
+</html>

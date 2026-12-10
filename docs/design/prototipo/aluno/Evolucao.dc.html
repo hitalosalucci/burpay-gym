@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Evolução do aluno</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--accent-ink)}
+</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-direction:column">
+
+<main style="flex:1;min-height:0;padding:16px 16px 12px;display:flex;flex-direction:column;gap:14px">
+
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:36px;line-height:1">EVOLUÇÃO</h1>
+
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+<div style="padding:10px 0;display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">7</span><span style="font-size:12px;color:var(--text-muted)">semanas seguidas<br>recorde: 11</span></div>
+<div style="padding:10px 0 10px 12px;border-left:1px solid var(--border);display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">142</span><span style="font-size:12px;color:var(--text-muted)">aulas em 2026<br>desde jan</span></div>
+<div style="padding:10px 0 10px 12px;border-left:1px solid var(--border);display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums;color:var(--accent-ink)">5/12</span><span style="font-size:12px;color:var(--text-muted)">dezembro<br>contra a meta</span></div>
+</div>
+
+<section aria-label="Dias treinados nos últimos 6 meses" style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:18px">ÚLTIMOS 6 MESES</span><span style="font-size:12px;color:var(--text-muted)">cada quadrado é um dia</span></div>
+<div style="display:grid;grid-template-columns:repeat(26, minmax(0, 1fr));grid-auto-flow:column;grid-template-rows:repeat(7, 10px);gap:3px">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="182"><div style="background:{{c}}"></div></sc-for>
+</div>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text-muted)"><span>jun</span><span>ago</span><span>out</span><span>dez</span></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:18px">CONQUISTAS</span><span style="font-size:12px;color:var(--text-muted)">9 de 24</span></div>
+<div style="display:flex;justify-content:space-between">
+<sc-for list="{{badges}}" as="b" hint-placeholder-count="5">
+<div style="width:62px;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:{{b.op}}"><div style="width:56px;height:56px;border-radius:28px;box-sizing:border-box;border:7px solid {{b.c}};display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:18px">{{b.v}}</div><span style="font-size:11px;line-height:1.2;color:var(--text-muted);text-align:center">{{b.n}}</span></div>
+</sc-for>
+</div>
+</section>
+
+<section aria-label="Ranking de presença de dezembro" style="background:var(--surface);border:1px solid var(--border);padding:12px 14px;display:flex;flex-direction:column;gap:6px;border-radius:var(--r-card)">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:18px">RANKING DE DEZEMBRO</span><span style="font-size:12px;color:var(--text-muted)">presenças · {{brand.unit}}</span></div>
+<div style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="width:22px;font-weight:700;color:var(--accent-ink)">1</span><span style="flex:1">Marina T.</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:18px">8</span></div>
+<div style="display:flex;align-items:center;gap:10px;font-size:14px"><span style="width:22px;font-weight:700;color:var(--text-muted)">2</span><span style="flex:1">Caio R.</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:18px">7</span></div>
+<div style="display:flex;align-items:center;gap:10px;font-size:14px;padding:6px 8px;margin:0 -8px;background:var(--surface-raised)"><span style="width:22px;font-weight:700;color:var(--text)">14</span><span style="flex:1;font-weight:600">Você</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:18px">5</span></div>
+</section>
+</main>
+
+<nav aria-label="Navegação principal" style="height:72px;flex:none;border-top:1px solid var(--border);background:var(--bg);display:grid;grid-template-columns:repeat(5, minmax(0, 1fr))">
+<a href="Home.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--text-muted);font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Início</a>
+<a href="Agenda.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--text-muted);font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Agenda</a>
+<a href="Treino.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--text-muted);font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8"/></svg>Treino</a>
+<a href="Evolucao.dc.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--accent-ink);font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Evolução</a>
+<a href="conta/Conta.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--text-muted);font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></svg>Conta</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  _vals() {
+    const B = burpayBrand();
+    const cells = [];
+    for (let w = 0; w < 26; w++) {
+      for (let d = 0; d < 7; d++) {
+        const trainDays = (w % 5 === 2) ? [0, 3] : [0, 2, 4];
+        let on = trainDays.indexOf(d) >= 0;
+        if (w === 11 || w === 12) on = d === 1;
+        if (w === 25 && d > 2) on = false;
+        if (w === 25 && d === 2) { cells.push('var(--text)'); continue; }
+        cells.push(on ? 'var(--accent)' : (d > 5 ? 'var(--surface)' : 'var(--surface-raised)'));
+      }
+    }
+    const badges = [
+      { c: 'var(--plate-green)', v: '100', n: '100 aulas', op: 1 },
+      { c: 'var(--plate-blue)', v: '4', n: '4 semanas', op: 1 },
+      { c: 'var(--plate-yellow)', v: '6m', n: '6 meses de box', op: 1 },
+      { c: 'var(--plate-red)', v: 'PR', n: 'Primeiro PR', op: 1 },
+      { c: 'var(--border)', v: '12', n: '12 semanas', op: 0.55 }
+    ];
+    return { cells, badges };
+  }
+}
+</script>
+</body>
+</html>

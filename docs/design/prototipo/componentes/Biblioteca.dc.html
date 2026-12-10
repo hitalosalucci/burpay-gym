@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Biblioteca de componentes · Burpay Gym</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#121212}
+a{color:var(--accent-ink)}
+</style>
+</helmet>
+<div style="width:1440px;min-height:1900px;box-sizing:border-box;background:var(--platform-graphite);color:var(--platform-chalk);font-family:Barlow, sans-serif;padding:40px;display:flex;flex-direction:column;gap:28px">
+
+<header style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A9A59B">BURPAY GYM · BASE DE COMPONENTES</span>
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:56px;line-height:0.95">AS MESMAS PEÇAS, DUAS ACADEMIAS</h1>
+</div>
+<p style="margin:0;max-width:440px;font-size:15px;line-height:1.45;color:#C9C5BB">Cada coluna é o mesmo código com outro tema. Só mudam os tokens da academia: cor, claro ou escuro e cantos. Situação, avisos e conquistas usam cores fixas da plataforma.</p>
+</header>
+
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:24px">
+<sc-for list="{{themes}}" as="th" hint-placeholder-count="2">
+<section aria-label="{{th.name}}" data-theme="{{th.id}}" data-corners="{{th.corners}}" style="background:var(--bg);color:var(--text);border-radius:var(--r-card);padding:24px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--border)">
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:28px;line-height:1">{{th.gym}}</span>
+<span style="font-size:13px;color:var(--text-muted)">{{th.name}}</span>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:24px;align-items:start">
+
+<div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">BOTÕES</span>
+<a href="#" style="height:56px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:var(--on-accent);border-radius:var(--r-ctl);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>FAZER CHECK-IN</a>
+<div style="display:flex;gap:8px">
+<a href="#" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);text-decoration:none;font-weight:600;font-size:15px">Ver regras</a>
+<a href="#" style="flex:1;height:48px;display:flex;align-items:center;justify-content:center;color:var(--accent-ink);text-decoration:none;font-weight:600;font-size:15px">Outros horários</a>
+</div>
+<div style="display:flex;gap:8px">
+<button type="button" style="flex:1;height:48px;border:0;background:transparent;color:var(--danger);font-family:Barlow;font-weight:600;font-size:15px">Cancelar check-in</button>
+<button type="button" disabled style="flex:1;height:48px;border:0;border-radius:var(--r-ctl);background:var(--surface-raised);color:var(--text-disabled);font-family:'Barlow Condensed';font-weight:700;font-size:18px">FECHADO</button>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">SITUAÇÃO</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+<span style="display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border:1px solid {{c.bd}};border-radius:var(--r-ctl);background:{{c.bg}};color:{{c.fg}};font-size:13px;font-weight:600">{{c.t}}</span>
+</sc-for>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">CARD DE AULA</span>
+<sc-for list="{{classes}}" as="k" hint-placeholder-count="5">
+<div style="display:flex;gap:10px;padding:10px;border:{{k.bd}};border-radius:var(--r-card);background:{{k.bg}}">
+<span style="width:46px;flex:none;font-family:'Barlow Condensed';font-weight:800;font-size:22px;line-height:1;font-variant-numeric:tabular-nums;color:{{k.tc}}">{{k.h}}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px">
+<span style="display:flex;align-items:center;gap:5px"><span style="width:7px;height:7px;flex:none;border-radius:4px;background:{{k.dot}}"></span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:15px;line-height:1">{{k.a}}</span></span>
+<span style="display:flex;align-items:center;gap:6px"><span style="display:flex;padding-left:4px"><sc-for list="{{faces}}" as="p" hint-placeholder-count="4"><span style="width:18px;height:18px;margin-left:-4px;box-sizing:border-box;border:2px solid {{k.ring}};border-radius:9px;background:{{p}}"></span></sc-for></span><span style="font-size:11px;color:var(--text-muted)">{{k.s}}</span></span>
+</span>
+<span style="width:58px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:{{k.sc}}">
+<sc-if value="{{k.pill}}" hint-placeholder-val="{{false}}"><span style="width:56px;height:30px;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:700;font-size:13px">CHECK-IN</span></sc-if>
+<sc-if value="{{k.hasIcon}}" hint-placeholder-val="{{true}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{k.icon}}"/></svg><span style="font-size:10px;font-weight:700;text-align:center;line-height:1.1">{{k.st}}</span></sc-if>
+</span>
+</div>
+</sc-for>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:baseline">
+<span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px">SUA SEMANA</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:22px;font-variant-numeric:tabular-nums"><span style="color:var(--accent-ink)">2</span> DE 3</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:4px">
+<sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px">
+<div style="width:100%;height:30px;box-sizing:border-box;border-radius:var(--r-day);background:{{d.bg}};border:{{d.bd}};display:flex;align-items:center;justify-content:center;color:{{d.ic}}">
+<sc-if value="{{d.done}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 2 1.5 3 2.5 3 0-3-1-5.5.5-8.5z"/></svg></sc-if>
+<sc-if value="{{d.plan}}" hint-placeholder-val="{{false}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12l3 3 5-6"/></svg></sc-if>
+<sc-if value="{{d.miss}}" hint-placeholder-val="{{false}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></sc-if>
+</div>
+<span style="font-size:10px;font-weight:600;color:var(--text-muted)">{{d.l}}</span>
+</div>
+</sc-for>
+</div>
+<span style="font-size:12px;color:var(--text-muted)">Treinou · falta · hoje · check-in feito · fechado</span>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+<div style="padding:10px 0;display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:34px;line-height:1;color:var(--accent-ink)">3/3</span><span style="font-size:11px;color:var(--text-muted)">meta</span></div>
+<div style="padding:10px 0 10px 10px;border-left:1px solid var(--border);display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:34px;line-height:1">7</span><span style="font-size:11px;color:var(--text-muted)">semanas</span></div>
+<div style="padding:10px 0 10px 10px;border-left:1px solid var(--border);display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:34px;line-height:1">142</span><span style="font-size:11px;color:var(--text-muted)">aulas</span></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">NAVEGAÇÃO</span>
+<header style="display:flex;align-items:center;gap:10px">
+<a href="#" aria-label="Voltar" style="width:44px;height:44px;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:var(--r-ctl);color:var(--text)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:11px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">CHAMADA · CROSSFIT</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:24px;line-height:1">HOJE, 18:00</span></span>
+</header>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">PASSO 4 DE 7</span>
+<div style="display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:4px"><sc-for list="{{steps}}" as="s" hint-placeholder-count="7"><span style="height:4px;border-radius:2px;background:{{s}}"></span></sc-for></div></div>
+<nav aria-label="Barra do aluno" style="height:64px;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5, minmax(0, 1fr))">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a href="#" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:{{t.fg}};font-size:10px;font-weight:600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{t.i}}"/></svg>{{t.l}}</a>
+</sc-for>
+</nav>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">AVISOS</span>
+<sc-for list="{{notices}}" as="n" hint-placeholder-count="3">
+<a href="#" style="display:flex;align-items:center;gap:10px;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);color:var(--text);text-decoration:none">
+<span style="width:30px;height:30px;flex:none;border-radius:calc(var(--r-card) / 2);background:{{n.c}};color:#0B0C0A;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{n.i}}"/></svg></span>
+<span style="flex:1;font-size:13px;line-height:1.3"><strong style="font-weight:600">{{n.t}}</strong> · {{n.s}}</span>
+</a>
+</sc-for>
+<sc-for list="{{banners}}" as="b" hint-placeholder-count="4">
+<div style="display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border:1px solid {{b.c}};border-radius:var(--r-card);background:{{b.bg}};color:{{b.c}}">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:2px"><path d="{{b.i}}"/></svg>
+<span style="font-size:13px;line-height:1.4;color:var(--text)"><strong style="font-weight:600">{{b.t}}</strong> {{b.s}}</span>
+</div>
+</sc-for>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">FORMULÁRIO</span>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="cel-{{th.id}}" style="font-size:11px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">CELULAR</label>
+<input id="cel-{{th.id}}" value="(11) 98765-4321" style="height:48px;box-sizing:border-box;padding:0 12px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-size:16px">
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="cpf-{{th.id}}" style="font-size:11px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">CPF</label>
+<input id="cpf-{{th.id}}" value="123.456.789-0" aria-invalid="true" style="height:48px;box-sizing:border-box;padding:0 12px;background:var(--surface);border:1px solid var(--danger);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-size:16px">
+<span style="font-size:12px;font-weight:600;color:var(--danger)">Falta 1 número no CPF.</span>
+</div>
+<div role="group" aria-label="Versão do treino" style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));border:1px solid var(--border-strong);border-radius:var(--r-ctl);overflow:hidden">
+<button type="button" aria-pressed="true" style="height:40px;border:0;background:var(--text);color:var(--bg);font-family:Barlow;font-weight:600;font-size:14px">RX</button>
+<button type="button" aria-pressed="false" style="height:40px;border:0;background:transparent;color:var(--text-muted);font-family:Barlow;font-weight:600;font-size:14px">Scaled</button>
+<button type="button" aria-pressed="false" style="height:40px;border:0;background:transparent;color:var(--text-muted);font-family:Barlow;font-weight:600;font-size:14px">Iniciante</button>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px">
+<span>Lembrete 2 h antes</span>
+<button type="button" role="switch" aria-checked="true" aria-label="Lembrete 2 h antes" style="width:52px;height:32px;flex:none;border-radius:16px;border:1px solid var(--accent);background:var(--accent);padding:3px;display:flex;justify-content:flex-end"><span style="width:24px;height:24px;border-radius:12px;background:var(--on-accent)"></span></button>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px">
+<span>Ranking para todos</span>
+<button type="button" role="switch" aria-checked="false" aria-label="Ranking para todos" style="width:52px;height:32px;flex:none;border-radius:16px;border:1px solid var(--border-strong);background:var(--surface-raised);padding:3px;display:flex;justify-content:flex-start"><span style="width:24px;height:24px;border-radius:12px;background:var(--text-muted)"></span></button>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:0">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted);padding-bottom:6px">LISTA E PRESENÇA</span>
+<sc-for list="{{people}}" as="p" hint-placeholder-count="2">
+<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--border)">
+<span style="width:34px;height:34px;flex:none;border-radius:17px;background:var(--surface-raised);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700">{{p.ini}}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:600;font-size:14px">{{p.n}}</span><span style="font-size:12px;color:{{p.sc}}">{{p.s}}</span></span>
+<button type="button" aria-pressed="{{p.on}}" aria-label="{{p.n}} presente" style="width:44px;height:44px;flex:none;border-radius:var(--r-ctl);border:1px solid {{p.bd}};background:{{p.bg}};color:var(--on-accent);display:flex;align-items:center;justify-content:center"><sc-if value="{{p.on}}" hint-placeholder-val="{{true}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></sc-if></button>
+</div>
+</sc-for>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">ESTADOS VAZIOS</span>
+<div style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:6px">
+<sc-for list="{{empties}}" as="e" hint-placeholder-count="5">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;border:1px solid var(--border);border-radius:var(--r-card)">
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="color:var(--border-strong)"><path d="{{e.i}}"/></svg>
+<span style="font-size:11px;color:var(--text-muted)">{{e.l}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">CONQUISTAS</span>
+<div style="display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));gap:6px">
+<sc-for list="{{badges}}" as="g" hint-placeholder-count="5">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px;opacity:{{g.op}}">
+<span style="width:50px;height:50px;box-sizing:border-box;border-radius:25px;border:7px solid {{g.c}};display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:17px">{{g.v}}</span>
+<span style="font-size:11px;color:var(--text-muted);text-align:center">{{g.l}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">FOLHA DE DECISÃO</span>
+<div role="dialog" aria-label="Aula lotada" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card) var(--r-card) 0 0;box-shadow:var(--shadow-sheet);padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px">
+<span style="width:36px;height:4px;border-radius:2px;background:var(--border-strong);align-self:center"></span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:24px;line-height:1">AULA LOTADA</span>
+<span style="font-size:13px;line-height:1.4;color:var(--text-muted)">Você entra na fila em 4º. Se abrir vaga até 18:50, você entra sozinho e recebe aviso.</span>
+<a href="#" style="height:48px;display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on-accent);border-radius:var(--r-ctl);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:20px">ENTRAR NA FILA</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const I = {
+      home: 'M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z', cal: 'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4', bar: 'M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8',
+      trend: 'M3 17l6-6 4 4 8-8M15 7h6v6', user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+      star: 'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z', card: 'M3 7h18v10H3zM3 11h18M7 15h3',
+      info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8h.01M11 12h1v5h1', lock: 'M6 11h12v10H6zM8 11V7a4 4 0 0 1 8 0v4',
+      check: 'M5 12l5 5L20 7', alert: 'M12 4l9 16H3zM12 10v4M12 17h.01',
+      plate: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+      bell: 'M9 9V7a3 3 0 0 1 6 0v2M12 9a6 6 0 1 1 0 12 6 6 0 0 1 0-12z',
+      cone: 'M12 3l6 17H6zM8.7 12h6.6M7.4 16h9.2M4 20h16',
+      off: 'M3 3l18 18M8.5 12.5a5 5 0 0 1 4-1.5M5 9a10 10 0 0 1 4-2.3M16.5 9.6A10 10 0 0 1 19 11M12 18h.01'
+    };
+    const themes = [
+      { id: 'escuro', corners: '', gym: 'USINA BOX', name: 'Escuro · cantos retos' },
+      { id: 'claro', corners: 'arredondados', gym: 'ACADEMIA MARÉ', name: 'Claro · cantos arredondados' }
+    ];
+    const chips = [
+      { t: 'Em dia', fg: 'var(--success)', bd: 'var(--success)', bg: 'transparent' },
+      { t: 'Vence em 3 dias', fg: 'var(--warning)', bd: 'var(--warning)', bg: 'transparent' },
+      { t: 'Em atraso · 6 dias', fg: 'var(--danger)', bd: 'var(--danger)', bg: 'transparent' },
+      { t: 'Check-in bloqueado', fg: 'var(--bg)', bd: 'var(--danger)', bg: 'var(--danger)' },
+      { t: 'Primeira aula', fg: 'var(--info)', bd: 'var(--info)', bg: 'transparent' },
+      { t: 'Rascunho', fg: 'var(--text-muted)', bd: 'var(--border)', bg: 'transparent' }
+    ];
+    const FL = 'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 2 1.5 3 2.5 3 0-3-1-5.5.5-8.5z', CK = 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12l3 3 5-6', CL = 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2', HG = 'M6 3h12M6 21h12M7 3c0 6 10 6 10 9s-10 3-10 9M17 3c0 6-10 6-10 9';
+    const tone = {
+      trained: { bg: 'transparent', bd: '1px solid var(--border)', tc: 'var(--text-muted)', ring: 'var(--bg)', sc: 'var(--streak)', icon: FL, st: 'Treinou', pill: false, hasIcon: true },
+      open: { bg: 'var(--surface)', bd: '1px solid var(--border)', tc: 'var(--text)', ring: 'var(--surface)', sc: 'var(--text)', icon: '', st: '', pill: true, hasIcon: false },
+      booked: { bg: 'var(--accent-soft)', bd: '2px solid var(--accent)', tc: 'var(--text)', ring: 'var(--accent-soft)', sc: 'var(--accent-ink)', icon: CK, st: 'Check-in feito', pill: false, hasIcon: true },
+      full: { bg: 'var(--surface)', bd: '1px solid var(--border)', tc: 'var(--text)', ring: 'var(--surface)', sc: 'var(--warning)', icon: HG, st: 'Lotada · fila 3', pill: false, hasIcon: true },
+      soon: { bg: 'var(--surface)', bd: '1px solid var(--border)', tc: 'var(--text)', ring: 'var(--surface)', sc: 'var(--text-muted)', icon: CL, st: 'Abre 17:00', pill: false, hasIcon: true }
+    };
+    const classes = [
+      { h: '07:00', a: 'CROSSFIT', s: '+9 foram', k: 'trained', dot: 'var(--accent)' },
+      { h: '17:00', a: 'MOBILIDADE', s: '+5 vão', k: 'open', dot: 'var(--info)' },
+      { h: '18:00', a: 'CROSSFIT', s: '+6 vão', k: 'booked', dot: 'var(--accent)' },
+      { h: '19:00', a: 'CROSSFIT', s: '+11 vão', k: 'full', dot: 'var(--accent)' },
+      { h: '19:00', a: 'LPO', s: '+2 vão', k: 'soon', dot: 'var(--secondary)' }
+    ].map((x) => Object.assign({}, x, tone[x.k]));
+    const faces = ['var(--avatar-1)', 'var(--avatar-2)', 'var(--avatar-3)', 'var(--avatar-4)'];
+    const ws = [['SEG', 'done'], ['TER', 'miss'], ['QUA', 'today'], ['QUI', 'plan'], ['SEX', 'none'], ['SÁB', 'closed'], ['DOM', 'none']];
+    const week = ws.map(([l, s]) => ({
+      l, done: s === 'done', miss: s === 'miss', plan: s === 'plan',
+      bg: s === 'done' ? 'var(--accent)' : (s === 'closed' ? 'var(--surface-raised)' : 'transparent'),
+      bd: s === 'done' ? '1px solid var(--accent)' : s === 'today' ? '2px solid var(--text)' : s === 'plan' ? '1px dashed var(--accent-ink)' : s === 'miss' ? '1px solid var(--danger)' : s === 'closed' ? '1px solid transparent' : '1px solid var(--border)',
+      ic: s === 'miss' ? 'var(--danger)' : s === 'plan' ? 'var(--accent-ink)' : 'var(--on-accent)'
+    }));
+    const steps = [1, 1, 1, 1, 0, 0, 0].map((v) => (v ? 'var(--accent)' : 'var(--border)'));
+    const tabs = [['Início', I.home], ['Agenda', I.cal], ['Treino', I.bar], ['Evolução', I.trend], ['Conta', I.user]]
+      .map(([l, i], n) => ({ l, i, fg: n === 0 ? 'var(--accent-ink)' : 'var(--text-muted)' }));
+    const notices = [
+      { t: 'Aulão de fim de ano', s: 'sáb 19/12, 9h', c: 'var(--notice-event)', i: I.star },
+      { t: 'Mensalidade vence em 3 dias', s: 'R$ 189,90', c: 'var(--notice-payment)', i: I.card },
+      { t: 'Lembrete', s: 'confirme a aula de amanhã', c: 'var(--notice-reminder)', i: I.info }
+    ];
+    const banners = [
+      { t: 'Check-in bloqueado.', s: 'Mensalidade em atraso há 6 dias.', c: 'var(--danger)', bg: 'var(--danger-soft)', i: I.lock },
+      { t: 'Quinta sem WOD.', s: 'Publicação automática às 20:00.', c: 'var(--warning)', bg: 'var(--warning-soft)', i: I.alert },
+      { t: '25/12: box fechado.', s: 'A semana não quebra a sequência.', c: 'var(--info)', bg: 'var(--info-soft)', i: I.info },
+      { t: 'Pagamento confirmado.', s: 'Check-in liberado.', c: 'var(--success)', bg: 'var(--success-soft)', i: I.check }
+    ];
+    const people = [
+      { ini: 'RN', n: 'Rafa Nunes', s: 'Meta da semana batida', sc: 'var(--text-muted)', on: true, bg: 'var(--accent)', bd: 'var(--accent)' },
+      { ini: 'CR', n: 'Caio Ribeiro', s: 'Em atraso · 6 dias', sc: 'var(--danger)', on: false, bg: 'transparent', bd: 'var(--border-strong)' }
+    ];
+    const empties = [['Sem aula', I.plate], ['Sem treino', I.bell], ['Sem acesso', I.cone], ['Bloqueado', I.lock], ['Offline', I.off]]
+      .map(([l, i]) => ({ l, i }));
+    const badges = [
+      { v: '10', l: '10 aulas', c: 'var(--plate-green)', op: 1 }, { v: '50', l: '50 aulas', c: 'var(--plate-yellow)', op: 1 },
+      { v: '12', l: '12 sem.', c: 'var(--plate-blue)', op: 1 }, { v: '1', l: '1 ano', c: 'var(--plate-red)', op: 1 },
+      { v: '26', l: 'bloqueada', c: 'var(--border)', op: 0.5 }
+    ];
+    return { themes, chips, classes, faces, week, steps, tabs, notices, banners, people, empties, badges };
+  }
+}
+</script>
+</body>
+</html>

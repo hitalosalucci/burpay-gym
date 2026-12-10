@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Super-admin · academias</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#121212}
+a{color:#8FA2FF}
+.hov:hover{background:var(--surface-raised)}
+
+</style>
+</helmet>
+<div style="min-height:1000px;box-sizing:border-box;background:#121212;color:#F3F1EA;font-family:Barlow, sans-serif;display:flex;flex-wrap:wrap;--bg:#121212;--surface:#1A1A1A;--surface-raised:#242424;--border:#2E2E2E;--border-strong:#6E6A62;--text:#F3F1EA;--text-muted:#A9A59B;--text-disabled:#6E6A62;--accent:#3D5AFE;--on-accent:#FFFFFF;--accent-ink:#8FA2FF;--accent-soft:#161C3A">
+<nav aria-label="Menu da plataforma" style="flex:1 1 220px;max-width:240px;box-sizing:border-box;padding:24px 16px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="display:flex;align-items:center;gap:6px"><span style="font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:24px">BURPAY</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:12px;border:1.5px solid currentColor;padding:0 4px">GYM</span></span>
+<span style="font-size:12px;color:#A9A59B">Plataforma · super-admin</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="4">
+<a href="{{m.href}}" aria-current="{{m.cur}}" class="{{m.cls}}" style="height:40px;padding:0 12px;display:flex;align-items:center;text-decoration:none;font-size:15px;font-weight:600;border-radius:var(--r-ctl);color:{{m.fg}};background:{{m.bg}}">{{m.n}}</a>
+</sc-for>
+</div>
+<div style="margin-top:auto;display:flex;align-items:center;gap:6px;color:var(--text-disabled)"></div>
+</nav>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px 40px;display:flex;flex-direction:column;gap:24px">
+<header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">BURPAY GYM · PLATAFORMA</span>
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:48px;line-height:1">ACADEMIAS</h1>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><a href="Nova.dc.html" style="height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:19px;letter-spacing:0.5px;cursor:pointer">NOVA ACADEMIA</a></div>
+</header>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:12px"><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">ACADEMIAS ATIVAS</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">38</span>
+<span style="font-size:13px;color:var(--text-muted)">+3 em dezembro · 2 em implantação</span>
+</div><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">ALUNOS NA PLATAFORMA</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">6.412</span>
+<span style="font-size:13px;color:var(--text-muted)">ativos com plano</span>
+</div><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">CHECK-INS NA SEMANA</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">21.870</span>
+<span style="font-size:13px;color:var(--text-muted)">média de 3,4 por aluno</span>
+</div><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">MERCADO PAGO CONECTADO</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">35 de 38</span>
+<span style="font-size:13px;color:var(--warning)">3 recebem só por baixa manual</span>
+</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+<div style="position:relative;flex:1 1 280px;max-width:380px"><label for="b" style="position:absolute;left:-9999px">Buscar academia</label><input id="b" placeholder="Nome, cidade ou CNPJ" readonly style="width:100%;height:44px;box-sizing:border-box;padding:0 12px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-size:15px;min-width:0"></div>
+<div role="group" aria-label="Situação" style="display:flex;border:1px solid var(--border-strong);border-radius:var(--r-ctl);overflow:hidden">
+<sc-for list="{{filters}}" as="s" hint-placeholder-count="3"><button type="button" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="height:40px;padding:0 14px;border:0;background:{{s.bg}};color:{{s.fg}};font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">{{s.l}}</button></sc-for>
+</div>
+</div>
+<div style="overflow-x:auto;border:1px solid var(--border);border-radius:var(--r-card)">
+<table style="width:100%;min-width:980px;border-collapse:collapse;font-size:14px">
+<thead><tr><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">ACADEMIA</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">TIPO</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">FAIXA</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap;text-align:right">ALUNOS</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">CHECK-INS · 8 SEMANAS</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">MERCADO PAGO</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">SITUAÇÃO</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap;text-align:right">AÇÃO</th></tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+<tr class="hov">
+<td style="padding:10px 12px;border-top:1px solid var(--border)"><span style="display:flex;align-items:center;gap:10px"><span aria-hidden="true" style="width:32px;height:32px;flex:none;border-radius:6px;background:{{r.c}};color:{{r.oc}};display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:14px">{{r.m}}</span><span style="display:flex;flex-direction:column"><span style="font-weight:600">{{r.n}}</span><span style="font-size:12px;color:var(--text-muted)">{{r.city}}</span></span></span></td>
+<td style="padding:10px 12px;border-top:1px solid var(--border)">{{r.t}}</td><td style="padding:10px 12px;border-top:1px solid var(--border)">{{r.tier}}</td>
+<td style="padding:10px 12px;border-top:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums">{{r.a}}</td>
+<td style="padding:10px 12px;border-top:1px solid var(--border)"><span aria-label="{{r.trendLabel}}" style="display:flex;align-items:flex-end;gap:2px;height:24px"><sc-for list="{{r.spark}}" as="h" hint-placeholder-count="8"><span style="width:7px;height:{{h}};background:var(--text-muted)"></span></sc-for></span></td>
+<td style="padding:10px 12px;border-top:1px solid var(--border);color:{{r.mpc}}">{{r.mp}}</td>
+<td style="padding:10px 12px;border-top:1px solid var(--border)"><span style="height:26px;padding:0 8px;display:inline-flex;align-items:center;white-space:nowrap;border:1px solid {{r.sc}};border-radius:6px;color:{{r.sc}};font-size:12px;font-weight:600">{{r.s}}</span></td>
+<td style="padding:10px 12px;border-top:1px solid var(--border);text-align:right"><button type="button" style="height:34px;padding:0 12px;border:1px solid var(--border-strong);border-radius:6px;background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:13px">Abrir</button></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 0 }; }
+  renderVals() {
+    const menu = [['Academias', 'Academias'], ['Nova academia', 'Nova'], ['Cobrança SaaS', 'Cobranca'], ['Suporte e saúde', 'Saude']].map(([n, f]) => ({ n, href: f + '.dc.html', cur: f === 'Academias' ? 'page' : 'false', cls: f === 'Academias' ? '' : 'hov', fg: f === 'Academias' ? 'var(--on-accent)' : 'var(--text-muted)', bg: f === 'Academias' ? 'var(--accent)' : 'transparent' }));
+const seg = (labels, cur, key) => labels.map((l, i) => ({ l, on: i === cur, bg: i === cur ? 'var(--text)' : 'transparent', fg: i === cur ? 'var(--bg)' : 'var(--text-muted)', pick: () => this.setState({ [key]: i }) }));
+    const D = [
+      ['UB', 'Usina Box', 'São Paulo e Campinas', 'Box', '[FAIXA B]', 212, [60, 62, 64, 63, 66, 68, 70, 69], 'Conectado', 'ok', '#C8F03C', '#0B0C0A'],
+      ['AM', 'Academia Maré', 'Santos', 'Academia', '[FAIXA C]', 418, [80, 82, 78, 84, 86, 85, 88, 90], 'Conectado', 'ok', '#FF6A13', '#16130F'],
+      ['FB', 'Forja Barbell Club', 'Belo Horizonte', 'Box', '[FAIXA A]', 96, [40, 38, 35, 30, 28, 24, 22, 20], 'Conectado', 'risk', '#E0322F', '#FFFFFF'],
+      ['ST', 'Studio Tração', 'Curitiba', 'Estúdio', '[FAIXA A]', 58, [0, 0, 0, 0, 0, 0, 10, 22], 'Falta conectar', 'setup', '#2F6FE4', '#FFFFFF'],
+      ['K9', 'Kettle 9', 'Recife', 'Box', '[FAIXA A]', 74, [44, 46, 45, 47, 46, 48, 47, 49], 'Conectado', 'late', '#F2C230', '#0B0C0A'],
+      ['PL', 'Pulso Litoral', 'Florianópolis', 'Academia', '[FAIXA B]', 260, [70, 72, 74, 76, 75, 77, 79, 80], 'Só baixa manual', 'ok', '#3DD6C4', '#0B0C0A']
+    ];
+    const S = { ok: ['Ativa', 'var(--success)'], risk: ['Uso caindo', 'var(--warning)'], setup: ['Em implantação', 'var(--info)'], late: ['Fatura atrasada', 'var(--danger)'] };
+    const f = this.state.f;
+    const keys = [null, 'ok', 'setup', 'risk'];
+    const rows = D.filter((d) => !keys[f] || d[8] === keys[f] || (keys[f] === 'risk' && d[8] === 'late')).map(([m, n, city, t, tier, a, w, mp, s, c, oc]) => {
+      const max = Math.max.apply(null, w) || 1;
+      return { m, n, city, t, tier, a, c, oc, mp, mpc: mp === 'Conectado' ? 'var(--text)' : 'var(--warning)', s: S[s][0], sc: S[s][1], spark: w.map((v) => Math.max(2, Math.round(v / max * 24)) + 'px'), trendLabel: 'Check-ins por semana: ' + w.join(', ') };
+    });
+    const filters = seg(['Todas', 'Ativas', 'Implantação', 'Pedem atenção'], f, 'f');
+    return { menu, rows, filters };
+  }
+}
+</script>
+</body>
+</html>

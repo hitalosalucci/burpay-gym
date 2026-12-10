@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cadastro: escolher plano</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}a{color:var(--accent-ink)}</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-direction:column">
+
+<header style="padding:20px 20px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)">
+<a href="Saude.dc.html" aria-label="Voltar" style="width:44px;height:44px;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:var(--r-ctl);color:var(--text)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">PASSO 6 DE 7 · PLANO</span>
+<div aria-hidden="true" style="display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:4px"><span style="height:4px;border-radius:2px;background:var(--accent)"></span><span style="height:4px;border-radius:2px;background:var(--accent)"></span><span style="height:4px;border-radius:2px;background:var(--accent)"></span><span style="height:4px;border-radius:2px;background:var(--accent)"></span><span style="height:4px;border-radius:2px;background:var(--accent)"></span><span style="height:4px;border-radius:2px;background:var(--accent)"></span><span style="height:4px;border-radius:2px;background:var(--border)"></span></div>
+</div>
+</header>
+
+<main style="flex:1;min-height:0;overflow-y:auto;padding:18px 20px 16px;display:flex;flex-direction:column;gap:14px">
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:44px;line-height:0.92">QUANTAS VEZES<br>POR SEMANA?</h1>
+
+<div role="group" aria-label="Período" style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));border:1px solid var(--border-strong);border-radius:var(--r-ctl);overflow:hidden">
+<sc-for list="{{periods}}" as="p" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="height:44px;border:0;background:{{p.bg}};color:{{p.fg}};font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">{{p.l}}</button>
+</sc-for>
+</div>
+<span style="font-size:13px;color:var(--text-muted);margin-top:-6px">{{periodNote}}</span>
+
+<div role="radiogroup" aria-label="Planos" style="display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{plans}}" as="x" hint-placeholder-count="3">
+<button type="button" role="radio" aria-checked="{{x.on}}" onClick="{{x.pick}}" style="text-align:left;padding:14px;border:{{x.bd}};border-radius:var(--r-card);background:{{x.bg}};color:var(--text);font-family:Barlow;display:flex;flex-direction:column;gap:8px;cursor:pointer">
+<span style="display:flex;align-items:flex-start;gap:12px;width:100%">
+<span style="width:22px;height:22px;flex:none;margin-top:3px;box-sizing:border-box;border-radius:11px;border:2px solid {{x.dot}};display:flex;align-items:center;justify-content:center"><span style="width:10px;height:10px;border-radius:5px;background:{{x.dotIn}}"></span></span>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:24px;line-height:1">{{x.name}}</span><span style="font-size:13px;color:var(--text-muted)">{{x.desc}}</span></span>
+<span style="display:flex;flex-direction:column;align-items:flex-end"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:30px;line-height:1;font-variant-numeric:tabular-nums">{{x.month}}</span><span style="font-size:12px;color:var(--text-muted)">por mês</span></span>
+</span>
+<span style="font-size:13px;line-height:1.4;color:var(--text-muted);padding-left:34px">{{x.total}}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--text-muted)">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8h.01M11 12h1v5h1"/></svg>
+<span>Dá para mudar de plano quando quiser.</span>
+</div>
+</main>
+
+<footer style="padding:12px 20px 24px;border-top:1px solid var(--border)">
+<a href="Pagamento.dc.html" style="height:56px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px">{{cta}}</a>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { period: 0, plan: 1 }; }
+  _vals() {
+    const B = burpayBrand();
+    const { period, plan } = this.state;
+    const P = [
+      { l: 'Mensal', m: 1, off: 0 }, { l: 'Trimestral', m: 3, off: 0.05 },
+      { l: 'Semestral', m: 6, off: 0.10 }, { l: 'Anual', m: 12, off: 0.15 }
+    ];
+    const brl = (v) => 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    const brl0 = (v) => (Math.round(v) === v ? 'R$ ' + v : brl(v));
+    const base = [
+      { name: 'LIVRE', desc: 'Aulas sem limite', price: 289 },
+      { name: '3X POR SEMANA', desc: 'Até 3 aulas de seg. a dom.', price: 229 },
+      { name: '2X POR SEMANA', desc: 'Até 2 aulas de seg. a dom.', price: 189 }
+    ];
+    const per = P[period];
+    const periods = P.map((p, i) => ({
+      l: p.l, on: i === period, bg: i === period ? 'var(--text)' : 'transparent', fg: i === period ? 'var(--bg)' : 'var(--text-muted)',
+      pick: () => this.setState({ period: i })
+    }));
+    const plans = base.map((b, i) => {
+      const month = b.price * (1 - per.off);
+      const total = month * per.m;
+      const on = i === plan;
+      return {
+        name: b.name, desc: b.desc, on,
+        month: brl0(Math.round(month * 100) / 100),
+        total: per.m === 1
+          ? 'Cartão ou Pix, todo mês.'
+          : brl(total) + ' a cada ' + per.m + ' meses · até ' + per.m + 'x no cartão',
+        bd: on ? '2px solid var(--accent)' : '1px solid var(--border)', bg: on ? 'var(--accent-soft)' : 'var(--surface)',
+        dot: on ? 'var(--accent)' : 'var(--border-strong)', dotIn: on ? 'var(--accent)' : 'transparent',
+        pick: () => this.setState({ plan: i })
+      };
+    });
+    const sel = plans[plan];
+    return {
+      periods, plans,
+      periodNote: per.off ? 'Pagando ' + per.l.toLowerCase() + ', você economiza ' + Math.round(per.off * 100) + '%.' : 'Sem fidelidade: cancele quando quiser.',
+      cta: 'CONTINUAR · ' + sel.month + '/MÊS'
+    };
+  }
+}
+</script>
+</body>
+</html>

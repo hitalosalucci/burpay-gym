@@ -1,0 +1,48 @@
+import type { CSSProperties, ReactNode } from 'react';
+import type { Academia, Sessao } from '@burpay/contracts';
+import { calcularMarca, MARCA_PLATAFORMA } from '@burpay/tokens';
+import { BarraDev } from '@/dev/barra-dev';
+import { ProvedorAcademia, ProvedorSessao } from '@/lib/academia/contexto';
+import { barlow, barlowCondensed } from './fontes';
+import { Provedores } from './provedores';
+import '@/styles/global.css';
+
+interface Props {
+  /** Academia do endereço; sem academia = marca neutra da plataforma. */
+  academia?: Academia | null;
+  sessao: Sessao | null;
+  /** Escopo do cache persistido: "plataforma" ou "admin" fora das academias. */
+  escopo?: string;
+  children: ReactNode;
+}
+
+/**
+ * <html> de cada root layout (ADR 0003): fontes, estilos globais, marca e tema já no HTML do
+ * servidor (ADR 0006), provedores de dados e a barra de desenvolvimento.
+ */
+export function DocumentoBase({ academia, sessao, escopo = 'plataforma', children }: Props) {
+  const m = calcularMarca(academia ? academia.marca : MARCA_PLATAFORMA);
+  const conteudo = (
+    <ProvedorSessao academia={academia?.endereco.slug ?? null} sessao={sessao}>
+      <Provedores escopo={academia?.endereco.slug ?? escopo}>
+        {children}
+        {process.env.NEXT_PUBLIC_BARRA_DEV === '1' ? <BarraDev /> : null}
+      </Provedores>
+    </ProvedorSessao>
+  );
+  return (
+    <html
+      lang="pt-BR"
+      data-theme={m.tema}
+      data-corners={m.atributoCantos}
+      data-plataforma={academia ? undefined : ''}
+      style={m.variaveis as CSSProperties}
+      className={`${barlow.variable} ${barlowCondensed.variable}`}
+      suppressHydrationWarning
+    >
+      <body>
+        {academia ? <ProvedorAcademia academia={academia}>{conteudo}</ProvedorAcademia> : conteudo}
+      </body>
+    </html>
+  );
+}

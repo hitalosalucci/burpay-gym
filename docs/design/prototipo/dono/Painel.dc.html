@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dono · painel no celular</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--accent-ink)}
+</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-direction:column">
+
+<main style="flex:1;min-height:0;padding:16px 16px 12px;display:flex;flex-direction:column;gap:12px">
+
+<header style="display:flex;align-items:center;gap:12px">
+<span style="width:44px;height:44px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:18px;border-radius:var(--r-ctl)">{{brand.mono}}</span>
+<div style="flex:1;display:flex;flex-direction:column">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">DONO · {{brand.NAME}}</span>
+<button type="button" style="padding:0;background:transparent;border:0;color:var(--text);font-family:Barlow;font-size:18px;font-weight:600;text-align:left">{{brand.unit}} ▾</button>
+</div>
+<a href="Aviso.dc.html" style="height:44px;padding:0 14px;display:flex;align-items:center;gap:8px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:700;font-size:14px;border-radius:var(--r-ctl)">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 11v2a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1zM16 9a4 4 0 0 1 0 6"/></svg>Aviso</a>
+</header>
+
+<div style="display:flex;align-items:baseline;justify-content:space-between">
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1">DEZEMBRO</h1>
+<span style="font-size:13px;color:var(--text-muted)">até hoje, 13:35</span>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+<div style="grid-column:span 2;background:var(--surface);border:1px solid var(--border);padding:12px 14px;display:flex;flex-direction:column;gap:6px;border-radius:var(--r-card)">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">RECEBIDO NO MÊS</span>
+<div style="display:flex;align-items:baseline;justify-content:space-between"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:42px;line-height:1">R$ 31.480</span><span style="font-size:13px;color:var(--text-muted)">de R$ 61.300 previstos</span></div>
+<div style="height:8px;background:var(--border)"><div style="width:51%;height:8px;background:var(--accent)"></div></div>
+</div>
+<div style="background:var(--danger-soft);border:1px solid var(--danger);padding:12px 14px;display:flex;flex-direction:column;gap:2px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--danger)">EM ATRASO</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:30px;line-height:1.1">R$ 2.890</span>
+<span style="font-size:13px;color:var(--text)">10 alunos · 4 bloqueados</span>
+</div>
+<div style="background:var(--surface);border:1px solid var(--border);padding:12px 14px;display:flex;flex-direction:column;gap:2px;border-radius:var(--r-card)">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">ALUNOS ATIVOS</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:30px;line-height:1.1">212</span>
+<span style="font-size:13px;color:var(--text-muted)">+9 novos · 3 cancelaram</span>
+</div>
+</div>
+
+<section aria-label="Precisa de atenção" style="display:flex;flex-direction:column;gap:8px">
+<span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px">PRECISA DE ATENÇÃO</span>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border)">
+<span style="width:8px;align-self:stretch;flex:none;background:{{it.c}}"></span>
+<span style="flex:1;font-size:14px;line-height:1.35">{{it.t}}</span>
+<a href="{{it.href}}" style="flex:none;font-size:14px;font-weight:700;text-decoration:none;color:var(--accent-ink);padding:10px 0">{{it.a}}</a>
+</div>
+</sc-for>
+</section>
+</main>
+
+<nav aria-label="Navegação do dono" style="height:72px;flex:none;border-top:1px solid var(--border);background:var(--bg);display:grid;grid-template-columns:repeat(5, minmax(0, 1fr))">
+<a href="Painel.dc.html" aria-current="page" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--accent-ink);font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</a>
+<a href="../desktop/Alunos.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--text-muted);font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3"/></svg>Alunos</a>
+<a href="../desktop/Financeiro.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--text-muted);font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18v12H3zM16 13h2M3 7l3-3h12l3 3"/></svg>Financeiro</a>
+<a href="../desktop/Agenda.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--text-muted);font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Agenda</a>
+<a href="../desktop/Regras.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:var(--text-muted);font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg>Mais</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  _vals() {
+    const B = burpayBrand();
+    return {
+      items: [
+        { c: 'var(--danger)', t: '3 cartões recusados hoje', a: 'Reenviar', href: '../desktop/Financeiro.dc.html' },
+        { c: 'var(--warning)', t: '19:00 lotada pela 3ª vez na semana, com 3 na fila', a: 'Abrir extra', href: '../professor/Extra.dc.html' },
+        { c: 'var(--notice-event)', t: '6 alunos sem treinar há mais de 10 dias', a: 'Avisar', href: 'Aviso.dc.html' },
+        { c: 'var(--info)', t: 'Quinta ainda sem WOD publicado', a: 'Ver', href: '../professor/Wod.dc.html' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

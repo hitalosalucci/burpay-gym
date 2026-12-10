@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cadastro: saúde e termos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}a{color:var(--accent-ink)}</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-direction:column">
+
+<header style="padding:20px 20px 12px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)">
+<a href="../Meta.dc.html" aria-label="Voltar" style="width:44px;height:44px;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:var(--r-ctl);color:var(--text)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">PASSO 5 DE 7 · SAÚDE E TERMOS</span>
+<div aria-hidden="true" style="display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:4px"><span style="height:4px;border-radius:2px;background:var(--accent)"></span><span style="height:4px;border-radius:2px;background:var(--accent)"></span><span style="height:4px;border-radius:2px;background:var(--accent)"></span><span style="height:4px;border-radius:2px;background:var(--accent)"></span><span style="height:4px;border-radius:2px;background:var(--accent)"></span><span style="height:4px;border-radius:2px;background:var(--border)"></span><span style="height:4px;border-radius:2px;background:var(--border)"></span></div>
+</div>
+</header>
+
+<main style="flex:1;min-height:0;overflow-y:auto;padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px">
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:44px;line-height:0.92">ANTES DO<br>PRIMEIRO TREINO</h1>
+<p style="margin:0;font-size:15px;line-height:1.45;color:var(--text-muted)">Quatro perguntas rápidas. Só a equipe vê.</p>
+
+<sc-for list="{{qs}}" as="q" hint-placeholder-count="4">
+<fieldset style="margin:0;padding:12px 0 0;border:0;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px">
+<legend style="float:left;width:100%;padding:0;font-size:15px;line-height:1.35;font-weight:600">{{q.t}}</legend>
+<div role="group" style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+<button type="button" aria-pressed="{{q.no}}" onClick="{{q.setNo}}" style="height:40px;border:1px solid {{q.noBd}};border-radius:var(--r-ctl);background:{{q.noBg}};color:{{q.noFg}};font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">Não</button>
+<button type="button" aria-pressed="{{q.yes}}" onClick="{{q.setYes}}" style="height:40px;border:1px solid {{q.yesBd}};border-radius:var(--r-ctl);background:{{q.yesBg}};color:{{q.yesFg}};font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">Sim</button>
+</div>
+</fieldset>
+</sc-for>
+
+<sc-if value="{{anyYes}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-direction:column;gap:10px;padding:12px 14px;border:1px solid var(--warning);border-radius:var(--r-card);background:var(--warning-soft)">
+<span style="display:flex;gap:8px;align-items:flex-start;color:var(--warning)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></svg><span style="font-size:14px;line-height:1.4;color:var(--text)"><strong style="font-weight:600">Vamos pedir um atestado médico.</strong> Você pode enviar depois.</span></span>
+<button type="button" style="height:44px;display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-weight:600;font-size:15px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Enviar atestado (foto ou PDF)</button>
+</div>
+</sc-if>
+
+<div style="display:flex;gap:12px;align-items:flex-start;padding-top:12px;border-top:1px solid var(--border)">
+<button type="button" role="checkbox" aria-checked="{{accepted}}" aria-labelledby="termos" onClick="{{toggle}}" style="width:28px;height:28px;flex:none;margin-top:2px;box-sizing:border-box;border:1px solid {{chkBd}};border-radius:calc(var(--r-ctl) / 3);background:{{chkBg}};color:var(--on-accent);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0">
+<sc-if value="{{accepted}}" hint-placeholder-val="{{true}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></sc-if>
+</button>
+<span id="termos" style="font-size:14px;line-height:1.45">Li e aceito os <a href="#" style="font-weight:600">termos de uso</a>, a <a href="#" style="font-weight:600">política de privacidade</a> e as <a href="#" style="font-weight:600">regras da {{brand.name}}</a>, e declaro que as respostas são verdadeiras.</span>
+</div>
+</main>
+
+<footer style="padding:12px 20px 24px;border-top:1px solid var(--border)">
+<sc-if value="{{accepted}}" hint-placeholder-val="{{true}}">
+<a href="Planos.dc.html" style="height:56px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px">CONTINUAR</a>
+</sc-if>
+<sc-if value="{{notAccepted}}" hint-placeholder-val="{{false}}">
+<button type="button" disabled style="width:100%;height:56px;border:0;border-radius:var(--r-ctl);background:var(--surface-raised);color:var(--text-disabled);font-family:'Barlow Condensed';font-weight:700;font-size:20px">ACEITE OS TERMOS PARA SEGUIR</button>
+</sc-if>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { answers: [false, false, false, true], accepted: true }; }
+  _vals() {
+    const B = burpayBrand();
+    const { answers, accepted } = this.state;
+    const texts = [
+      'Algum médico já disse que você tem problema no coração?',
+      'Sente dor no peito quando faz esforço físico?',
+      'Já desmaiou ou perdeu o equilíbrio por tontura?',
+      'Tem problema em osso ou articulação que piora com exercício?'
+    ];
+    const set = (i, v) => { const a = answers.slice(); a[i] = v; this.setState({ answers: a }); };
+    const qs = texts.map((t, i) => {
+      const y = answers[i];
+      return {
+        t, yes: y, no: !y,
+        noBg: !y ? 'var(--text)' : 'transparent', noFg: !y ? 'var(--bg)' : 'var(--text)', noBd: !y ? 'var(--text)' : 'var(--border-strong)',
+        yesBg: y ? 'var(--warning)' : 'transparent', yesFg: y ? '#0B0C0A' : 'var(--text)', yesBd: y ? 'var(--warning)' : 'var(--border-strong)',
+        setNo: () => set(i, false), setYes: () => set(i, true)
+      };
+    });
+    return {
+      qs, anyYes: answers.some(Boolean), accepted, notAccepted: !accepted,
+      chkBg: accepted ? 'var(--accent)' : 'transparent', chkBd: accepted ? 'var(--accent)' : 'var(--border-strong)',
+      toggle: () => this.setState({ accepted: !accepted })
+    };
+  }
+}
+</script>
+</body>
+</html>

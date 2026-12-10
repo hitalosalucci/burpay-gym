@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Professor · chamada da aula</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--accent-ink)}
+</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;padding:16px 16px 20px;display:flex;flex-direction:column;gap:12px">
+
+<div style="display:flex;align-items:center;gap:12px">
+<a href="Hoje.dc.html" aria-label="Voltar" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);color:var(--text);border-radius:var(--r-ctl)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+</a>
+<div style="flex:1;display:flex;flex-direction:column">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">CHAMADA · CROSSFIT</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:30px;line-height:1">HOJE, 18:00</span>
+</div>
+<a href="Wod.dc.html" style="font-size:14px;font-weight:600;text-decoration:none;padding:10px 0">Ver WOD</a>
+</div>
+
+<div style="display:flex;align-items:baseline;gap:8px">
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:44px;line-height:1;color:var(--accent-ink);font-variant-numeric:tabular-nums">{{present}}</span>
+<span style="font-family:'Barlow Condensed';font-weight:700;font-size:22px">DE {{total}} PRESENTES</span>
+<button type="button" onClick="{{all}}" style="margin-left:auto;height:44px;padding:0 4px;background:transparent;border:0;color:var(--accent-ink);font-family:Barlow;font-weight:600;font-size:14px">Marcar todos</button>
+</div>
+
+<div style="display:flex;flex-direction:column;border-top:1px solid var(--border)">
+<sc-for list="{{people}}" as="p" hint-placeholder-count="10">
+<div style="display:flex;align-items:center;gap:12px;padding:4px 0;border-bottom:1px solid var(--border)">
+<div style="width:36px;height:36px;border-radius:18px;flex:none;background:var(--surface-raised);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700">{{p.ini}}</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column">
+<span style="font-size:15px;font-weight:600">{{p.name}}</span>
+<span style="font-size:12px;color:{{p.tagColor}}">{{p.tag}}</span>
+</div>
+<button type="button" onClick="{{p.toggle}}" aria-pressed="{{p.pressed}}" aria-label="Presença de {{p.name}}" style="width:44px;height:44px;flex:none;background:{{p.bg}};border:{{p.bd}};color:var(--on-accent);display:flex;align-items:center;justify-content:center">
+<sc-if value="{{p.on}}" hint-placeholder-val="{{true}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></sc-if>
+</button>
+</div>
+</sc-for>
+</div>
+
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:13px;line-height:1.4;color:var(--text-muted)">Quem não for marcado vira falta ao fechar a chamada. Prazo: hoje até 21:00.</span>
+<div style="display:flex;gap:8px">
+<button type="button" style="height:52px;padding:0 16px;background:transparent;color:var(--text);border:1px solid var(--border);font-family:Barlow;font-weight:600;font-size:15px">+ Encaixar aluno</button>
+<button type="button" style="flex:1;height:52px;background:var(--accent);color:var(--on-accent);border:0;font-family:'Barlow Condensed';font-weight:700;font-size:20px">FECHAR CHAMADA · {{pending}} FALTAS</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) {
+    super(props);
+    this.state = { on: [true, true, false, true, true, false, true, true, false, false] };
+  }
+  _vals() {
+    const B = burpayBrand();
+    const base = [
+      ['Rafa Nunes', 'RN', 'Meta da semana batida', 'var(--text-muted)'],
+      ['Marina Telles', 'MT', 'Aniversário hoje', 'var(--notice-event)'],
+      ['Caio Ribeiro', 'CR', 'Plano em atraso · 6 dias', 'var(--danger)'],
+      ['Júlia Matos', 'JM', 'Joelho: evitar saltos', 'var(--warning)'],
+      ['Pedro Alves', 'PA', 'Scaled', 'var(--text-muted)'],
+      ['Lia Fontes', 'LF', 'Primeira aula', 'var(--info)'],
+      ['Davi Rocha', 'DR', 'Sequência de 12 semanas', 'var(--text-muted)'],
+      ['Nina Prado', 'NP', 'RX', 'var(--text-muted)'],
+      ['Tom Arantes', 'TA', 'Primeira aula', 'var(--info)'],
+      ['Bruna Lemos', 'BL', 'Reservou há 10 min', 'var(--text-muted)']
+    ];
+    const on = this.state.on;
+    const people = base.map((b, i) => ({
+      name: b[0], ini: b[1], tag: b[2], tagColor: b[3], on: on[i], pressed: on[i] ? 'true' : 'false',
+      bg: on[i] ? 'var(--accent)' : 'transparent', bd: on[i] ? '1px solid var(--accent)' : '1px solid var(--border-strong)',
+      toggle: () => { const n = on.slice(); n[i] = !n[i]; this.setState({ on: n }); }
+    }));
+    const present = on.filter(Boolean).length;
+    return {
+      people, present, total: on.length, pending: on.length - present,
+      all: () => this.setState({ on: on.map(() => true) })
+    };
+  }
+}
+</script>
+</body>
+</html>

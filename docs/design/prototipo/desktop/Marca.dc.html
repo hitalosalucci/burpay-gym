@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dono · editor de marca com pré-visualização</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0B0C0A}
+a{color:#C8F03C}a:hover{color:#DDF694}
+</style>
+</helmet>
+<div style="min-height:1000px;box-sizing:border-box;background:#0B0C0A;color:#F2F4EE;font-family:Barlow, sans-serif;display:flex;flex-wrap:wrap">
+
+<section aria-label="Configuração da marca" style="flex:1 1 360px;max-width:440px;box-sizing:border-box;padding:28px;border-right:1px solid #2C3029;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<a href="Painel.dc.html" style="font-size:13px;font-weight:600;text-decoration:none">← Painel</a>
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1">MARCA DA ACADEMIA</h1>
+<span style="font-size:13px;color:#A3AB9C">Rascunho · publicado pela última vez em 02/12</span>
+</div>
+
+<div style="display:flex;gap:12px;align-items:center">
+<div style="width:72px;height:72px;flex:none;background:{{t.accent}};color:{{t.onAccent}};border-radius:{{t.r}};display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:30px">UB</div>
+<div style="flex:1;height:72px;box-sizing:border-box;border:1px dashed #4A5145;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:1.35;color:#A3AB9C;padding:0 12px">Arraste o logo e o símbolo (SVG ou PNG, 512 px)</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A3AB9C">COR PRIMÁRIA</span>
+<div style="display:flex;gap:8px;align-items:center">
+<sc-for list="{{swatches}}" as="s" hint-placeholder-count="5">
+<button type="button" onClick="{{s.pick}}" aria-label="Usar {{s.c}}" aria-pressed="{{s.pressed}}" style="width:44px;height:44px;background:{{s.c}};border:{{s.ring}};box-sizing:border-box;padding:0"></button>
+</sc-for>
+<span style="margin-left:4px;height:44px;flex:1;box-sizing:border-box;border:1px solid #2C3029;display:flex;align-items:center;padding:0 10px;font-size:15px;font-variant-numeric:tabular-nums">{{t.accent}}</span>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A3AB9C">TEMA PADRÃO DO APP</span>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));border:1px solid #2C3029" role="group" aria-label="Tema">
+<sc-for list="{{themes}}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height:42px;border:0;background:{{o.bg}};color:{{o.fg}};font-family:Barlow;font-weight:600;font-size:14px">{{o.n}}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A3AB9C">CANTOS</span>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));border:1px solid #2C3029" role="group" aria-label="Cantos">
+<sc-for list="{{corners}}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height:42px;border:0;background:{{o.bg}};color:{{o.fg}};font-family:Barlow;font-weight:600;font-size:14px">{{o.n}}</button>
+</sc-for>
+</div>
+</div>
+
+<label style="display:flex;flex-direction:column;gap:8px;font-size:12px;font-weight:600;letter-spacing:1px;color:#A3AB9C">FRASE DA TELA DE ABERTURA
+<input value="Bora pro box." style="height:44px;box-sizing:border-box;background:#151714;border:1px solid #2C3029;color:#F2F4EE;font-family:Barlow;font-size:15px;padding:0 12px;letter-spacing:0">
+</label>
+
+<div aria-live="polite" style="display:flex;flex-direction:column;gap:8px;padding:14px;background:#151714;border:1px solid #2C3029">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A3AB9C">CONTRASTE · CHECAGEM AUTOMÁTICA</span>
+<span style="font-size:14px;line-height:1.4;color:#2FBF71">✓ Texto sobre a primária: {{t.onName}}, {{t.onRatio}}:1</span>
+<span style="font-size:14px;line-height:1.4;color:{{t.inkMsgColor}}">{{t.inkMsg}}</span>
+<span style="font-size:13px;line-height:1.4;color:#A3AB9C">Cores de situação (em dia, atraso, bloqueio) são da plataforma e não mudam.</span>
+</div>
+
+<div style="margin-top:auto;display:flex;gap:8px">
+<button type="button" style="height:52px;padding:0 16px;background:transparent;border:1px solid #2C3029;color:#F2F4EE;font-family:Barlow;font-weight:600;font-size:15px">Descartar</button>
+<button type="button" style="flex:1;height:52px;background:#F2F4EE;color:#0B0C0A;border:0;font-family:'Barlow Condensed';font-weight:700;font-size:20px">PUBLICAR PARA 212 ALUNOS</button>
+</div>
+</section>
+
+<main aria-label="Pré-visualização" style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:28px">PRÉ-VISUALIZAÇÃO AO VIVO</h2>
+<span style="font-size:13px;color:#A3AB9C">Clique nas cores, no tema e nos cantos para ver o app mudar</span>
+</div>
+
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+
+<figure style="margin:0;display:flex;flex-direction:column;gap:10px">
+<div style="width:260px;height:540px;box-sizing:border-box;border:6px solid #2C3029;border-radius:36px;overflow:hidden;background:{{t.bg}};color:{{t.text}};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;position:relative">
+<div style="width:96px;height:96px;background:{{t.accent}};color:{{t.onAccent}};border-radius:{{t.r}};display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:40px">UB</div>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:34px;line-height:1">USINA BOX</span>
+<span style="font-size:15px;color:{{t.muted}}">Bora pro box.</span>
+<span style="position:absolute;bottom:22px;font-size:11px;color:{{t.muted}}">com Burpay Gym</span>
+</div>
+<figcaption style="font-size:13px;font-weight:600;letter-spacing:1px;color:#A3AB9C">ABERTURA</figcaption>
+</figure>
+
+<figure style="margin:0;display:flex;flex-direction:column;gap:10px">
+<div style="width:260px;height:540px;box-sizing:border-box;border:6px solid #2C3029;border-radius:36px;overflow:hidden;background:{{t.bg}};color:{{t.text}};display:flex;flex-direction:column;gap:10px;padding:18px 12px">
+<div style="display:flex;align-items:center;gap:8px">
+<span style="width:30px;height:30px;background:{{t.accent}};color:{{t.onAccent}};border-radius:{{t.rs}};display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:13px">UB</span>
+<span style="font-size:14px;font-weight:600">Bom dia, Rafa</span>
+</div>
+<div style="background:{{t.surface}};border:1px solid {{t.border}};border-radius:{{t.r}};padding:12px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:10px;font-weight:600;letter-spacing:1px;color:{{t.muted}}">PRÓXIMA AULA · HOJE</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:58px;line-height:0.85">18:00</span>
+<span style="font-size:12px;color:{{t.muted}}">CrossFit · Coach Bia · <span style="color:{{t.ink}};font-weight:700">6 vagas</span></span>
+<span style="height:40px;background:{{t.accent}};color:{{t.onAccent}};border-radius:{{t.rb}};display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:700;font-size:16px">FAZER CHECK-IN</span>
+</div>
+<div style="background:{{t.surface}};border:1px solid {{t.border}};border-radius:{{t.r}};padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+<span style="font-family:'Barlow Condensed';font-weight:700;font-size:14px">SUA SEMANA · 2 DE 3</span>
+<div style="display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:4px">
+<sc-for list="{{t.week}}" as="d" hint-placeholder-count="7"><div style="height:22px;background:{{d.bg}};border:{{d.bd}};border-radius:{{t.rs}}"></div></sc-for>
+</div>
+</div>
+<div style="background:{{t.surface}};border:1px solid {{t.border}};border-radius:{{t.r}};padding:10px 12px;display:flex;flex-direction:column;gap:4px">
+<span style="font-family:'Barlow Condensed';font-weight:700;font-size:14px">WOD DE HOJE</span>
+<span style="font-family:'Barlow Condensed';font-weight:600;font-size:20px">21 · 15 · 9</span>
+<span style="font-size:12px;color:{{t.muted}}">Thruster · Pull-up</span>
+</div>
+</div>
+<figcaption style="font-size:13px;font-weight:600;letter-spacing:1px;color:#A3AB9C">INÍCIO</figcaption>
+</figure>
+
+<figure style="margin:0;display:flex;flex-direction:column;gap:10px">
+<div style="width:260px;height:540px;box-sizing:border-box;border:6px solid #2C3029;border-radius:36px;overflow:hidden;background:{{t.bg}};color:{{t.text}};display:flex;flex-direction:column;gap:16px;padding:28px 16px">
+<div style="width:72px;height:72px;background:{{t.accent}};color:{{t.onAccent}};border-radius:{{t.r}};display:flex;align-items:center;justify-content:center"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:0.9">CHECK-IN<br>FEITO</span>
+<span style="font-size:13px;color:{{t.muted}}">CrossFit · hoje, 18:00</span>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));border-top:1px solid {{t.border}};border-bottom:1px solid {{t.border}}">
+<div style="padding:10px 0;display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:30px;color:{{t.ink}}">3/3</span><span style="font-size:11px;color:{{t.muted}}">meta da semana</span></div>
+<div style="padding:10px 0 10px 10px;border-left:1px solid {{t.border}};display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:30px">7</span><span style="font-size:11px;color:{{t.muted}}">semanas seguidas</span></div>
+</div>
+<span style="margin-top:auto;height:44px;background:{{t.accent}};color:{{t.onAccent}};border-radius:{{t.rb}};display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:700;font-size:17px">VER O WOD DE HOJE</span>
+</div>
+<figcaption style="font-size:13px;font-weight:600;letter-spacing:1px;color:#A3AB9C">CHECK-IN</figcaption>
+</figure>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { color: '#C8F03C', theme: 0, corner: 0 }; }
+  renderVals() {
+    const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const toHex = (rgb) => '#' + rgb.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('').toUpperCase();
+    const lum = (h) => {
+      const c = hex(h).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    };
+    const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    const mix = (a, b, t) => { const p = hex(a), q = hex(b); return toHex(p.map((v, i) => v + (q[i] - v) * t)); };
+
+    const dark = this.state.theme !== 1;
+    const base = dark
+      ? { bg: '#0B0C0A', surface: '#151714', border: '#2C3029', text: '#F2F4EE', muted: '#A3AB9C' }
+      : { bg: '#F6F4F0', surface: '#FFFFFF', border: '#E4E0D8', text: '#16130F', muted: '#655E54' };
+    const accent = this.state.color;
+    const rBlack = ratio(accent, '#0B0C0A'), rWhite = ratio(accent, '#FFFFFF');
+    const onAccent = rBlack >= rWhite ? '#0B0C0A' : '#FFFFFF';
+    const onRatio = Math.max(rBlack, rWhite);
+    let ink = accent, step = 0;
+    const target = dark ? '#FFFFFF' : '#000000';
+    while (ratio(ink, base.surface) < 4.5 && step < 20) { step += 1; ink = mix(accent, target, step * 0.05); }
+    const fmt = (n) => n.toFixed(1).replace('.', ',');
+    const inkMsg = step === 0
+      ? '✓ Primária como texto sobre o fundo: ' + fmt(ratio(ink, base.surface)) + ':1'
+      : '! Ajuste automático: texto em destaque usa ' + ink + ' (' + fmt(ratio(ink, base.surface)) + ':1) neste tema';
+    const radii = [['0px', '0px', '0px'], ['8px', '4px', '8px'], ['20px', '11px', '22px']][this.state.corner];
+    const days = ['done', 'done', 'today', 'none', 'none', 'none', 'none'];
+    const week = days.map((d) => ({
+      bg: d === 'done' ? accent : 'transparent',
+      bd: d === 'today' ? '2px solid ' + base.text : (d === 'done' ? '1px solid ' + accent : '1px solid ' + base.border)
+    }));
+    const t = Object.assign({}, base, {
+      accent, onAccent, ink, week,
+      onName: onAccent === '#0B0C0A' ? 'preto' : 'branco', onRatio: fmt(onRatio),
+      inkMsg, inkMsgColor: step === 0 ? '#2FBF71' : '#F5B83D',
+      r: radii[0], rs: radii[1], rb: radii[2]
+    });
+
+    const presets = ['#C8F03C', '#FF6A13', '#3D5AFE', '#E0322F', '#18B6A4'];
+    const swatches = presets.map((c) => ({
+      c, pressed: c === accent ? 'true' : 'false',
+      ring: c === accent ? '3px solid #F2F4EE' : '1px solid #2C3029',
+      pick: () => this.setState({ color: c })
+    }));
+    const seg = (names, cur, key) => names.map((n, i) => ({
+      n, pressed: i === cur ? 'true' : 'false',
+      bg: i === cur ? '#F2F4EE' : 'transparent', fg: i === cur ? '#0B0C0A' : '#C4CABD',
+      pick: () => this.setState({ [key]: i })
+    }));
+    return {
+      t, swatches,
+      themes: seg(['Escuro', 'Claro', 'Sistema'], this.state.theme, 'theme'),
+      corners: seg(['Retos', 'Suaves', 'Arredondados'], this.state.corner, 'corner')
+    };
+  }
+}
+</script>
+</body>
+</html>

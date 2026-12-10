@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cadastro · meta semanal</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--accent-ink)}
+</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;padding:20px 20px 24px;display:flex;flex-direction:column;gap:20px">
+
+<div style="display:flex;align-items:center;gap:12px">
+<a href="acesso/Dados.dc.html" aria-label="Voltar" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);color:var(--text);border-radius:var(--r-ctl)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+</a>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">PASSO 4 DE 7</span>
+<div style="display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:4px" aria-hidden="true">
+<div style="height:4px;background:var(--accent)"></div><div style="height:4px;background:var(--accent)"></div><div style="height:4px;background:var(--accent)"></div><div style="height:4px;background:var(--accent)"></div><div style="height:4px;background:var(--border)"></div><div style="height:4px;background:var(--border)"></div><div style="height:4px;background:var(--border)"></div>
+</div>
+</div>
+<a href="acesso/Saude.dc.html" style="font-size:15px;font-weight:600;text-decoration:none;padding:10px 4px">Pular</a>
+</div>
+
+<div style="display:flex;align-items:center;gap:10px">
+<span style="width:32px;height:32px;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:15px">{{brand.mono}}</span>
+<span style="font-family:'Barlow Condensed';font-weight:700;font-size:18px;letter-spacing:0.5px">{{brand.NAME}}</span>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:0.95">QUANTOS DIAS POR SEMANA VOCÊ QUER TREINAR?</h1>
+<p style="margin:0;font-size:16px;line-height:1.45;color:var(--text-muted)">Dá para mudar depois.</p>
+</div>
+
+<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0">
+<button type="button" aria-label="Menos um dia" onClick="{{dec}}" style="width:56px;height:56px;background:var(--surface);border:1px solid var(--border);color:var(--text);display:flex;align-items:center;justify-content:center;border-radius:var(--r-card)">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14"/></svg>
+</button>
+<div style="display:flex;flex-direction:column;align-items:center">
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:200px;line-height:0.8;color:var(--accent-ink);font-variant-numeric:tabular-nums">{{meta}}</span>
+<span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;letter-spacing:1px;margin-top:10px">DIAS POR SEMANA</span>
+</div>
+<button type="button" aria-label="Mais um dia" onClick="{{inc}}" style="width:56px;height:56px;background:var(--surface);border:1px solid var(--border);color:var(--text);display:flex;align-items:center;justify-content:center;border-radius:var(--r-card)">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+</button>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:6px" aria-label="Exemplo de semana">
+<sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+<div style="display:flex;flex-direction:column;align-items:center;gap:6px"><div style="width:100%;aspect-ratio:1 / 1;background:{{d.bg}};border:1px solid {{d.bd}}"></div><span style="font-size:12px;font-weight:600;color:var(--text-muted)">{{d.l}}</span></div>
+</sc-for>
+</div>
+<p style="margin:0;font-size:14px;line-height:1.4;color:var(--text-muted)">{{hint}}</p>
+</div>
+
+<a href="acesso/Saude.dc.html" style="margin-top:auto;height:56px;display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px;border-radius:var(--r-ctl)">CONTINUAR</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { meta: 3 }; }
+  _vals() {
+    const B = burpayBrand();
+    const meta = this.state.meta;
+    const labels = ['S','T','Q','Q','S','S','D'];
+    const pick = { 2: [1,3], 3: [0,2,4], 4: [0,1,3,4], 5: [0,1,2,3,4], 6: [0,1,2,3,4,5] }[meta];
+    const week = labels.map((l, i) => {
+      const on = pick.indexOf(i) >= 0;
+      return { l, bg: on ? 'var(--accent)' : 'transparent', bd: on ? 'var(--accent)' : 'var(--border)' };
+    });
+    const hints = {
+      2: 'Duas vezes por semana já cria rotina. Seu plano Livre permite mais, se quiser subir depois.',
+      3: ('Três treinos por semana é a meta mais comum no ' + B.name + '.'),
+      4: 'Quatro dias: lembramos você na quinta se faltar treino para bater a meta.',
+      5: 'Cinco dias pede descanso planejado. O coach pode ajustar com você.',
+      6: 'Seis dias é ritmo de atleta. Combine o volume com o seu coach.'
+    };
+    return {
+      meta, week, hint: hints[meta],
+      dec: () => this.setState({ meta: Math.max(2, meta - 1) }),
+      inc: () => this.setState({ meta: Math.min(6, meta + 1) })
+    };
+  }
+}
+</script>
+</body>
+</html>

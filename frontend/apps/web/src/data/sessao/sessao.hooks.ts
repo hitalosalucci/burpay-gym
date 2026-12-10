@@ -1,0 +1,53 @@
+'use client';
+
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { Perfil } from '@burpay/contracts';
+import { chaves } from '../chaves';
+import { servicos } from '../servicos';
+import { useSessaoInicial } from '@/lib/academia/contexto';
+
+/** Sessão atual. Começa com a sessão que o servidor já leu do cookie. */
+export function useSessao() {
+  const { academia, sessao } = useSessaoInicial();
+  return useQuery({
+    queryKey: chaves.sessao.atual(academia),
+    queryFn: () => servicos.sessao.atual(academia),
+    initialData: sessao,
+    staleTime: 60 * 1000,
+  });
+}
+
+export function usePedirCodigo() {
+  const { academia } = useSessaoInicial();
+  return useMutation({
+    mutationFn: (celular: string) => servicos.sessao.entrar(academia, celular),
+  });
+}
+
+export function useConfirmarCodigo() {
+  const { academia } = useSessaoInicial();
+  const cliente = useQueryClient();
+  return useMutation({
+    mutationFn: ({ celular, codigo }: { celular: string; codigo: string }) =>
+      servicos.sessao.confirmarCodigo(academia, celular, codigo),
+    onSuccess: (sessao) => cliente.setQueryData(chaves.sessao.atual(academia), sessao),
+  });
+}
+
+export function useTrocarPerfil() {
+  const { academia } = useSessaoInicial();
+  const cliente = useQueryClient();
+  return useMutation({
+    mutationFn: (perfil: Perfil) => servicos.sessao.trocarPerfil(academia, perfil),
+    onSuccess: (sessao) => cliente.setQueryData(chaves.sessao.atual(academia), sessao),
+  });
+}
+
+export function useSair() {
+  const { academia } = useSessaoInicial();
+  const cliente = useQueryClient();
+  return useMutation({
+    mutationFn: () => servicos.sessao.sair(academia),
+    onSuccess: () => cliente.clear(),
+  });
+}

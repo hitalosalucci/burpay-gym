@@ -1,0 +1,69 @@
+<!-- @dsCard height=340 -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Barlow:wght@400&display=swap">
+<style>
+  html, body { margin: 0; background: var(--bg); }
+  .cover { position: relative; width: 960px; height: 340px; overflow: hidden; background: var(--bg); }
+  .art { position: absolute; left: 0; top: 0; }
+  .accent { fill: var(--accent); }
+  .red { fill: var(--plate-red); }
+  .blue { fill: var(--plate-blue); }
+  .yellow { fill: var(--plate-yellow); }
+  .ink { fill: var(--text); }
+  .cut { fill: var(--bg); }
+  .open { fill: none; stroke: var(--bg); stroke-width: 2px; }
+  .sq { rx: var(--radius-none); }
+  .words { position: absolute; left: 40px; bottom: 40px; max-width: 440px; }
+  .name { margin: 0; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-style: italic; font-weight: 800; font-size: 120px; line-height: .92; letter-spacing: -1px; color: var(--text); }
+  .tag { margin: 12px 0 0; font-family: Barlow, system-ui, sans-serif; font-size: 14px; line-height: 1.4; color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+  <svg class="art" width="960" height="340" viewBox="0 0 960 340" aria-hidden="true">
+    <!--
+      blocks: accent 200x340 (slab, bleeds top and bottom) · plate-red 48x260 · plate-blue 40x220 · plate-yellow 32x180 · text 16x56 (collar), all on space-4/space-2 multiples
+      arrangement: one tall slab with a strip of unequal bands stepping down to the right, like plates loaded on a bar (bumper plates = conquistas)
+      pattern: geometric/dense row, the week heatmap (7 rows x 6 weeks, tile space-4 16px, pitch 24 = space-4 + space-2) cut from the accent slab in bg; done days solid, missed days open
+      scales: space-1 4, space-2 8, space-4 16, space-10 40; radius-none (Retos, the default box preset)
+    -->
+    <rect class="accent sq" x="500" y="0" width="200" height="340"/>
+    <rect class="red sq" x="716" y="40" width="48" height="260"/>
+    <rect class="blue sq" x="772" y="60" width="40" height="220"/>
+    <rect class="yellow sq" x="820" y="80" width="32" height="180"/>
+    <rect class="ink sq" x="860" y="142" width="16" height="56"/>
+    <g id="weeks"></g>
+  </svg>
+  <div class="words">
+    <p class="name">Burpay<br>Gym</p>
+    <p class="tag">Menos planilha, mais burpee.</p>
+  </div>
+</div>
+<script>
+  // 6 semanas x 7 dias recortadas da placa accent: 1 = treinou (cheio), 0 = não (contorno)
+  var weeks = [
+    [1,0,1,0,1,0,0],
+    [1,1,0,1,0,0,0],
+    [1,0,1,1,1,0,0],
+    [0,1,1,0,1,1,0],
+    [1,1,0,1,1,0,0],
+    [1,0,1,1,0,1,0]
+  ];
+  var g = document.getElementById('weeks'), ns = 'http://www.w3.org/2000/svg';
+  weeks.forEach(function (w, col) {
+    w.forEach(function (d, row) {
+      var r = document.createElementNS(ns, 'rect');
+      r.setAttribute('x', 532 + col * 24 + (d ? 0 : 1));
+      r.setAttribute('y', 148 + row * 24 + (d ? 0 : 1));
+      r.setAttribute('width', d ? 16 : 14);
+      r.setAttribute('height', d ? 16 : 14);
+      r.setAttribute('class', (d ? 'cut' : 'open') + ' sq');
+      g.appendChild(r);
+    });
+  });
+</script>
+</body>
+</html>

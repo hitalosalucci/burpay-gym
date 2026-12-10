@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dono · eventos</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0B0C0A}
+a{color:var(--accent-ink)}
+.hov:hover{background:var(--surface-raised)}
+
+</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};min-height:1100px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-wrap:wrap">
+<nav aria-label="Menu do dono" style="flex:1 1 220px;max-width:240px;box-sizing:border-box;padding:24px 16px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="width:40px;height:40px;background:var(--accent);color:var(--on-accent);border-radius:var(--r-ctl);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:17px">{{brand.mono}}</span>
+<span style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;line-height:1">{{brand.NAME}}</span><span style="font-size:12px;color:var(--text-muted)">2 unidades</span></span>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="12">
+<a href="{{m.href}}" aria-current="{{m.cur}}" class="{{m.cls}}" style="height:40px;padding:0 12px;display:flex;align-items:center;text-decoration:none;font-size:15px;font-weight:600;border-radius:var(--r-ctl);color:{{m.fg}};background:{{m.bg}}">{{m.n}}</a>
+</sc-for>
+</div>
+<div style="margin-top:auto;display:flex;align-items:center;gap:6px;color:var(--text-disabled)"><span style="font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:16px">BURPAY</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:10px;border:1px solid currentColor;padding:0 3px">GYM</span></div>
+</nav>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px 40px;display:flex;flex-direction:column;gap:24px">
+<header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">3 PRÓXIMOS · R$ 5.040 EM INSCRIÇÕES</span>
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:48px;line-height:1">EVENTOS</h1>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" style="height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:19px;letter-spacing:0.5px;cursor:pointer">NOVO EVENTO</button></div>
+</header>
+
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+<section aria-label="Eventos" style="flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:10px">
+<sc-for list="{{events}}" as="e" hint-placeholder-count="4">
+<button type="button" onClick="{{e.pick}}" aria-pressed="{{e.on}}" style="text-align:left;padding:14px 16px;border:{{e.bd}};border-radius:var(--r-card);background:{{e.bg}};color:var(--text);font-family:Barlow;display:flex;gap:14px;align-items:center;cursor:pointer">
+<span style="width:54px;flex:none;display:flex;flex-direction:column;align-items:center"><span style="font-size:11px;font-weight:700;color:var(--text-muted)">{{e.m}}</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:32px;line-height:1">{{e.d}}</span></span>
+<span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:20px;line-height:1">{{e.t}}</span><span style="font-size:13px;color:var(--text-muted)">{{e.s}}</span></span>
+<span style="font-size:13px;font-weight:600;color:{{e.sc}}">{{e.st}}</span>
+</button>
+</sc-for>
+</section>
+<section aria-label="Detalhe do evento" style="flex:2 1 560px;min-width:0;border:1px solid var(--border);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">SÁB 30/01 · 08:00 ÀS 17:00 · R$ 120</span><h2 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:36px;line-height:1">{{brand.SHORT}} THROWDOWN 2027</h2></span>
+<span style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" style="height:44px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">Editar</button><button type="button" style="height:44px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">Exportar lista</button><a href="../dono/Aviso.dc.html" style="height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:19px;letter-spacing:0.5px;cursor:pointer">AVISAR INSCRITOS</a></span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+<span style="padding:12px 0;display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1">38<span style="font-size:22px;color:var(--text-muted)">/60</span></span><span style="font-size:13px;color:var(--text-muted)">inscritos</span></span>
+<span style="padding:12px 0 12px 16px;border-left:1px solid var(--border);display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1">R$ 4.560</span><span style="font-size:13px;color:var(--text-muted)">recebido via Pix</span></span>
+<span style="padding:12px 0 12px 16px;border-left:1px solid var(--border);display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1">24/01</span><span style="font-size:13px;color:var(--text-muted)">fim das inscrições</span></span>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">POR CATEGORIA</span>
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="3">
+<div title="{{c.tip}}" style="display:grid;grid-template-columns:90px minmax(0, 1fr) 70px;gap:12px;align-items:center;font-size:14px">
+<span style="font-weight:600">{{c.l}}</span>
+<span style="height:14px;background:var(--surface-raised)"><span style="display:block;height:14px;width:{{c.w}};background:var(--accent);border-radius:0 4px 4px 0"></span></span>
+<span style="text-align:right;font-variant-numeric:tabular-nums;color:{{c.vc}}">{{c.v}}</span>
+</div>
+</sc-for>
+</div>
+<div style="overflow-x:auto">
+<table style="width:100%;min-width:560px;border-collapse:collapse;font-size:14px">
+<thead><tr><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap;padding-left:0">ATLETA</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">CATEGORIA</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">CAMISETA</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">PAGAMENTO</th></tr></thead>
+<tbody><sc-for list="{{people}}" as="p" hint-placeholder-count="5"><tr><td style="padding:10px 12px;border-top:1px solid var(--border);padding-left:0;font-weight:600">{{p.n}}</td><td style="padding:10px 12px;border-top:1px solid var(--border)">{{p.c}}</td><td style="padding:10px 12px;border-top:1px solid var(--border)">{{p.s}}</td><td style="padding:10px 12px;border-top:1px solid var(--border);color:{{p.pc}};font-weight:600">{{p.p}}</td></tr></sc-for></tbody>
+</table>
+</div>
+</section>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { sel: 2 }; }
+  _vals() {
+    const B = burpayBrand();
+    const menu = [['Painel', 'Painel'], ['Alunos', 'Alunos'], ['Financeiro', 'Financeiro'], ['Planos', 'Planos'], ['Agenda', 'Agenda'], ['Eventos', 'Eventos'], ['Avisos', 'Avisos'], ['Equipe e permissões', 'Equipe'], ['Regras', 'Regras'], ['Cadastro do aluno', 'Formulario'], ['Unidades', 'Unidades'], ['Marca', 'Marca']].map(([n, f]) => ({ n, href: f + '.dc.html', cur: f === 'Eventos' ? 'page' : 'false', cls: f === 'Eventos' ? '' : 'hov', fg: f === 'Eventos' ? 'var(--on-accent)' : 'var(--text-muted)', bg: f === 'Eventos' ? 'var(--accent)' : 'transparent' }));
+
+    const sel = this.state.sel;
+    const E = [
+      { m: 'DEZ', d: '17', t: 'WORKSHOP DE MOBILIDADE', s: 'Qui 19:30 · R$ 60 · Coach Lu', st: '8 de 12', sc: 'var(--warning)' },
+      { m: 'DEZ', d: '19', t: 'AULÃO DE FIM DE ANO', s: 'Sáb 09:00 · grátis · aberto a convidados', st: '26 de 40', sc: 'var(--text-muted)' },
+      { m: 'JAN', d: '30', t: (B.SHORT + ' THROWDOWN 2027'), s: 'Sáb 08:00 · R$ 120 · 3 categorias', st: '38 de 60', sc: 'var(--text-muted)' },
+      { m: 'NOV', d: '22', t: 'TESTE DE 1RM', s: 'Encerrado · 41 participantes', st: 'Encerrado', sc: 'var(--text-disabled)' }
+    ];
+    const events = E.map((e, i) => Object.assign({}, e, { on: i === sel, bd: i === sel ? '2px solid var(--accent)' : '1px solid var(--border)', bg: i === sel ? 'var(--accent-soft)' : 'var(--surface)', pick: () => this.setState({ sel: i }) }));
+    const cats = [['Iniciante', 11], ['Scaled', 17], ['RX', 10]].map(([l, n]) => ({ l, w: Math.round(n / 20 * 100) + '%', v: n + ' de 20', vc: n >= 17 ? 'var(--warning)' : 'var(--text-muted)', tip: l + ': ' + n + ' de 20 vagas' }));
+    const people = [['Rafael Nunes', 'Scaled', 'M', 'Pix · 09/12'], ['Marina Alves', 'RX', 'P', 'Pix · 08/12'], ['Thiago Lima', 'RX', 'G', 'Pix · 08/12'], ['Carla Souza', 'Iniciante', 'M', 'Aguardando Pix'], ['Gabi Rocha', 'RX', 'P', 'Pix · 07/12']]
+      .map(([n, c, s, p]) => ({ n, c, s, p, pc: p.startsWith('Aguardando') ? 'var(--warning)' : 'var(--text)' }));
+    return { menu, events, cats, people };
+  }
+}
+</script>
+</body>
+</html>

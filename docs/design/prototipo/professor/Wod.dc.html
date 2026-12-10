@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Professor · montar WOD</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--accent-ink)}
+textarea{resize:none}
+</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;padding:16px 16px 20px;display:flex;flex-direction:column;gap:12px">
+
+<div style="display:flex;align-items:center;gap:12px">
+<a href="Hoje.dc.html" aria-label="Voltar" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);color:var(--text);border-radius:var(--r-ctl)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+</a>
+<h1 style="flex:1;margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:30px;line-height:1">TREINOS DA SEMANA</h1>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:4px" role="group" aria-label="Dia">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="6">
+<button type="button" onClick="{{d.pick}}" aria-pressed="{{d.pressed}}" style="height:58px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;background:{{d.bg}};color:{{d.fg}};border:1px solid {{d.bd}};font-family:Barlow">
+<span style="font-size:11px;font-weight:600">{{d.w}}</span>
+<span style="font-size:11px;font-weight:700;color:{{d.sc}}">{{d.s}}</span>
+</button>
+</sc-for>
+</div>
+
+<div style="display:flex;gap:8px">
+<label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">TIPO DE AULA
+<select style="height:44px;background:var(--surface);color:var(--text);border:1px solid var(--border);font-family:Barlow;font-size:15px;padding:0 10px;border-radius:var(--r-card)"><option>CrossFit</option><option>LPO</option><option>Mobilidade</option></select>
+</label>
+<button type="button" style="align-self:flex-end;height:44px;padding:0 12px;background:transparent;color:var(--text);border:1px solid var(--border);font-family:Barlow;font-weight:600;font-size:14px;border-radius:var(--r-ctl)">Copiar da biblioteca</button>
+</div>
+
+<section style="border:1px solid var(--border);padding:10px 12px;display:flex;flex-direction:column;gap:6px">
+<label for="ba" style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">A · AQUECIMENTO</label>
+<textarea id="ba" rows="2" style="background:transparent;border:0;color:var(--text);font-family:Barlow;font-size:15px;line-height:1.4;padding:0">3 rounds: 250 m bike, 10 PVC pass-through, 10 good mornings</textarea>
+</section>
+
+<section style="border:1px solid var(--border);padding:10px 12px;display:flex;flex-direction:column;gap:6px">
+<label for="bb" style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">B · FORÇA</label>
+<textarea id="bb" rows="1" style="background:transparent;border:0;color:var(--text);font-family:Barlow;font-size:15px;line-height:1.4;padding:0">Deadlift 5 × 5 a 70% do 1RM</textarea>
+</section>
+
+<section style="border:1px solid var(--accent);background:var(--surface);padding:10px 12px;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--accent-ink)">C · WOD</span>
+<div style="display:flex;gap:8px">
+<label style="flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted)">Resultado
+<select style="height:40px;background:var(--bg);color:var(--text);border:1px solid var(--border);font-family:Barlow;font-size:14px;padding:0 8px;border-radius:var(--r-ctl)"><option>AMRAP · rounds + reps</option><option>Tempo</option><option>Carga</option></select>
+</label>
+<label style="width:96px;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-muted)">Duração
+<input value="14 min" style="height:40px;box-sizing:border-box;background:var(--bg);color:var(--text);border:1px solid var(--border);font-family:Barlow;font-size:14px;padding:0 8px;min-width:0;border-radius:var(--r-ctl)">
+</label>
+</div>
+<div style="display:flex;border:1px solid var(--border);align-self:flex-start" role="group" aria-label="Versão">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="3">
+<button type="button" onClick="{{l.pick}}" aria-pressed="{{l.pressed}}" style="height:34px;padding:0 10px;border:0;background:{{l.bg}};color:{{l.fg}};font-family:Barlow;font-weight:600;font-size:13px">{{l.n}}</button>
+</sc-for>
+</div>
+<div aria-label="Movimentos da versão" style="background:var(--bg);border:1px solid var(--border);color:var(--text);font-size:15px;line-height:1.4;padding:8px;white-space:pre-line">{{levelText}}</div>
+</section>
+
+<button type="button" style="height:44px;background:transparent;color:var(--accent-ink);border:1px dashed var(--border-strong);font-family:Barlow;font-weight:600;font-size:14px">+ Adicionar bloco</button>
+
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:8px">
+<span style="font-size:13px;color:var(--text-muted)">Alunos veem a partir de <strong style="color:var(--text)">quarta, 20:00</strong> (padrão da academia).</span>
+<div style="display:flex;gap:8px">
+<button type="button" style="height:52px;padding:0 14px;background:transparent;color:var(--text);border:1px solid var(--border);font-family:Barlow;font-weight:600;font-size:15px">Rascunho</button>
+<button type="button" style="flex:1;height:52px;background:var(--accent);color:var(--on-accent);border:0;font-family:'Barlow Condensed';font-weight:700;font-size:20px">AGENDAR PUBLICAÇÃO</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { day: 3, level: 0 }; }
+  _vals() {
+    const B = burpayBrand();
+    const W = ['SEG','TER','QUA','QUI','SEX','SÁB'];
+    const S = ['PUBLICADO','PUBLICADO','PUBLICADO','VAZIO','RASCUNHO','VAZIO'];
+    const SC = { PUBLICADO: 'var(--success)', VAZIO: 'var(--warning)', RASCUNHO: 'var(--text-muted)' };
+    const days = W.map((w, i) => {
+      const on = i === this.state.day;
+      return {
+        w, s: S[i], sc: on ? 'var(--on-accent)' : SC[S[i]], pressed: on ? 'true' : 'false',
+        bg: on ? 'var(--accent)' : 'var(--surface)', fg: on ? 'var(--on-accent)' : 'var(--text)', bd: on ? 'var(--accent)' : 'var(--border)',
+        pick: () => this.setState({ day: i })
+      };
+    });
+    const names = ['RX', 'Scaled', 'Iniciante'];
+    const texts = [
+      '10 wall balls 9/6 kg\n10 box jump-overs 60/50 cm\n10 toes-to-bar',
+      '10 wall balls 6/4 kg\n10 step-overs 50 cm\n10 knee raises',
+      '10 wall balls 4/3 kg\n10 step-ups\n10 dead bugs'
+    ];
+    const lv = this.state.level;
+    const levels = names.map((n, i) => ({
+      n, pressed: i === lv ? 'true' : 'false',
+      bg: i === lv ? 'var(--text)' : 'transparent', fg: i === lv ? 'var(--bg)' : 'var(--text-muted)',
+      pick: () => this.setState({ level: i })
+    }));
+    return { days, levels, levelText: texts[lv] };
+  }
+}
+</script>
+</body>
+</html>

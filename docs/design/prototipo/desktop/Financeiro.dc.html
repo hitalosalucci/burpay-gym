@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dono · financeiro</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0B0C0A}
+a{color:var(--accent-ink)}
+.hov:hover{background:var(--surface-raised)}
+
+</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};min-height:1400px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-wrap:wrap">
+<nav aria-label="Menu do dono" style="flex:1 1 220px;max-width:240px;box-sizing:border-box;padding:24px 16px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="width:40px;height:40px;background:var(--accent);color:var(--on-accent);border-radius:var(--r-ctl);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:17px">{{brand.mono}}</span>
+<span style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;line-height:1">{{brand.NAME}}</span><span style="font-size:12px;color:var(--text-muted)">2 unidades</span></span>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="12">
+<a href="{{m.href}}" aria-current="{{m.cur}}" class="{{m.cls}}" style="height:40px;padding:0 12px;display:flex;align-items:center;text-decoration:none;font-size:15px;font-weight:600;border-radius:var(--r-ctl);color:{{m.fg}};background:{{m.bg}}">{{m.n}}</a>
+</sc-for>
+</div>
+<div style="margin-top:auto;display:flex;align-items:center;gap:6px;color:var(--text-disabled)"><span style="font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:16px">BURPAY</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:10px;border:1px solid currentColor;padding:0 3px">GYM</span></div>
+</nav>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px 40px;display:flex;flex-direction:column;gap:24px">
+<header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">DEZEMBRO 2026 · {{brand.UNIT}} E CAMPINAS</span>
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:48px;line-height:1">FINANCEIRO</h1>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" style="height:44px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">Exportar para o contador</button><button type="button" style="height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:19px;letter-spacing:0.5px;cursor:pointer">REENVIAR PIX ATRASADOS</button></div>
+</header>
+
+<section aria-label="Mercado Pago" style="border:1px solid var(--border);border-radius:var(--r-card);padding:16px 20px;display:flex;flex-wrap:wrap;align-items:center;gap:16px;background:var(--surface)">
+<span style="width:48px;height:48px;flex:none;border-radius:var(--r-ctl);background:var(--surface-raised);display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18v10H3zM3 11h18M7 15h3"/></svg></span>
+<span style="flex:1 1 320px;display:flex;flex-direction:column;gap:2px">
+<span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><strong style="font-size:16px">Mercado Pago</strong><span style="height:24px;padding:0 8px;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--success);border-radius:var(--r-ctl);color:var(--success);font-size:12px;font-weight:600"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Conectado</span></span>
+<span style="font-size:14px;color:var(--text-muted)">{{brand.name}} Treinamento LTDA · conta final 8841. Cartão recorrente, cartão à vista ou parcelado e Pix caem direto aqui. Boleto não é usado.</span>
+</span>
+<button type="button" style="height:44px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">Trocar conta</button>
+</section>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:12px"><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">RECEBIDO EM DEZEMBRO</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">R$ 31.480</span>
+<span style="font-size:13px;color:var(--text-muted)">51% dos R$ 61.300 previstos</span>
+</div><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">A RECEBER ATÉ 31/12</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">R$ 26.930</span>
+<span style="font-size:13px;color:var(--text-muted)">118 cobranças agendadas</span>
+</div><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">EM ATRASO</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">R$ 2.890</span>
+<span style="font-size:13px;color:var(--danger)">10 alunos · 4 bloqueados</span>
+</div><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">TAXAS DO MÊS</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">R$ 1.012</span>
+<span style="font-size:13px;color:var(--text-muted)">3,2% do recebido</span>
+</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<section aria-label="Recebido por mês" style="border:1px solid var(--border);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0;flex:2 1 420px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">RECEBIDO POR MÊS</h2>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:12px;align-items:end;height:220px;border-bottom:1px solid var(--border-strong)">
+<sc-for list="{{months}}" as="m" hint-placeholder-count="6">
+<div title="{{m.tip}}" style="height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px">
+<span style="font-size:13px;font-weight:600;font-variant-numeric:tabular-nums">{{m.v}}</span>
+<div style="width:100%;max-width:64px;height:{{m.h}};box-sizing:border-box;border-radius:4px 4px 0 0;background:{{m.bg}};border:{{m.bd}};border-bottom:0"></div>
+</div>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(6, minmax(0, 1fr));gap:12px"><sc-for list="{{months}}" as="m" hint-placeholder-count="6"><span style="text-align:center;font-size:12px;font-weight:600;color:var(--text-muted)">{{m.l}}</span></sc-for></div>
+<span style="font-size:12px;color:var(--text-muted)">Dezembro parcial, até 09/12. Valores em mil reais.</span>
+
+</section><section aria-label="Formas de pagamento" style="border:1px solid var(--border);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0;flex:1 1 280px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">COMO OS ALUNOS PAGAM</h2>
+</div>
+
+<sc-for list="{{methods}}" as="x" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;font-size:14px"><span>{{x.l}}</span><span style="font-weight:600;font-variant-numeric:tabular-nums">{{x.v}}</span></div>
+<div style="height:10px;background:var(--surface-raised)"><div style="height:10px;width:{{x.w}};background:var(--text-muted);border-radius:0 4px 4px 0"></div></div>
+</div>
+</sc-for>
+
+</section>
+</div>
+<section aria-label="Cobranças" style="border:1px solid var(--border);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0;">
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">COBRANÇAS</h2><div role="group" aria-label="Filtrar cobranças" style="display:flex;border:1px solid var(--border-strong);border-radius:var(--r-ctl);overflow:hidden">
+<sc-for list="{{tabs}}" as="s" hint-placeholder-count="3"><button type="button" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="height:36px;padding:0 14px;border:0;background:{{s.bg}};color:{{s.fg}};font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">{{s.l}}</button></sc-for>
+</div>
+</div>
+
+<div style="overflow-x:auto">
+<table style="width:100%;min-width:860px;border-collapse:collapse;font-size:14px">
+<thead><tr><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap;padding-left:0">ALUNO</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">REFERENTE A</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">FORMA</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">VENCIMENTO</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap;text-align:right">VALOR</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">SITUAÇÃO</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap;text-align:right;padding-right:0">AÇÃO</th></tr></thead>
+<tbody>
+<sc-for list="{{charges}}" as="c" hint-placeholder-count="7">
+<tr><td style="padding:10px 12px;border-top:1px solid var(--border);padding-left:0;font-weight:600">{{c.n}}</td><td style="padding:10px 12px;border-top:1px solid var(--border)">{{c.ref}}</td><td style="padding:10px 12px;border-top:1px solid var(--border)">{{c.f}}</td><td style="padding:10px 12px;border-top:1px solid var(--border);white-space:nowrap">{{c.d}}</td><td style="padding:10px 12px;border-top:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums">{{c.v}}</td>
+<td style="padding:10px 12px;border-top:1px solid var(--border)"><span style="font-weight:600;color:{{c.sc}}">{{c.s}}</span></td>
+<td style="padding:10px 12px;border-top:1px solid var(--border);text-align:right;padding-right:0"><button type="button" style="height:34px;padding:0 12px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:13px;white-space:nowrap">{{c.a}}</button></td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { tab: 0 }; }
+  _vals() {
+    const B = burpayBrand();
+    const menu = [['Painel', 'Painel'], ['Alunos', 'Alunos'], ['Financeiro', 'Financeiro'], ['Planos', 'Planos'], ['Agenda', 'Agenda'], ['Eventos', 'Eventos'], ['Avisos', 'Avisos'], ['Equipe e permissões', 'Equipe'], ['Regras', 'Regras'], ['Cadastro do aluno', 'Formulario'], ['Unidades', 'Unidades'], ['Marca', 'Marca']].map(([n, f]) => ({ n, href: f + '.dc.html', cur: f === 'Financeiro' ? 'page' : 'false', cls: f === 'Financeiro' ? '' : 'hov', fg: f === 'Financeiro' ? 'var(--on-accent)' : 'var(--text-muted)', bg: f === 'Financeiro' ? 'var(--accent)' : 'transparent' }));
+const seg = (labels, cur, key) => labels.map((l, i) => ({ l, on: i === cur, bg: i === cur ? 'var(--text)' : 'transparent', fg: i === cur ? 'var(--bg)' : 'var(--text-muted)', pick: () => this.setState({ [key]: i }) }));
+    const raw = [['JUL', 52.1], ['AGO', 54.8], ['SET', 55.3], ['OUT', 57.9], ['NOV', 59.6], ['DEZ', 31.5]];
+    const max = 60;
+    const months = raw.map(([l, v], i) => {
+      const partial = i === raw.length - 1;
+      return { l, v: v.toFixed(1).replace('.', ','), h: Math.round(v / max * 180) + 'px', bg: partial ? 'var(--accent-soft)' : 'var(--accent)', bd: partial ? '2px dashed var(--accent)' : '0', tip: l + ': R$ ' + v.toFixed(1).replace('.', ',') + ' mil' + (partial ? ' (parcial)' : '') };
+    });
+    const methods = [['Cartão recorrente', '61%'], ['Pix a cada mês', '24%'], ['Cartão parcelado (períodos)', '12%'], ['Baixa manual no balcão', '3%']].map(([l, v]) => ({ l, v, w: v }));
+    const all = [
+      ['Caio Ribeiro', 'Livre · dez', 'Pix', 'Venceu 03/12', 'R$ 289,00', 'Atrasada · 6 dias', 'var(--danger)', 'Reenviar Pix', 'late'],
+      ['Guilherme Reis', '2x · nov', 'Pix', 'Venceu 22/11', 'R$ 189,00', 'Atrasada · 17 dias', 'var(--danger)', 'Reenviar Pix', 'late'],
+      ['Rafa Nunes', '3x · dez', 'Cartão recorrente', '05/12', 'R$ 229,00', 'Paga', 'var(--success)', 'Recibo', 'paid'],
+      ['Marina Alves', 'Livre · semestral', 'Cartão 6x', '12/12', 'R$ 1.560,60', 'Agendada', 'var(--text-muted)', 'Ver', 'open'],
+      ['Lucas Uchoa', 'Livre · dez', 'Maquininha · por Ju', '08/12', 'R$ 289,00', 'Paga · manual', 'var(--success)', 'Ver', 'manual'],
+      [(B.short + ' Throwdown'), '38 inscrições', 'Pix', 'até 24/01', 'R$ 4.560,00', 'Recebendo', 'var(--text-muted)', 'Ver', 'open'],
+      ['Gustavo Prado', '2x · dez', 'Pix', '18/12', 'R$ 189,00', 'Pix enviado', 'var(--warning)', 'Ver', 'open']
+    ];
+    const tab = this.state.tab;
+    const keys = [null, 'late', 'open', 'manual'];
+    const charges = all.filter((c) => !keys[tab] || c[8] === keys[tab]).map(([n, ref, f, d, v, s, sc, a]) => ({ n, ref, f, d, v, s, sc, a }));
+    const tabs = seg(['Todas', 'Atrasadas', 'A receber', 'Manuais'], tab, 'tab');
+    return { menu, months, methods, charges, tabs };
+  }
+}
+</script>
+</body>
+</html>

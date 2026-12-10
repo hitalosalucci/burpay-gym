@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Registrar resultado do WOD</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}a{color:var(--accent-ink)}input:focus,textarea:focus{outline:2px solid var(--accent-ink);outline-offset:0}</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-direction:column">
+
+<header style="padding:20px 16px 12px;display:flex;align-items:center;gap:12px">
+<a href="../Treino.dc.html" aria-label="Voltar para o WOD" style="width:44px;height:44px;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:var(--r-ctl);color:var(--text)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+<span style="flex:1;display:flex;flex-direction:column"><span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">WOD · QUA 09/12 · 18:00</span><span style="font-family:'Barlow Condensed';font-weight:800;font-size:28px;line-height:1">SEU RESULTADO</span></span>
+</header>
+
+<sc-if value="{{editing}}" hint-placeholder-val="{{true}}">
+<main style="flex:1;min-height:0;overflow-y:auto;padding:4px 16px 16px;display:flex;flex-direction:column;gap:16px">
+<div style="padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--surface);display:flex;flex-direction:column;gap:2px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--secondary)">FOR TIME · CAP 12 MIN</span>
+<span style="font-size:15px">21 · 15 · 9 · Thruster 43/29 kg · Pull-up</span>
+</div>
+
+<div role="group" aria-label="Versão" style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));border:1px solid var(--border-strong);border-radius:var(--r-ctl);overflow:hidden">
+<sc-for list="{{versions}}" as="v" hint-placeholder-count="3"><button type="button" aria-pressed="{{v.on}}" onClick="{{v.pick}}" style="height:44px;border:0;background:{{v.bg}};color:{{v.fg}};font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">{{v.l}}</button></sc-for>
+</div>
+
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px">
+<span id="cap-l">Estourou o cap de 12 min</span>
+<button type="button" role="switch" aria-checked="{{capped}}" aria-labelledby="cap-l" onClick="{{toggleCap}}" style="width:52px;height:32px;flex:none;border-radius:16px;border:1px solid {{swBd}};background:{{swBg}};padding:3px;display:flex;justify-content:{{swJ}};cursor:pointer"><span style="width:24px;height:24px;border-radius:12px;background:{{swKnob}}"></span></button>
+</div>
+
+<sc-if value="{{notCapped}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="tempo" style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">TEMPO</label>
+<input id="tempo" value="07:42" readonly inputmode="numeric" style="height:96px;box-sizing:border-box;padding:0 14px;background:var(--surface);border:2px solid var(--accent);border-radius:var(--r-ctl);color:var(--text);font-family:'Barlow Condensed';font-weight:800;font-size:80px;text-align:center;font-variant-numeric:tabular-nums">
+</div>
+</sc-if>
+<sc-if value="{{capped}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="reps" style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">REPETIÇÕES FEITAS EM 12 MIN</label>
+<input id="reps" value="78" readonly inputmode="numeric" style="height:96px;box-sizing:border-box;padding:0 14px;background:var(--surface);border:2px solid var(--accent);border-radius:var(--r-ctl);color:var(--text);font-family:'Barlow Condensed';font-weight:800;font-size:80px;text-align:center">
+<span style="font-size:13px;color:var(--text-muted)">de 90 repetições</span>
+</div>
+</sc-if>
+
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+<div style="display:flex;flex-direction:column;gap:6px"><label for="carga" style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">CARGA DO THRUSTER</label><input id="carga" value="43 kg" readonly style="height:50px;box-sizing:border-box;padding:0 12px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-size:17px;min-width:0"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="rpe" style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">ESFORÇO (1 A 10)</label><input id="rpe" value="8" readonly inputmode="numeric" style="height:50px;box-sizing:border-box;padding:0 12px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-size:17px;min-width:0"></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="nota" style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">NOTA PARA VOCÊ <span style="font-weight:400;letter-spacing:0">(só você vê)</span></label>
+<textarea id="nota" rows="2" readonly style="box-sizing:border-box;padding:10px 12px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);font-family:Barlow;font-size:15px;resize:none">Pull-up quebrado em 5-5-5 no 15. Segurar o ritmo no thruster.</textarea>
+</div>
+</main>
+<footer style="padding:12px 16px 24px;border-top:1px solid var(--border)">
+<button type="button" onClick="{{save}}" style="width:100%;height:56px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px;cursor:pointer">SALVAR RESULTADO</button>
+</footer>
+</sc-if>
+
+<sc-if value="{{saved}}" hint-placeholder-val="{{false}}">
+<main style="flex:1;min-height:0;padding:8px 16px 16px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="height:28px;align-self:flex-start;padding:0 10px;display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-ctl);background:var(--plate-yellow);color:#0B0C0A;font-size:13px;font-weight:700">RECORDE PESSOAL</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:120px;line-height:0.82;font-variant-numeric:tabular-nums">07:42</span>
+<span style="font-size:15px;color:var(--text-muted)">RX · 48 s mais rápido que em 21/10 (08:30)</span>
+</div>
+<section aria-label="Turma das 18:00" style="display:flex;flex-direction:column">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted);padding-bottom:8px">TURMA DAS 18:00 · RX</span>
+<sc-for list="{{board}}" as="b" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:12px;padding:9px 10px;border-top:1px solid var(--border);background:{{b.bg}}">
+<span style="width:24px;font-family:'Barlow Condensed';font-weight:800;font-size:20px;color:var(--text-muted)">{{b.p}}</span>
+<span style="flex:1;font-weight:{{b.w}}">{{b.n}}</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:22px;font-variant-numeric:tabular-nums">{{b.t}}</span>
+</div>
+</sc-for>
+</section>
+<button type="button" onClick="{{edit}}" style="align-self:flex-start;height:44px;padding:0;border:0;background:transparent;color:var(--accent-ink);font-family:Barlow;font-weight:600;font-size:15px;cursor:pointer">Corrigir resultado</button>
+</main>
+<footer style="padding:12px 16px 24px;border-top:1px solid var(--border)">
+<a href="Recordes.dc.html" style="height:56px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px">VER MEUS RECORDES</a>
+</footer>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { v: 0, capped: false, saved: false }; }
+  _vals() {
+    const B = burpayBrand();
+    const { v, capped, saved } = this.state;
+    const versions = ['RX', 'Scaled', 'Iniciante'].map((l, i) => ({ l, on: i === v, bg: i === v ? 'var(--text)' : 'transparent', fg: i === v ? 'var(--bg)' : 'var(--text-muted)', pick: () => this.setState({ v: i }) }));
+    const board = [
+      { p: '1', n: 'Marina A.', t: '06:58' }, { p: '2', n: 'Thiago L.', t: '07:20' }, { p: '3', n: 'Você', t: '07:42', me: true },
+      { p: '4', n: 'Gabi R.', t: '08:15' }, { p: '5', n: 'Diego S.', t: 'CAP + 6' }
+    ].map((b) => Object.assign({}, b, { bg: b.me ? 'var(--accent-soft)' : 'transparent', w: b.me ? 700 : 400 }));
+    return {
+      versions, board, capped, notCapped: !capped, editing: !saved, saved,
+      swBg: capped ? 'var(--accent)' : 'var(--surface-raised)', swBd: capped ? 'var(--accent)' : 'var(--border-strong)', swJ: capped ? 'flex-end' : 'flex-start', swKnob: capped ? 'var(--on-accent)' : 'var(--text-muted)',
+      toggleCap: () => this.setState({ capped: !capped }), save: () => this.setState({ saved: true }), edit: () => this.setState({ saved: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

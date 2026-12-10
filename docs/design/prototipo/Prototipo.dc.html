@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Central do protótipo · Burpay Gym</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#121212}
+a{color:#F3F1EA}
+.card:hover{border-color:#F3F1EA;background:#1F1F1E}
+.pbtn:hover{border-color:#F3F1EA}
+input:focus{outline:2px solid #8FA2FF;outline-offset:0}
+</style>
+</helmet>
+<div style="min-height:2000px;box-sizing:border-box;background:#121212;color:#F3F1EA;font-family:Barlow, sans-serif;padding:32px 40px 48px;display:flex;flex-direction:column;gap:28px">
+
+<header style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:20px;border-bottom:1px solid #2E2E2E">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="display:flex;align-items:center;gap:8px"><span style="font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:24px">BURPAY</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:13px;border:1.5px solid #F3F1EA;padding:0 4px">GYM</span></span>
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:64px;line-height:0.9">CENTRAL DO PROTÓTIPO</h1>
+</div>
+<ol style="margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:12px">
+<sc-for list="{{how}}" as="h" hint-placeholder-count="3">
+<li style="display:flex;align-items:center;gap:10px;padding:10px 14px;border:1px solid #2E2E2E;background:#1A1A1A"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:28px;line-height:1;color:#8FA2FF">{{h.n}}</span><span style="font-size:14px;line-height:1.3;max-width:180px">{{h.t}}</span></li>
+</sc-for>
+</ol>
+</header>
+
+<div style="display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start">
+
+<main style="flex:999 1 640px;min-width:0;display:flex;flex-direction:column;gap:24px">
+
+<section aria-label="Perfis" style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A9A59B">1 · ESCOLHA O PERFIL</span>
+<div role="group" aria-label="Perfil" style="display:grid;grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));gap:8px">
+<sc-for list="{{profiles}}" as="p" hint-placeholder-count="6">
+<button type="button" class="pbtn" aria-pressed="{{p.on}}" onClick="{{p.pick}}" style="min-height:92px;padding:12px;box-sizing:border-box;text-align:left;border:{{p.bd}};background:{{p.bg}};color:{{p.fg}};font-family:Barlow;display:flex;flex-direction:column;gap:6px;cursor:pointer">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{p.icon}}"/></svg>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:22px;line-height:1">{{p.name}}</span>
+<span style="font-size:12px;font-weight:600;opacity:0.8">{{p.meta}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section aria-label="{{cur.name}}" style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;padding:20px;border:1px solid #2E2E2E;background:#1A1A1A">
+<div style="display:flex;flex-direction:column;gap:6px;max-width:620px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A9A59B">{{cur.meta}}</span>
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:48px;line-height:0.95">{{cur.NAME}}</h2>
+<p style="margin:0;font-size:15px;line-height:1.5;color:#C9C5BB">{{cur.desc}}</p>
+</div>
+<a href="{{cur.start}}" style="height:52px;padding:0 20px;display:inline-flex;align-items:center;gap:10px;background:#3D5AFE;color:#FFFFFF;text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:20px;letter-spacing:0.5px"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>COMEÇAR O FLUXO</a>
+</div>
+
+<sc-for list="{{cur.flows}}" as="f" hint-placeholder-count="4">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;flex-wrap:wrap;align-items:baseline;gap:12px">
+<h3 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:26px;line-height:1">{{f.name}}</h3>
+<span style="font-size:14px;color:#A9A59B">{{f.desc}}</span>
+</div>
+<ol style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill, minmax(176px, 1fr));gap:8px">
+<sc-for list="{{f.steps}}" as="s" hint-placeholder-count="5">
+<li style="display:flex">
+<a class="card" href="{{s.href}}" style="flex:1;min-height:112px;box-sizing:border-box;padding:12px;border:1px solid #3A3936;background:#1A1A1A;color:#F3F1EA;text-decoration:none;display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;justify-content:space-between;align-items:center"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:26px;line-height:1;color:#8FA2FF">{{s.n}}</span><span style="font-size:11px;font-weight:600;letter-spacing:1px;color:#A9A59B">{{s.kind}}</span></span>
+<span style="font-weight:700;font-size:15px;line-height:1.2">{{s.label}}</span>
+<span style="font-size:13px;line-height:1.35;color:#A9A59B">{{s.what}}</span>
+</a>
+</li>
+</sc-for>
+</ol>
+</div>
+</sc-for>
+</section>
+</main>
+
+<aside aria-label="Marca no protótipo" style="flex:1 1 380px;max-width:460px;min-width:0;box-sizing:border-box;padding:20px;border:1px solid #3A3936;background:#1A1A1A;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A9A59B">2 · AJUSTE A MARCA</span>
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:34px;line-height:1">MARCA NO PROTÓTIPO</h2>
+<p style="margin:0;font-size:14px;line-height:1.45;color:#C9C5BB">Nome, sigla, cores, tema e cantos. Ao aplicar, as {{count}} telas de aluno, professor, recepção e dono passam a usar esta marca.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A9A59B">COMEÇAR DE UMA ACADEMIA EXEMPLO</span>
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<sc-for list="{{presets}}" as="r" hint-placeholder-count="3">
+<button type="button" onClick="{{r.pick}}" aria-pressed="{{r.on}}" style="height:40px;padding:0 10px 0 6px;display:flex;align-items:center;gap:8px;border:1px solid {{r.bd}};background:transparent;color:#F3F1EA;font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer"><span aria-hidden="true" style="width:28px;height:28px;background:{{r.accent}};color:{{r.on2}};display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:13px">{{r.mono}}</span>{{r.name}}</button>
+</sc-for>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+<sc-for list="{{fields}}" as="x" hint-placeholder-count="6">
+<div style="display:flex;flex-direction:column;gap:5px;grid-column:{{x.span}}">
+<label for="{{x.id}}" style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A9A59B">{{x.label}}</label>
+<input id="{{x.id}}" value="{{x.value}}" onChange="{{x.change}}" maxlength="{{x.max}}" style="height:42px;box-sizing:border-box;padding:0 10px;background:#121212;border:1px solid #6E6A62;color:#F3F1EA;font-family:Barlow;font-size:15px;min-width:0">
+</div>
+</sc-for>
+</div>
+
+<sc-for list="{{colorRows}}" as="c" hint-placeholder-count="2">
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A9A59B">{{c.label}}</span>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
+<sc-for list="{{c.swatches}}" as="w" hint-placeholder-count="8"><button type="button" aria-label="{{c.label}}: {{w.v}}" aria-pressed="{{w.on}}" onClick="{{w.pick}}" style="width:34px;height:34px;padding:0;border:3px solid {{w.ring}};background:{{w.v}};cursor:pointer"></button></sc-for>
+<label for="{{c.id}}" style="position:absolute;left:-9999px">{{c.label}} em hexadecimal</label>
+<input id="{{c.id}}" value="{{c.value}}" onChange="{{c.change}}" maxlength="7" style="width:96px;height:34px;box-sizing:border-box;padding:0 8px;background:#121212;border:1px solid #6E6A62;color:#F3F1EA;font-family:Barlow;font-size:14px;text-transform:uppercase">
+</div>
+</div>
+</sc-for>
+
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:10px">
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A9A59B">TEMA</span>
+<div role="group" aria-label="Tema" style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));border:1px solid #6E6A62"><sc-for list="{{themes}}" as="t" hint-placeholder-count="2"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}" style="height:38px;border:0;background:{{t.bg}};color:{{t.fg}};font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">{{t.l}}</button></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A9A59B">CANTOS</span>
+<div role="group" aria-label="Cantos" style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));border:1px solid #6E6A62"><sc-for list="{{cornerOpts}}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{t.on}}" onClick="{{t.pick}}" style="height:38px;border:0;background:{{t.bg}};color:{{t.fg}};font-family:Barlow;font-weight:600;font-size:13px;cursor:pointer">{{t.l}}</button></sc-for></div></div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:6px;padding:10px 12px;border:1px solid #2E2E2E;font-size:13px;line-height:1.4;color:#C9C5BB">
+<span>Texto sobre a cor principal: <strong style="color:#F3F1EA">{{pv.onLabel}}</strong> · contraste {{pv.ratio}}:1</span>
+<span>Cor usada em textos e links: <strong style="color:#F3F1EA">{{pv.ink}}</strong>{{pv.inkNote}}</span>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A9A59B">PRÉVIA</span>
+<div aria-hidden="true" style="display:flex;gap:12px;align-items:flex-start">
+<div data-theme="{{pv.theme}}" data-corners="{{pv.corners}}" style="{{pv.vars}};width:140px;height:280px;flex:none;box-sizing:border-box;border:5px solid #2E2E2E;border-radius:22px;background:var(--accent);color:var(--on-accent);padding:18px 12px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden">
+<span style="font-size:8px;font-weight:700;letter-spacing:1px">{{pv.UNIT}} · {{pv.CITY}}</span>
+<span style="display:flex;flex-direction:column;gap:8px"><span style="width:44px;height:44px;border-radius:var(--r-card);background:var(--on-accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:22px">{{pv.mono}}</span><span style="font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:30px;line-height:0.85;word-break:break-word">{{pv.L1}}<br>{{pv.L2}}</span><span style="font-size:10px;font-weight:600">{{pv.slogan}}</span></span>
+<span style="height:3px;background:var(--on-accent);opacity:0.5"></span>
+</div>
+<div data-theme="{{pv.theme}}" data-corners="{{pv.corners}}" style="{{pv.vars}};flex:1;min-width:0;height:380px;box-sizing:border-box;border:5px solid #2E2E2E;border-radius:22px;background:var(--bg);color:var(--text);padding:12px 10px 0;display:flex;flex-direction:column;gap:8px;overflow:hidden">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:24px;height:24px;flex:none;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:11px">{{pv.mono}}</span><span style="display:flex;flex-direction:column;min-width:0"><span style="font-size:7px;font-weight:600;letter-spacing:0.5px;color:var(--text-muted);white-space:nowrap;overflow:hidden">{{pv.NAME}} · {{pv.UNIT}}</span><span style="font-size:11px;font-weight:600">Bom dia, Rafa</span></span></span>
+<span style="border:1px solid var(--accent);border-radius:var(--r-card);background:var(--surface);padding:8px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:7px;font-weight:600;letter-spacing:0.5px;color:var(--text-muted)">PRÓXIMA AULA · HOJE</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:0.82">18:00</span>
+<span style="height:26px;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:700;font-size:12px">FAZER CHECK-IN</span>
+<span style="font-size:8px;color:var(--accent-ink);font-weight:600">outros horários</span>
+</span>
+<span style="border:1px solid var(--border);border-radius:var(--r-card);background:var(--surface);padding:8px;display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;justify-content:space-between;font-family:'Barlow Condensed';font-weight:700;font-size:11px"><span>SUA SEMANA</span><span><span style="color:var(--accent-ink)">2</span> DE 3</span></span>
+<span style="display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:2px"><sc-for list="{{pvWeek}}" as="d" hint-placeholder-count="7"><span style="height:14px;box-sizing:border-box;border-radius:var(--r-day);background:{{d.bg}};border:{{d.bd}}"></span></sc-for></span>
+</span>
+<span style="border:1px solid var(--border);border-radius:var(--r-card);background:var(--surface);padding:8px;display:flex;flex-direction:column;gap:2px"><span style="font-size:7px;font-weight:600;letter-spacing:0.5px;color:var(--secondary)">FOR TIME · CAP 12</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:12px">21 · 15 · 9</span></span>
+<span style="margin-top:auto;height:34px;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5, minmax(0, 1fr));align-items:center;font-size:7px;font-weight:600;color:var(--text-muted);text-align:center"><span style="color:var(--accent-ink)">Início</span><span>Agenda</span><span>Treino</span><span>Evolução</span><span>Conta</span></span>
+</div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-if value="{{dirty}}" hint-placeholder-val="{{false}}"><span role="status" style="font-size:13px;font-weight:600;color:#F5B83D">Você mudou a marca e ainda não aplicou.</span></sc-if>
+<button type="button" onClick="{{apply}}" style="height:54px;border:0;background:#3D5AFE;color:#FFFFFF;font-family:'Barlow Condensed';font-weight:700;font-size:21px;letter-spacing:0.5px;cursor:pointer">APLICAR EM TODAS AS TELAS</button>
+<sc-if value="{{hasStatus}}" hint-placeholder-val="{{false}}"><span role="status" style="font-size:13px;line-height:1.4;color:{{statusColor}}">{{status}}</span></sc-if>
+<button type="button" onClick="{{reset}}" style="height:42px;border:1px solid #6E6A62;background:transparent;color:#F3F1EA;font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">Voltar à marca padrão (Usina Box)</button>
+</div>
+
+
+<div style="display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:1px solid #2E2E2E">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A9A59B">3 · REGRAS QUE O ALUNO VÊ</span>
+<p style="margin:0;font-size:14px;line-height:1.45;color:#C9C5BB">Valem na hora na agenda, no início e no detalhe da aula. O dono muda as mesmas opções em Regras.</p>
+</div>
+<sc-for list="{{ruleRows}}" as="r" hint-placeholder-count="2">
+<div style="display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:#A9A59B">{{r.label}}</span>
+<div role="group" aria-label="{{r.label}}" style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));border:1px solid #6E6A62"><sc-for list="{{r.opts}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="min-height:40px;padding:4px 6px;border:0;background:{{o.bg}};color:{{o.fg}};font-family:Barlow;font-weight:600;font-size:13px;line-height:1.15;cursor:pointer">{{o.l}}</button></sc-for></div>
+</div>
+</sc-for>
+</div>
+<p style="margin:0;font-size:12px;line-height:1.5;color:#A9A59B">A marca fica salva neste navegador. Telas abertas no canvas e no Play mudam na hora. Não mudam: o sistema visual e a biblioteca de componentes, que mostram as duas academias de exemplo, o editor de marca do dono, que é uma tela do produto, e o super-admin, que usa só a marca Burpay Gym.</p>
+</aside>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+var BP_DEFAULT = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+function bpCompute(raw) {
+  var D = BP_DEFAULT, b = {};
+  Object.keys(D).forEach(function (k) { var v = raw[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  b.validAccent = !!hx(b.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  var black = cr(a, [11, 12, 10]), white = cr(a, [255, 255, 255]);
+  b.accent = toHex(a);
+  b.onAccent = black >= white ? '#0B0C0A' : '#FFFFFF';
+  b.onLabel = black >= white ? 'preto' : 'branco';
+  b.ratio = Math.max(black, white).toFixed(1).replace('.', ',');
+  b.ink = toHex(ink);
+  b.inkNote = b.ink === b.accent ? ' (a própria cor)' : ' (ajustada para ler bem no fundo)';
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+function bpRead() { try { return JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { return {}; } }
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var saved = bpRead();
+    var draft = Object.assign({}, BP_DEFAULT, saved);
+    var rg = {}; try { rg = JSON.parse(window.localStorage.getItem('burpay:regras') || '{}') || {}; } catch (e) { rg = {}; }
+    this.state = { profile: 0, draft: draft, saved: Object.assign({}, BP_DEFAULT, saved), status: '', statusOk: true, regras: { abertura: rg.abertura || '24h', quemVai: rg.quemVai || 'fotos' } };
+  }
+  renderVals() {
+    var st = this.state, d = st.draft, self = this;
+    var set = function (k, v) { var n = Object.assign({}, self.state.draft); n[k] = v; self.setState({ draft: n }); };
+    var I = {
+      aluno: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',
+      prof: 'M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8',
+      rec: 'M3 7h18v10H3zM3 11h18M7 15h3',
+      celular: 'M7 2h10v20H7zM11 18h2',
+      desk: 'M3 4h18v12H3zM8 20h8M12 16v4',
+      admin: 'M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z'
+    };
+    var P = [
+      { name: 'Aluno', icon: I.aluno, meta: 'App e PWA · 37 telas', start: 'aluno/acesso/Abertura.dc.html', desc: 'Chega pelo link do box, se cadastra, faz check-in, acompanha a semana, registra treinos e paga.', flows: [
+        ['PRIMEIRO ACESSO PELO LINK DO BOX', 'Do link ao primeiro check-in, em 7 passos', [['Abertura', 'aluno/acesso/Abertura', 'O link do box abre direto aqui'], ['Entrar', 'aluno/acesso/Entrar', 'Celular ou e-mail e código, sem senha'], ['Criar conta', 'aluno/acesso/Conta', 'Passos 1 e 2: dados e código'], ['Dados', 'aluno/acesso/Dados', 'Passo 3, com as perguntas da academia'], ['Meta semanal', 'aluno/Meta', 'Passo 4: de 2 a 6 treinos'], ['Saúde e termos', 'aluno/acesso/Saude', 'Passo 5'], ['Plano', 'aluno/acesso/Planos', 'Passo 6: plano e período'], ['Pagamento', 'aluno/acesso/Pagamento', 'Passo 7: cartão ou Pix'], ['Ativar avisos', 'aluno/acesso/Notificacoes', 'Lembretes que importam'], ['Instalar', 'aluno/acesso/Instalar', 'Na tela de início do celular']]],
+        ['SEM O LINK', 'Só no domínio principal', [['Encontre seu box', 'aluno/Encontre', 'Código ou nome do box']]],
+        ['CONVITE DA RECEPÇÃO', 'Dados e plano já vêm preenchidos', [['Convite', 'aluno/acesso/Convite', 'Confere o que a recepção preencheu'], ['Confirmar celular', 'aluno/acesso/Conta', 'Código por SMS'], ['Saúde e termos', 'aluno/acesso/Saude', 'E depois o pagamento']]],
+        ['DIA A DIA', 'O check-in fica a um toque da home', [['Início', 'aluno/Home', 'Próxima aula, semana e WOD'], ['Agenda', 'aluno/Agenda', 'Escolhe o dia, vê quem vai e faz check-in'], ['Detalhe da aula', 'aluno/aula/Aula', 'Coach, vagas e quem vai'], ['Check-in feito', 'aluno/Checkin', 'Confirmação e desfazer'], ['WOD do dia', 'aluno/Treino', 'RX, Scaled ou Iniciante'], ['Registrar resultado', 'aluno/treino/Resultado', 'Tempo, carga e turma'], ['Evolução', 'aluno/Evolucao', 'Sequência, conquistas e ranking']]],
+        ['QUANDO A AULA NÃO É SÓ CHECK-IN', 'Lotação, limite do plano e confirmação', [['Fila de espera', 'aluno/aula/Fila', 'Entra sozinho se abrir vaga'], ['Limite do plano', 'aluno/aula/Limite', 'Aula avulsa ou subir de plano'], ['Confirmação na véspera', 'aluno/aula/Lembrete', 'Confirma ou libera a vaga']]],
+        ['TREINO E CONQUISTAS', 'Box e academia', [['Recordes', 'aluno/treino/Recordes', 'Força, LPO, ginástica e benchmarks'], ['Início de academia', 'aluno/HomeMare', 'Ficha no lugar do WOD'], ['Ficha em execução', 'aluno/treino/Ficha', 'Séries e descanso'], ['Conquista nova', 'aluno/treino/Conquista', 'Anilha do nível alcançado']]],
+        ['AVISOS E EVENTOS', 'Comunicação da academia', [['Central de avisos', 'aluno/avisos/Central', 'Filtro por tipo'], ['Aviso com leitura', 'aluno/avisos/Modal', 'Li e entendi'], ['Eventos', 'aluno/avisos/Eventos', 'Próximos e inscrições'], ['Inscrição paga', 'aluno/avisos/Evento', 'Categoria, camiseta e Pix']]],
+        ['CONTA E PLANO', 'Dinheiro e preferências', [['Conta', 'aluno/conta/Conta', 'Plano, dados e opções'], ['Meu plano e Pix', 'aluno/Plano', 'Atraso e pagamento na hora'], ['Subir de plano', 'aluno/conta/Upgrade', 'Paga só a diferença'], ['Cancelar recorrência', 'aluno/conta/Cancelar', 'Treina até o fim do pago'], ['Notificações', 'aluno/conta/Preferencias', 'O que receber e quando'], ['Boxes e perfis', 'aluno/conta/Trocar', 'Outra academia ou outro papel'], ['Estados do app', 'aluno/conta/Estados', 'Sem internet, vazio, sem permissão']]]
+      ] },
+      { name: 'Professor', icon: I.prof, meta: 'App · 8 telas', start: 'professor/Hoje.dc.html', desc: 'Vê as aulas do dia, faz a lista ou a chamada, encaixa aluno, monta o WOD e as fichas. O que aparece depende das permissões que o dono der.', flows: [
+        ['DAR AULA', 'Do dia à chamada', [['Hoje', 'professor/Hoje', 'Aulas do dia e alertas'], ['Lista e encaixe', 'professor/Lista', 'Check-in já vale presença'], ['Chamada', 'professor/Chamada', 'Quando o professor confirma'], ['Agenda e aula extra', 'professor/Extra', 'Nova aula com aviso aos alunos']]],
+        ['TREINO E ALUNOS', 'Planejar e acompanhar', [['Montar WOD', 'professor/Wod', 'Blocos, versões e publicação'], ['Alunos', 'professor/Alunos', 'Busca, risco e novos'], ['Perfil do aluno', 'professor/Aluno', 'Saúde, notas e recordes'], ['Editor de ficha', 'professor/Ficha', 'Treinos A, B e C']]]
+      ] },
+      { name: 'Recepção', icon: I.rec, meta: 'App · 3 telas', start: 'recepcao/Hoje.dc.html', desc: 'Atende o balcão: vê quem chega, cadastra aluno por convite e registra pagamento feito na maquininha ou em dinheiro.', flows: [
+        ['BALCÃO', 'O que a recepção faz no dia', [['Hoje', 'recepcao/Hoje', 'Quem chega e quem está bloqueado'], ['Cadastro rápido', 'recepcao/Cadastro', 'Vira convite para o aluno'], ['Baixa manual', 'recepcao/Baixa', 'Libera o check-in na hora'], ['O aluno recebe', 'aluno/acesso/Convite', 'Convite no celular']]]
+      ] },
+      { name: 'Dono no celular', icon: I.celular, meta: 'App · 2 telas', start: 'dono/Painel.dc.html', desc: 'O dia da academia em uma tela e avisos para os alunos, com push, banner, modal e card ao mesmo tempo.', flows: [
+        ['DIA DO DONO', 'Olhar rápido e agir', [['Painel', 'dono/Painel', 'Dinheiro, ocupação e alertas'], ['Novo aviso', 'dono/Aviso', 'Formatos combinados e prévia']]]
+      ] },
+      { name: 'Dono no desktop', icon: I.desk, meta: 'Web · 12 telas', start: 'desktop/Painel.dc.html', desc: 'Gestão completa: alunos, dinheiro, planos, agenda, eventos, avisos, equipe, regras, cadastro, unidades e marca.', flows: [
+        ['GESTÃO', 'Números e operação', [['Painel', 'desktop/Painel', 'Recebido, ocupação e risco'], ['Alunos', 'desktop/Alunos', 'Situação e frequência'], ['Financeiro', 'desktop/Financeiro', 'Mercado Pago e cobranças'], ['Planos', 'desktop/Planos', 'Períodos e descontos'], ['Agenda', 'desktop/Agenda', 'Grade e exceções'], ['Eventos', 'desktop/Eventos', 'Inscrições e receita']]],
+        ['CONFIGURAÇÃO', 'Como a academia funciona', [['Avisos', 'desktop/Avisos', 'Leitura e confirmações'], ['Equipe e permissões', 'desktop/Equipe', 'Por perfil e por pessoa'], ['Regras', 'desktop/Regras', 'Check-in, fila, atraso, metas'], ['Cadastro do aluno', 'desktop/Formulario', 'Perguntas da academia'], ['Unidades', 'desktop/Unidades', 'Rede e códigos'], ['Marca', 'desktop/Marca', 'Editor de marca do produto']]]
+      ] },
+      { name: 'Super-admin', icon: I.admin, meta: 'Web · 4 telas', start: 'admin/Academias.dc.html', desc: 'A equipe Burpay Gym: academias da plataforma, implantação, cobrança e suporte. Usa só a marca da plataforma.', flows: [
+        ['PLATAFORMA', 'Operação da Burpay Gym', [['Academias', 'admin/Academias', 'Uso, situação e Mercado Pago'], ['Nova academia', 'admin/Nova', 'Cadastro em 5 etapas'], ['Cobrança', 'admin/Cobranca', 'Faturas das academias'], ['Suporte e saúde', 'admin/Saude', 'Status, fila e incidentes']]]
+      ] }
+    ];
+    var profiles = P.map(function (p, i) { var on = i === st.profile; return { name: p.name, icon: p.icon, meta: p.meta, on: on, bd: on ? '2px solid #F3F1EA' : '1px solid #3A3936', bg: on ? '#F3F1EA' : '#1A1A1A', fg: on ? '#121212' : '#F3F1EA', pick: function () { self.setState({ profile: i }); } }; });
+    var p = P[st.profile];
+    var kindOf = function (path) { return path.indexOf('desktop/') === 0 || path.indexOf('admin/') === 0 ? 'WEB' : 'APP'; };
+    var cur = { name: p.name, NAME: p.name.toUpperCase(), meta: p.meta.toUpperCase(), desc: p.desc, start: p.start,
+      flows: p.flows.map(function (f) { return { name: f[0], desc: f[1], steps: f[2].map(function (s, j) { return { n: String(j + 1), label: s[0], href: s[1] + '.dc.html', what: s[2], kind: kindOf(s[1]) }; }) }; }) };
+    var how = [{ n: '1', t: 'Escolha o perfil e veja os fluxos dele' }, { n: '2', t: 'Ajuste a marca e as regras da academia' }, { n: '3', t: 'Toque numa tela para abrir no Play' }];
+    var pv = bpCompute(d);
+    var PRE = [
+      { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' },
+      { name: 'Academia Maré', short: 'Maré', mono: 'AM', unit: 'Gonzaga', city: 'Santos', slogan: 'Treino com vista pro mar.', accent: '#FF6A13', secondary: '#1D3557', theme: 'claro', corners: 'arredondados' },
+      { name: 'Forja Barbell Club', short: 'Forja', mono: 'FB', unit: 'Savassi', city: 'Belo Horizonte', slogan: 'Ferro todo dia.', accent: '#E0322F', secondary: '#F2C230', theme: 'escuro', corners: 'suaves' }
+    ];
+    var presets = PRE.map(function (r) { var on = r.name === d.name && r.accent.toUpperCase() === String(d.accent).toUpperCase(); var c = bpCompute(r); return { name: r.name, mono: r.mono, accent: c.accent, on2: c.onAccent, on: on, bd: on ? '#F3F1EA' : '#6E6A62', pick: function () { self.setState({ draft: Object.assign({}, r) }); } }; });
+    var F = [['name', 'NOME DA ACADEMIA', 40, '1 / -1'], ['short', 'NOME CURTO', 20, 'auto'], ['mono', 'SIGLA', 3, 'auto'], ['unit', 'UNIDADE', 24, 'auto'], ['city', 'CIDADE', 24, 'auto'], ['slogan', 'FRASE DA ABERTURA', 40, '1 / -1']];
+    var fields = F.map(function (f) { return { id: 'marca-' + f[0], label: f[1], max: f[2], span: f[3], value: d[f[0]] || '', change: function (e) { set(f[0], f[0] === 'mono' ? e.target.value.toUpperCase() : e.target.value); } }; });
+    var SW1 = ['#C8F03C', '#FF6A13', '#E0322F', '#2F6FE4', '#3DD6C4', '#B79CFF', '#F2C230', '#FF4F8B'];
+    var SW2 = ['#3DD6C4', '#1D3557', '#F2C230', '#B79CFF', '#2F6FE4', '#FF9F66'];
+    var row = function (key, label, list) { var curv = String(d[key] || '').toUpperCase(); return { id: 'marca-' + key, label: label, value: d[key] || '', change: function (e) { set(key, e.target.value); }, swatches: list.map(function (v) { var on = v === curv; return { v: v, on: on, ring: on ? '#F3F1EA' : 'transparent', pick: function () { set(key, v); } }; }) }; };
+    var colorRows = [row('accent', 'COR PRINCIPAL', SW1), row('secondary', 'COR DE APOIO', SW2)];
+    var themes = [['Escuro', 'escuro'], ['Claro', 'claro']].map(function (t) { var on = pv.theme === t[1]; return { l: t[0], on: on, bg: on ? '#F3F1EA' : 'transparent', fg: on ? '#121212' : '#C9C5BB', pick: function () { set('theme', t[1]); } }; });
+    var cornerOpts = [['Retos', ''], ['Suaves', 'suaves'], ['Arredond.', 'arredondados']].map(function (t) { var on = pv.corners === t[1]; return { l: t[0], on: on, bg: on ? '#F3F1EA' : 'transparent', fg: on ? '#121212' : '#C9C5BB', pick: function () { set('corners', t[1]); } }; });
+    var pvWeek = ['done', 'done', 'today', 'none', 'none', 'none', 'none'].map(function (s) { return { bg: s === 'done' ? 'var(--accent)' : 'transparent', bd: s === 'today' ? '2px solid var(--text)' : (s === 'done' ? '1px solid var(--accent)' : '1px solid var(--border)') }; });
+    var keys = Object.keys(BP_DEFAULT);
+    var dirty = keys.some(function (k) { return String(d[k] || '') !== String(st.saved[k] || ''); });
+    var save = function (obj, msg) {
+      var clean = {}; keys.forEach(function (k) { clean[k] = obj[k] === undefined ? BP_DEFAULT[k] : obj[k]; });
+      try {
+        window.localStorage.setItem('burpay:marca', JSON.stringify(clean));
+        try { window.dispatchEvent(new Event('burpay:marca')); } catch (e) {}
+        self.setState({ saved: clean, draft: clean, status: msg, statusOk: true });
+      } catch (e) {
+        self.setState({ status: 'Este navegador não deixou salvar a marca. Tente abrir o canvas fora do modo anônimo.', statusOk: false });
+      }
+    };
+    var setRule = function (k, v) { var n = Object.assign({}, self.state.regras); n[k] = v; try { window.localStorage.setItem('burpay:regras', JSON.stringify(n)); try { window.dispatchEvent(new Event('burpay:marca')); } catch (e) {} } catch (e) {} self.setState({ regras: n }); };
+    var ruleRow = function (k, label, opts) { return { label: label, opts: opts.map(function (o) { var on = st.regras[k] === o[1]; return { l: o[0], on: on, bg: on ? '#F3F1EA' : 'transparent', fg: on ? '#121212' : '#C9C5BB', pick: function () { setRule(k, o[1]); } }; }) }; };
+    var ruleRows = [ruleRow('abertura', 'CHECK-IN ABRE', [['24 h antes', '24h'], ['2 h antes', '2h'], ['Agenda livre 7 dias', 'livre']]), ruleRow('quemVai', 'QUEM VAI NA AULA', [['Fotos e nomes', 'fotos'], ['Só o número', 'numero'], ['Não mostrar', 'oculto']])];
+    var hh = new Date(); var hora = ('0' + hh.getHours()).slice(-2) + ':' + ('0' + hh.getMinutes()).slice(-2);
+    return {
+      how: how, profiles: profiles, cur: cur, presets: presets, fields: fields, colorRows: colorRows, themes: themes, cornerOpts: cornerOpts,
+      pv: pv, pvWeek: pvWeek, dirty: dirty, count: 61, ruleRows: ruleRows,
+      hasStatus: !!st.status, status: st.status, statusColor: st.statusOk ? '#7FD6A0' : '#FF8A80',
+      apply: function () { save(self.state.draft, 'Aplicado às ' + hora + '. Abra qualquer tela: ela já usa ' + bpCompute(self.state.draft).name + '.'); },
+      reset: function () { save(Object.assign({}, BP_DEFAULT), 'Marca padrão de volta: Usina Box.'); }
+    };
+  }
+}
+</script>
+</body>
+</html>

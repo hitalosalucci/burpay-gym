@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Super-admin · cobrança SaaS</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#121212}
+a{color:#8FA2FF}
+.hov:hover{background:var(--surface-raised)}
+
+</style>
+</helmet>
+<div style="min-height:1100px;box-sizing:border-box;background:#121212;color:#F3F1EA;font-family:Barlow, sans-serif;display:flex;flex-wrap:wrap;--bg:#121212;--surface:#1A1A1A;--surface-raised:#242424;--border:#2E2E2E;--border-strong:#6E6A62;--text:#F3F1EA;--text-muted:#A9A59B;--text-disabled:#6E6A62;--accent:#3D5AFE;--on-accent:#FFFFFF;--accent-ink:#8FA2FF;--accent-soft:#161C3A">
+<nav aria-label="Menu da plataforma" style="flex:1 1 220px;max-width:240px;box-sizing:border-box;padding:24px 16px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="display:flex;align-items:center;gap:6px"><span style="font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:24px">BURPAY</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:12px;border:1.5px solid currentColor;padding:0 4px">GYM</span></span>
+<span style="font-size:12px;color:#A9A59B">Plataforma · super-admin</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="4">
+<a href="{{m.href}}" aria-current="{{m.cur}}" class="{{m.cls}}" style="height:40px;padding:0 12px;display:flex;align-items:center;text-decoration:none;font-size:15px;font-weight:600;border-radius:var(--r-ctl);color:{{m.fg}};background:{{m.bg}}">{{m.n}}</a>
+</sc-for>
+</div>
+<div style="margin-top:auto;display:flex;align-items:center;gap:6px;color:var(--text-disabled)"></div>
+</nav>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px 40px;display:flex;flex-direction:column;gap:24px">
+<header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">DEZEMBRO 2026</span>
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:48px;line-height:1">COBRANÇA SAAS</h1>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" style="height:44px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">Exportar</button></div>
+</header>
+<div style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--warning);border-radius:var(--r-card);background:var(--warning-soft);color:var(--warning)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none;margin-top:1px"><path d="M12 4l9 16H3zM12 10v4M12 17h.01"/></svg><span style="font-size:14px;line-height:1.45;color:var(--text)"><strong style="font-weight:600">Em aberto no PRD:</strong> faixas de preço da Burpay Gym e meio de cobrança das academias. Os valores entre colchetes entram quando isso for decidido.</span></div><div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:12px"><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">RECEITA RECORRENTE</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">[MRR]</span>
+<span style="font-size:13px;color:var(--text-muted)">38 academias pagantes</span>
+</div><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">FATURAS DE DEZEMBRO</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">36 de 38 pagas</span>
+<span style="font-size:13px;color:var(--text-muted)">2 em aberto</span>
+</div><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">EM ATRASO</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">1 academia</span>
+<span style="font-size:13px;color:var(--danger)">Kettle 9 · 12 dias</span>
+</div><div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r-card);padding:16px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">EM TESTE</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:40px;line-height:1;font-variant-numeric:tabular-nums">2 academias</span>
+<span style="font-size:13px;color:var(--text-muted)">acabam em 18/12 e 06/01</span>
+</div></div><section aria-label="Faturas" style="border:1px solid var(--border);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0;">
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">FATURAS DAS ACADEMIAS</h2><div role="group" aria-label="Filtrar faturas" style="display:flex;border:1px solid var(--border-strong);border-radius:var(--r-ctl);overflow:hidden">
+<sc-for list="{{tabs}}" as="s" hint-placeholder-count="3"><button type="button" aria-pressed="{{s.on}}" onClick="{{s.pick}}" style="height:36px;padding:0 14px;border:0;background:{{s.bg}};color:{{s.fg}};font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">{{s.l}}</button></sc-for>
+</div>
+</div>
+
+<div style="overflow-x:auto">
+<table style="width:100%;min-width:820px;border-collapse:collapse;font-size:14px">
+<thead><tr><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap;padding-left:0">ACADEMIA</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">FAIXA</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">ALUNOS EM DEZ.</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">VENCIMENTO</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap;text-align:right">VALOR</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap">SITUAÇÃO</th><th style="padding:10px 12px;font-weight:600;font-size:12px;letter-spacing:1px;color:var(--text-muted);text-align:left;white-space:nowrap;text-align:right;padding-right:0">AÇÃO</th></tr></thead>
+<tbody><sc-for list="{{inv}}" as="i" hint-placeholder-count="6"><tr><td style="padding:10px 12px;border-top:1px solid var(--border);padding-left:0;font-weight:600">{{i.n}}</td><td style="padding:10px 12px;border-top:1px solid var(--border)">{{i.t}}</td><td style="padding:10px 12px;border-top:1px solid var(--border);font-variant-numeric:tabular-nums">{{i.a}}</td><td style="padding:10px 12px;border-top:1px solid var(--border)">{{i.d}}</td><td style="padding:10px 12px;border-top:1px solid var(--border);text-align:right">{{i.v}}</td><td style="padding:10px 12px;border-top:1px solid var(--border);color:{{i.sc}};font-weight:600">{{i.s}}</td><td style="padding:10px 12px;border-top:1px solid var(--border);text-align:right;padding-right:0"><button type="button" style="height:34px;padding:0 12px;border:1px solid var(--border-strong);border-radius:6px;background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:13px">{{i.ac}}</button></td></tr></sc-for></tbody>
+</table>
+</div>
+</section><section aria-label="O que acontece com atraso" style="border:1px solid var(--border);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0;">
+<div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">ATRASO DA ACADEMIA</h2>
+</div>
+
+<ol style="margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));gap:12px">
+<sc-for list="{{policy}}" as="p" hint-placeholder-count="4"><li style="padding:14px;border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;gap:4px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:28px;line-height:1;color:{{p.c}}">{{p.d}}</span><span style="font-size:14px;line-height:1.4">{{p.t}}</span></li></sc-for>
+</ol>
+<span style="font-size:13px;color:var(--text-muted)">Alunos nunca perdem o check-in por atraso da academia com a Burpay. Prazos a confirmar com a decisão de cobrança.</span>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 0 }; }
+  renderVals() {
+    const menu = [['Academias', 'Academias'], ['Nova academia', 'Nova'], ['Cobrança SaaS', 'Cobranca'], ['Suporte e saúde', 'Saude']].map(([n, f]) => ({ n, href: f + '.dc.html', cur: f === 'Cobranca' ? 'page' : 'false', cls: f === 'Cobranca' ? '' : 'hov', fg: f === 'Cobranca' ? 'var(--on-accent)' : 'var(--text-muted)', bg: f === 'Cobranca' ? 'var(--accent)' : 'transparent' }));
+const seg = (labels, cur, key) => labels.map((l, i) => ({ l, on: i === cur, bg: i === cur ? 'var(--text)' : 'transparent', fg: i === cur ? 'var(--bg)' : 'var(--text-muted)', pick: () => this.setState({ [key]: i }) }));
+    const all = [
+      ['Usina Box', '[FAIXA B]', 212, '05/12', '[VALOR]', 'Paga', 'var(--success)', 'Recibo', 'paid'],
+      ['Academia Maré', '[FAIXA C]', 418, '05/12', '[VALOR]', 'Paga', 'var(--success)', 'Recibo', 'paid'],
+      ['Kettle 9', '[FAIXA A]', 74, '27/11', '[VALOR]', 'Atrasada · 12 dias', 'var(--danger)', 'Cobrar', 'late'],
+      ['Pulso Litoral', '[FAIXA B]', 260, '10/12', '[VALOR]', 'Em aberto', 'var(--text-muted)', 'Ver', 'open'],
+      ['Forja Barbell Club', '[FAIXA A]', 96, '05/12', '[VALOR]', 'Paga', 'var(--success)', 'Recibo', 'paid'],
+      ['Studio Tração', '[FAIXA A]', 58, 'Teste até 06/01', '—', 'Em teste', 'var(--info)', 'Ver', 'open']
+    ];
+    const tab = this.state.tab;
+    const keys = [null, 'late', 'open', 'paid'];
+    const inv = all.filter((x) => !keys[tab] || x[8] === keys[tab]).map(([n, t, a, d, v, s, sc, ac]) => ({ n, t, a, d, v, s, sc, ac }));
+    const tabs = seg(['Todas', 'Atrasadas', 'Em aberto', 'Pagas'], tab, 'tab');
+    const policy = [['D+1', 'Aviso por e-mail e no painel do dono', 'var(--text)'], ['D+7', 'Faixa no topo do painel do dono', 'var(--warning)'], ['D+15', 'Painel só leitura para a equipe; app do aluno segue normal', 'var(--warning)'], ['D+30', 'Conversa com o sucesso do cliente antes de qualquer pausa', 'var(--danger)']].map(([d, t, c]) => ({ d, t, c }));
+    return { menu, inv, tabs, policy };
+  }
+}
+</script>
+</body>
+</html>

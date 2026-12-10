@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Agenda de aulas e check-in</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:var(--accent-ink)}
+.strip{scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.cls:active{transform:scale(0.99)}
+</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-direction:column;position:relative;overflow:hidden">
+
+<header style="padding:18px 16px 8px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="flex:1;display:flex;flex-direction:column">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">{{monthLabel}}</span>
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:36px;line-height:1">AGENDA</h1>
+</div>
+<span style="height:32px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;border-radius:var(--r-ctl);background:var(--streak-soft);color:var(--streak);font-size:13px;font-weight:700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 2 1.5 3 2.5 3 0-3-1-5.5.5-8.5z"/></svg><span style="color:var(--text)">{{weekDone}} de 3</span></span>
+<button type="button" onClick="{{openMonth}}" aria-label="Ver o mês" style="width:44px;height:44px;flex:none;box-sizing:border-box;border:1px solid var(--border);border-radius:var(--r-ctl);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M8 14h2M12 14h2M16 14h.01M8 17h2"/></svg></button>
+</div>
+
+<div class="strip" role="group" aria-label="Escolha o dia" style="display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 4px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="14">
+<button type="button" aria-pressed="{{d.on}}" aria-label="{{d.aria}}" onClick="{{d.pick}}" style="width:46px;flex:none;scroll-snap-align:start;box-sizing:border-box;padding:8px 0 7px;border:{{d.bd}};border-radius:var(--r-card);background:{{d.bg}};color:{{d.fg}};font-family:Barlow;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;opacity:{{d.op}}">
+<span style="font-size:10px;font-weight:700;letter-spacing:0.5px;color:{{d.wc}}">{{d.w}}</span>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:24px;line-height:1">{{d.n}}</span>
+<span style="height:16px;display:flex;align-items:center;justify-content:center;color:{{d.ic}}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="{{d.icon}}"/></svg></span>
+</button>
+</sc-for>
+</div>
+
+<div class="strip" role="group" aria-label="Tipo de aula" style="display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+<button type="button" aria-pressed="{{f.on}}" onClick="{{f.pick}}" style="height:34px;flex:none;padding:0 12px;display:flex;align-items:center;gap:6px;border:1px solid {{f.bd}};border-radius:var(--r-ctl);background:{{f.bg}};color:{{f.fg}};font-family:Barlow;font-weight:600;font-size:13px;cursor:pointer"><span style="width:8px;height:8px;border-radius:4px;background:{{f.dot}};display:{{f.dd}}"></span>{{f.l}}</button>
+</sc-for>
+</div>
+</header>
+
+<main style="flex:1;min-height:0;overflow-y:auto;padding:6px 16px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+<span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px">{{dayTitle}}</span>
+<span style="font-size:13px;color:var(--text-muted)">{{daySub}}</span>
+</div>
+
+<sc-if value="{{closed}}" hint-placeholder-val="{{false}}">
+<div style="padding:36px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+<svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true" style="color:var(--border-strong)"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:26px">SEM AULAS NESTE DIA</span>
+<span style="font-size:14px;color:var(--text-muted)">Descanso também conta.</span>
+</div>
+</sc-if>
+
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<section aria-label="{{g.label}}" style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:11px;font-weight:700;letter-spacing:1px;color:var(--text-muted)">{{g.label}}</span>
+<sc-for list="{{g.items}}" as="c" hint-placeholder-count="3">
+<button type="button" class="cls" onClick="{{c.open}}" aria-label="{{c.aria}}" style="width:100%;padding:12px;box-sizing:border-box;display:flex;gap:12px;align-items:stretch;border:{{c.bd}};border-radius:var(--r-card);background:{{c.bg}};color:var(--text);font-family:Barlow;text-align:left;cursor:pointer">
+<span style="width:56px;flex:none;display:flex;flex-direction:column">
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:26px;line-height:1;font-variant-numeric:tabular-nums;color:{{c.tc}}">{{c.time}}</span>
+<span style="font-size:11px;color:var(--text-muted)">{{c.dur}}</span>
+</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+<span style="display:flex;align-items:center;gap:6px;min-width:0"><span style="width:8px;height:8px;flex:none;border-radius:4px;background:{{c.dot}}"></span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:17px;line-height:1">{{c.name}}</span><span style="font-size:12px;color:var(--text-muted);white-space:nowrap">· {{c.coach}}</span></span>
+<sc-if value="{{c.showFaces}}" hint-placeholder-val="{{true}}">
+<span style="display:flex;align-items:center;gap:8px">
+<span style="display:flex;padding-left:4px"><sc-for list="{{c.faces}}" as="p" hint-placeholder-count="5"><span style="width:22px;height:22px;margin-left:-5px;box-sizing:border-box;border:2px solid {{c.ring}};border-radius:11px;background:{{p.bg}};color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700">{{p.i}}</span></sc-for></span>
+<span style="font-size:12px;color:var(--text-muted)">{{c.goingLabel}}</span>
+</span>
+</sc-if>
+<sc-if value="{{c.showCount}}" hint-placeholder-val="{{false}}">
+<span style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M18 14a6 6 0 0 1 4 6"/></svg>{{c.countLabel}}</span>
+</sc-if>
+<span style="display:flex;align-items:center;gap:8px">
+<span style="flex:1;height:4px;border-radius:2px;background:var(--surface-raised);overflow:hidden"><span style="display:block;height:4px;width:{{c.pct}};background:{{c.barc}}"></span></span>
+<span style="font-size:11px;font-weight:600;color:{{c.vc}};white-space:nowrap">{{c.vagas}}</span>
+</span>
+</span>
+<span style="width:62px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:{{c.sc}}">
+<sc-if value="{{c.pill}}" hint-placeholder-val="{{false}}"><span style="width:58px;height:36px;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:700;font-size:14px;letter-spacing:0.3px">CHECK-IN</span></sc-if>
+<sc-if value="{{c.iconState}}" hint-placeholder-val="{{true}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="{{c.fill}}" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{c.icon}}"/></svg><span style="font-size:11px;font-weight:700;text-align:center;line-height:1.1">{{c.state}}</span></sc-if>
+</span>
+</button>
+</sc-for>
+</section>
+</sc-for>
+</main>
+
+<nav aria-label="Navegação principal" style="height:72px;flex:none;border-top:1px solid var(--border);background:var(--bg);display:grid;grid-template-columns:repeat(5, minmax(0, 1fr))">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+<a href="{{t.href}}" aria-current="{{t.cur}}" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:{{t.fg}};font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{t.i}}"/></svg>{{t.l}}</a>
+</sc-for>
+</nav>
+
+<sc-if value="{{toast}}" hint-placeholder-val="{{false}}">
+<div role="status" style="position:absolute;left:16px;right:16px;bottom:86px;padding:12px 14px;border-radius:var(--r-card);background:var(--text);color:var(--bg);display:flex;align-items:center;gap:10px;box-shadow:var(--shadow-sheet)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12l3 3 5-6"/></svg>
+<span style="flex:1;font-size:14px;font-weight:600">{{toastText}}</span>
+<button type="button" onClick="{{undo}}" style="height:32px;padding:0 6px;border:0;background:transparent;color:var(--bg);font-family:Barlow;font-weight:700;font-size:13px;text-decoration:underline;cursor:pointer">{{undoLabel}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{sheetOpen}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" onClick="{{close}}" style="position:absolute;inset:0;background:rgba(0,0,0,0.62)"></div>
+<div role="dialog" aria-modal="true" aria-label="{{sheetLabel}}" style="position:absolute;left:0;right:0;bottom:0;max-height:760px;overflow-y:auto;box-sizing:border-box;background:var(--surface);border-top:1px solid var(--border);border-radius:var(--r-card) var(--r-card) 0 0;box-shadow:var(--shadow-sheet);padding:10px 18px 24px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<span aria-hidden="true" style="width:40px;height:4px;border-radius:2px;background:var(--border-strong);margin-left:calc(50% - 20px)"></span>
+<button type="button" onClick="{{close}}" aria-label="Fechar" style="width:36px;height:36px;border:0;background:transparent;color:var(--text-muted);display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
+<sc-if value="{{isClass}}" hint-placeholder-val="{{true}}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<sc-if value="{{justBooked}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;align-items:center;gap:12px">
+<span aria-hidden="true" style="width:56px;height:56px;flex:none;border-radius:var(--r-card);background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;transform:rotate(-6deg)"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5L20 7"/></svg></span>
+<span style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:32px;line-height:1">CHECK-IN FEITO</span><span style="font-size:14px;color:var(--text-muted)">{{sel.doneText}}</span></span>
+</div>
+</sc-if>
+<div style="display:flex;flex-direction:column;gap:4px">
+<span style="font-size:12px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">{{sel.over}}</span>
+<div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:72px;line-height:0.82;font-variant-numeric:tabular-nums">{{sel.time}}</span>
+<span style="display:flex;flex-direction:column;align-items:flex-end;padding-bottom:4px"><span style="display:flex;align-items:center;gap:6px;font-family:'Barlow Condensed';font-weight:800;font-size:22px"><span style="width:10px;height:10px;border-radius:5px;background:{{sel.dot}}"></span>{{sel.name}}</span><span style="font-size:13px;color:var(--text-muted)">até {{sel.end}} · {{sel.coachFull}}</span></span>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:6px">
+<div aria-hidden="true" style="display:grid;grid-template-columns:repeat({{sel.cap}}, minmax(0, 1fr));gap:2px"><sc-for list="{{sel.slots}}" as="s" hint-placeholder-count="16"><span style="height:10px;border-radius:2px;background:{{s}}"></span></sc-for></div>
+<span style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:600">{{sel.goingText}}</span><span style="color:{{sel.vc}}">{{sel.vagas}}</span></span>
+</div>
+
+<sc-if value="{{sel.showFaces}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{openPeople}}" style="padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-card);background:var(--bg);color:var(--text);font-family:Barlow;display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left">
+<span style="display:flex;padding-left:6px"><sc-for list="{{sel.faces}}" as="p" hint-placeholder-count="6"><span style="width:30px;height:30px;margin-left:-6px;box-sizing:border-box;border:2px solid var(--bg);border-radius:15px;background:{{p.bg}};color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700">{{p.i}}</span></sc-for></span>
+<span style="flex:1;font-size:14px;font-weight:600">Ver quem vai</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--text-muted)"><path d="M9 6l6 6-6 6"/></svg>
+</button>
+</sc-if>
+
+<div style="padding:12px;border:1px solid var(--border);border-radius:var(--r-card);display:flex;flex-direction:column;gap:4px">
+<span style="font-size:11px;font-weight:700;letter-spacing:1px;color:var(--secondary)">{{sel.wodTitle}}</span>
+<span style="font-size:14px;line-height:1.4">{{sel.wod}}</span>
+</div>
+
+<sc-if value="{{sel.hasNote}}" hint-placeholder-val="{{true}}">
+<span style="display:flex;gap:8px;align-items:center;font-size:13px;color:{{sel.noteColor}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex:none"><path d="{{sel.noteIcon}}"/></svg><span>{{sel.note}}</span></span>
+</sc-if>
+
+<sc-if value="{{sel.canBook}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{book}}" style="height:56px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px;display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>FAZER CHECK-IN</button></sc-if>
+<sc-if value="{{sel.canQueue}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{queue}}" style="height:56px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:0.5px;cursor:pointer">ENTRAR NA FILA</button></sc-if>
+<sc-if value="{{sel.isQueued}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{leaveQueue}}" style="height:48px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:15px;cursor:pointer">Sair da fila</button></sc-if>
+<sc-if value="{{sel.canNotify}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{toggleNotify}}" aria-pressed="{{sel.notifyOn}}" style="height:52px;border:1px solid {{sel.notifyBd}};border-radius:var(--r-ctl);background:{{sel.notifyBg}};color:{{sel.notifyFg}};font-family:Barlow;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4a6 6 0 0 1 6 6v4l2 3H4l2-3v-4a6 6 0 0 1 6-6zM10 20h4"/></svg>{{sel.notifyLabel}}</button></sc-if>
+<sc-if value="{{sel.isBooked}}" hint-placeholder-val="{{false}}">
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+<button type="button" onClick="{{cancel}}" style="height:52px;border:1px solid var(--danger);border-radius:var(--r-ctl);background:transparent;color:var(--danger);font-family:Barlow;font-weight:600;font-size:15px;cursor:pointer">Cancelar check-in</button>
+<a href="Treino.dc.html" style="height:52px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:19px">VER O TREINO</a>
+</div>
+</sc-if>
+<sc-if value="{{sel.isTrained}}" hint-placeholder-val="{{false}}"><a href="treino/Resultado.dc.html" style="height:52px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--r-ctl);background:var(--accent);color:var(--on-accent);text-decoration:none;font-family:'Barlow Condensed';font-weight:700;font-size:20px">REGISTRAR RESULTADO</a></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isPeople}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<button type="button" onClick="{{backToClass}}" style="align-self:flex-start;height:36px;padding:0;border:0;background:transparent;color:var(--accent-ink);font-family:Barlow;font-weight:600;font-size:14px;cursor:pointer">← {{sel.time}} · {{sel.name}}</button>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:30px;line-height:1">QUEM VAI · {{sel.going}}</span>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column">
+<sc-for list="{{sel.people}}" as="p" hint-placeholder-count="10">
+<li style="display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--border)">
+<span style="width:38px;height:38px;flex:none;border-radius:19px;background:{{p.bg}};color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;outline:{{p.ring}};outline-offset:2px">{{p.i}}</span>
+<span style="flex:1;font-size:15px;font-weight:{{p.w}}">{{p.n}}</span>
+<sc-if value="{{p.hasTag}}" hint-placeholder-val="{{false}}"><span style="height:24px;padding:0 8px;display:inline-flex;align-items:center;border:1px solid {{p.tc}};border-radius:var(--r-ctl);color:{{p.tc}};font-size:11px;font-weight:700">{{p.tag}}</span></sc-if>
+</li>
+</sc-for>
+</ul>
+</div>
+</sc-if>
+
+<sc-if value="{{isMonth}}" hint-placeholder-val="{{false}}">
+<div style="display:flex;flex-direction:column;gap:12px">
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:30px;line-height:1">DEZEMBRO 2026</span>
+<div style="display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:4px">
+<sc-for list="{{weekNames}}" as="w" hint-placeholder-count="7"><span style="text-align:center;font-size:11px;font-weight:700;color:var(--text-muted)">{{w}}</span></sc-for>
+<sc-for list="{{month}}" as="m" hint-placeholder-count="35">
+<button type="button" onClick="{{m.pick}}" disabled="{{m.disabled}}" aria-label="{{m.aria}}" style="height:50px;box-sizing:border-box;padding:4px 0 2px;border:{{m.bd}};border-radius:var(--r-card);background:{{m.bg}};color:{{m.fg}};font-family:Barlow;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;opacity:{{m.op}};visibility:{{m.vis}}">
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:18px;line-height:1">{{m.n}}</span>
+<span style="height:14px;display:flex;align-items:center;color:{{m.ic}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="{{m.icon}}"/></svg></span>
+</button>
+</sc-for>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--text-muted)">
+<sc-for list="{{legend}}" as="l" hint-placeholder-count="4"><span style="display:flex;align-items:center;gap:5px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true" style="color:{{l.c}}"><path d="{{l.i}}"/></svg>{{l.t}}</span></sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) {
+    super(props);
+    this.state = { day: 2, filter: 0, sheet: null, booked: ['3-07:00'], queued: [], notify: [], just: false, toast: null };
+  }
+  _vals() {
+    const B = burpayBrand();
+    const st = this.state, self = this;
+    const R = (function () { var r = {}; try { r = JSON.parse(window.localStorage.getItem('burpay:regras') || '{}') || {}; } catch (e) { r = {}; } return { abertura: ['24h', '2h', 'livre'].indexOf(r.abertura) >= 0 ? r.abertura : '24h', quemVai: ['fotos', 'numero', 'oculto'].indexOf(r.quemVai) >= 0 ? r.quemVai : 'fotos' }; })();
+    const IC = {
+      flame: 'M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5.3 2 1.5 3 2.5 3 0-3-1-5.5.5-8.5z',
+      check: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8 12l3 3 5-6',
+      clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+      hour: 'M6 3h12M6 21h12M7 3c0 6 10 6 10 9s-10 3-10 9M17 3c0 6-10 6-10 9',
+      bar: 'M3 12h18M6 9v6M8.5 7.5v9M15.5 7.5v9M18 9v6',
+      dash: 'M9 12h6',
+      done: 'M8 12h8'
+    };
+    const WD = ['SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB', 'DOM'];
+    const WL = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'];
+    const TODAY = 2, NOW = 16 * 60 + 50;
+    const T = { CF: ['CROSSFIT', 'var(--accent)', 'CrossFit'], LPO: ['LPO', 'var(--secondary)', 'LPO'], MOB: ['MOBILIDADE', 'var(--info)', 'Mobilidade'] };
+    const COACH = { Bia: 'Coach Bia Teixeira', Davi: 'Coach Davi Moura', Lu: 'Coach Lu Okada' };
+    const POOL = [['MA', 'Marina Alves'], ['TL', 'Thiago Lima'], ['GR', 'Gabi Rocha'], ['DS', 'Diego Santos'], ['LU', 'Lucas Uchoa'], ['FE', 'Fernanda Lopes'], ['NI', 'Nina Ito'], ['JP', 'João Pedro'], ['CS', 'Carla Souza'], ['HC', 'Helena Costa'], ['GP', 'Gustavo Prado'], ['PR', 'Paula Reis'], ['BT', 'Bruno Tavares'], ['AC', 'Ana Clara'], ['RM', 'Rodrigo Melo'], ['SK', 'Sofia Kato'], ['VB', 'Vitor Brandão'], ['LM', 'Lia Moraes']];
+    const AV = ['var(--avatar-1)', 'var(--avatar-2)', 'var(--avatar-3)', 'var(--avatar-4)', 'var(--avatar-5)', 'var(--avatar-6)'];
+    const schedule = (wd) => {
+      if (wd === 6) return [];
+      if (wd === 5) return [['08:00', 'MOB', 'Lu', 12], ['09:30', 'CF', 'Bia', 20]];
+      const l = [['06:00', 'CF', 'Bia', 16], ['07:00', 'CF', 'Davi', 16]];
+      l.push(wd === 1 || wd === 3 ? ['12:00', 'LPO', 'Davi', 10] : ['12:00', 'CF', 'Lu', 12]);
+      if (wd === 0 || wd === 2) l.push(['17:00', 'MOB', 'Lu', 12]);
+      l.push(['18:00', 'CF', 'Bia', 16], ['19:00', 'CF', 'Davi', 16]);
+      return l;
+    };
+    const mins = (h) => parseInt(h.slice(0, 2), 10) * 60 + parseInt(h.slice(3), 10);
+    const fmt = (m) => ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2);
+    const trained = { '0-18:00': true, '1-07:00': true };
+    const dayInfo = (i) => ({ wd: i % 7, n: 7 + i, wdName: WD[i % 7], wl: WL[i % 7] });
+    const build = (i) => {
+      const di = dayInfo(i);
+      return schedule(di.wd).map(([time, k, coach, cap], j) => {
+        const id = i + '-' + time;
+        const start = mins(time);
+        const past = i < TODAY || (i === TODAY && start + 60 <= NOW) || (i === TODAY && start <= NOW);
+        let going = Math.min(cap, Math.round(cap * (0.35 + ((i * 7 + j * 3) % 6) * 0.1)));
+        let fila = 0;
+        if (time === '19:00' && di.wd <= 3) { going = cap; fila = 3; }
+        if (i === TODAY && time === '18:00') going = 10;
+        if (i === 3 && time === '07:00') going = 14;
+        const mine = st.booked.indexOf(id) >= 0;
+        const queued = st.queued.indexOf(id) >= 0;
+        if (mine) going = Math.min(cap, going + 1);
+        const did = !!trained[id];
+        // abertura do check-in
+        const minutesUntil = (i - TODAY) * 1440 + start - NOW;
+        let opensIn = 0;
+        if (R.abertura === '24h') opensIn = minutesUntil - 24 * 60;
+        else if (R.abertura === '2h') opensIn = minutesUntil - 120;
+        else opensIn = (i - TODAY) > 7 ? minutesUntil - 7 * 1440 : 0;
+        const notOpen = !past && opensIn > 0;
+        let opensLabel = '';
+        if (notOpen) {
+          const at = NOW + opensIn; const dayOff = Math.floor(at / 1440); const hm = fmt(((at % 1440) + 1440) % 1440);
+          opensLabel = dayOff === 0 ? 'hoje ' + hm : dayOff === 1 ? 'amanhã ' + hm : WD[(TODAY + dayOff) % 7].toLowerCase() + ' ' + hm;
+        }
+        const full = going >= cap && !mine;
+        let state = 'open';
+        if (past) state = did ? 'trained' : 'past';
+        else if (mine) state = 'booked';
+        else if (queued) state = 'queued';
+        else if (full) state = 'full';
+        else if (notOpen) state = 'soon';
+        const start0 = (i * 11 + j * 5) % POOL.length;
+        const people = Array.from({ length: going }, (_, q) => POOL[(start0 + q) % POOL.length]);
+        return { id, i, time, end: fmt(start + 60), k, coach, cap, going, fila, state, mine, queued, did, opensLabel, people, notify: st.notify.indexOf(id) >= 0 };
+      });
+    };
+    const all = Array.from({ length: 14 }, (_, i) => build(i));
+    // seletor de dias
+    const days = all.map((cl, i) => {
+      const di = dayInfo(i), on = i === st.day, closed = cl.length === 0;
+      const hasT = cl.some((c) => c.did), hasB = cl.some((c) => c.mine || c.queued);
+      let icon = IC.bar, ic = 'var(--text-muted)';
+      if (closed) { icon = IC.dash; ic = 'var(--text-disabled)'; }
+      if (hasB) { icon = IC.check; ic = on ? 'var(--bg)' : 'var(--accent-ink)'; }
+      if (hasT) { icon = IC.flame; ic = 'var(--streak)'; }
+      if (on && !hasT && !hasB) ic = 'var(--bg)';
+      const aria = WL[di.wd] + ', ' + di.n + ' de dezembro' + (closed ? ', sem aulas' : ', ' + cl.length + ' aulas') + (hasT ? ', você treinou' : '') + (hasB ? ', check-in feito' : '');
+      return { w: i === TODAY ? 'HOJE' : di.wdName, n: di.n, on, aria, icon, ic, op: closed && !on ? 0.6 : 1, bg: on ? 'var(--text)' : 'var(--surface)', fg: on ? 'var(--bg)' : 'var(--text)', wc: on ? 'var(--bg)' : (i === TODAY ? 'var(--accent-ink)' : 'var(--text-muted)'), bd: on ? '1px solid var(--text)' : (i === TODAY ? '1px solid var(--accent)' : '1px solid var(--border)'), pick: () => self.setState({ day: i, toast: null }) };
+    });
+    const FL = [['Todas', null], ['CrossFit', 'CF'], ['LPO', 'LPO'], ['Mobilidade', 'MOB']];
+    const filters = FL.map(([l, k], i) => { const on = i === st.filter; return { l, on, dot: k ? T[k][1] : 'transparent', dd: k ? 'block' : 'none', bg: on ? 'var(--text)' : 'transparent', fg: on ? 'var(--bg)' : 'var(--text)', bd: on ? 'var(--text)' : 'var(--border-strong)', pick: () => self.setState({ filter: i }) }; });
+    const day = all[st.day];
+    const fk = FL[st.filter][1];
+    const list = day.filter((c) => !fk || c.k === fk);
+    const faces = (c, n) => c.people.slice(0, n).map((p, q) => ({ i: p[0], bg: AV[(p[0].charCodeAt(0) + p[0].charCodeAt(1)) % 6] }));
+    const card = (c) => {
+      const t = T[c.k];
+      const S = {
+        trained: { icon: IC.flame, state: 'Treinou', sc: 'var(--streak)', fill: 'none', bd: '1px solid var(--border)', bg: 'transparent', tc: 'var(--text-muted)' },
+        past: { icon: IC.done, state: 'Encerrada', sc: 'var(--text-disabled)', fill: 'none', bd: '1px solid var(--border)', bg: 'transparent', tc: 'var(--text-disabled)' },
+        booked: { icon: IC.check, state: 'Check-in feito', sc: 'var(--accent-ink)', fill: 'none', bd: '2px solid var(--accent)', bg: 'var(--accent-soft)', tc: 'var(--text)' },
+        queued: { icon: IC.hour, state: '4º na fila', sc: 'var(--warning)', fill: 'none', bd: '1px solid var(--warning)', bg: 'var(--surface)', tc: 'var(--text)' },
+        full: { icon: IC.hour, state: 'Lotada · fila ' + c.fila, sc: 'var(--warning)', fill: 'none', bd: '1px solid var(--border)', bg: 'var(--surface)', tc: 'var(--text)' },
+        soon: { icon: IC.clock, state: 'Abre ' + c.opensLabel, sc: 'var(--text-muted)', fill: 'none', bd: '1px solid var(--border)', bg: 'var(--surface)', tc: 'var(--text)' },
+        open: { icon: '', state: '', sc: 'var(--text)', fill: 'none', bd: '1px solid var(--border)', bg: 'var(--surface)', tc: 'var(--text)' }
+      }[c.state];
+      const vagasN = c.cap - c.going;
+      return Object.assign({}, S, {
+        time: c.time, dur: '60 min', name: t[0], dot: t[1], coach: c.coach,
+        showFaces: R.quemVai === 'fotos' && c.going > 0, showCount: R.quemVai === 'numero' && c.going > 0,
+        faces: faces(c, 5), ring: S.bg === 'transparent' ? 'var(--bg)' : (c.state === 'booked' ? 'var(--accent-soft)' : 'var(--surface)'),
+        goingLabel: c.going > 5 ? '+' + (c.going - 5) + (c.state === 'past' || c.state === 'trained' ? ' foram' : ' vão') : (c.state === 'past' || c.state === 'trained' ? 'foram' : 'vão'),
+        countLabel: c.going + (c.state === 'past' || c.state === 'trained' ? ' foram' : ' confirmados'),
+        pct: Math.round(c.going / c.cap * 100) + '%', barc: vagasN === 0 ? 'var(--warning)' : 'var(--text-muted)',
+        vagas: c.state === 'past' || c.state === 'trained' ? (R.quemVai === 'oculto' ? '' : c.going + '/' + c.cap) : (vagasN === 0 ? 'Sem vagas' : vagasN + (vagasN === 1 ? ' vaga' : ' vagas')),
+        vc: vagasN > 0 && vagasN <= 3 && c.state !== 'past' && c.state !== 'trained' ? 'var(--warning)' : 'var(--text-muted)',
+        pill: c.state === 'open', iconState: c.state !== 'open',
+        aria: c.time + ', ' + t[2] + ' com ' + c.coach + ', ' + (S.state || 'check-in aberto'),
+        open: () => self.setState({ sheet: { type: 'class', id: c.id }, just: false, toast: null })
+      });
+    };
+    const periods = [['MANHÃ', 0, 720], ['TARDE', 720, 1080], ['NOITE', 1080, 1440]];
+    const groups = periods.map(([label, a, b]) => ({ label, items: list.filter((c) => mins(c.time) >= a && mins(c.time) < b).map(card) })).filter((g) => g.items.length);
+    const di = dayInfo(st.day);
+    const trainedToday = day.filter((c) => c.did).map((c) => c.time);
+    const bookedToday = day.filter((c) => c.mine).map((c) => c.time);
+    const daySub = day.length === 0 ? 'Box fechado' : trainedToday.length ? 'Você treinou às ' + trainedToday[0] : bookedToday.length ? 'Check-in às ' + bookedToday[0] : day.length + ' aulas';
+    const weekDone = [0, 1, 2, 3, 4, 5, 6].reduce((a, i) => a + (all[i].some((c) => c.did) ? 1 : 0), 0);
+    // folha da aula
+    const byId = {}; all.forEach((d) => d.forEach((c) => { byId[c.id] = c; }));
+    const sh = st.sheet;
+    let sel = { time: '', name: '', people: [], slots: [] };
+    if (sh && byId[sh.id]) {
+      const c = byId[sh.id], t = T[c.k], d2 = dayInfo(c.i);
+      const vagasN = c.cap - c.going;
+      const cancelUntil = fmt(mins(c.time) - 60);
+      const isPast = c.state === 'past' || c.state === 'trained';
+      const notes = {
+        open: [IC.clock, 'Cancele até ' + cancelUntil + ' sem contar falta.', 'var(--text-muted)'],
+        booked: [IC.clock, 'Cancele até ' + cancelUntil + ' sem contar falta.', 'var(--text-muted)'],
+        full: [IC.hour, c.fila + ' pessoas na fila. Se abrir vaga, você entra e a gente avisa.', 'var(--warning)'],
+        queued: [IC.hour, 'Você é o 4º da fila. Se abrir vaga, você entra e a gente avisa.', 'var(--warning)'],
+        soon: [IC.clock, 'O check-in desta aula abre ' + c.opensLabel + '.', 'var(--text-muted)'],
+        trained: [IC.flame, 'Você treinou nesta aula.', 'var(--streak)'],
+        past: [IC.done, 'Aula encerrada.', 'var(--text-muted)']
+      }[c.state];
+      sel = {
+        over: (c.i === TODAY ? 'HOJE' : d2.wl.toUpperCase()) + ', ' + ('0' + d2.n).slice(-2) + '/12 · SALA 1',
+        time: c.time, end: c.end, name: t[0], dot: t[1], coachFull: COACH[c.coach], cap: c.cap,
+        slots: Array.from({ length: c.cap }, (_, q) => (q < c.going ? (c.mine && q === c.going - 1 ? 'var(--accent)' : 'var(--text-muted)') : 'var(--border)')),
+        going: c.going,
+        goingText: R.quemVai === 'oculto' ? (isPast ? 'Aula encerrada' : 'Turma de ' + c.cap) : c.going + (isPast ? ' treinaram' : ' confirmados'),
+        vagas: isPast ? '' : (vagasN === 0 ? 'Sem vagas' : vagasN + (vagasN === 1 ? ' vaga' : ' vagas')),
+        vc: vagasN <= 3 ? 'var(--warning)' : 'var(--text-muted)',
+        showFaces: R.quemVai === 'fotos' && c.going > 0, faces: faces(c, 7),
+        people: c.people.map((p, q) => {
+          const me = c.mine && q === c.people.length - 1;
+          const tag = me ? 'Você' : (p[1] === 'Carla Souza' ? '1ª aula' : '');
+          return { i: me ? 'RN' : p[0], n: me ? 'Rafa Nunes' : p[1], bg: me ? 'var(--accent)' : AV[(p[0].charCodeAt(0) + p[0].charCodeAt(1)) % 6], w: me ? 700 : 500, ring: me ? '2px solid var(--accent)' : '0', hasTag: !!tag, tag, tc: me ? 'var(--accent-ink)' : 'var(--info)' };
+        }),
+        wodTitle: c.k === 'MOB' ? 'MOBILIDADE · QUADRIL E OMBRO' : (c.i <= TODAY ? 'WOD · FOR TIME · CAP 12' : 'WOD'),
+        wod: c.k === 'MOB' ? '40 min de mobilidade guiada e 20 de respiração.' : (c.i <= TODAY ? '21 · 15 · 9 · Thruster 43/29 kg · Pull-up' : 'Sai na véspera, às 20:00.'),
+        hasNote: !!notes, noteIcon: notes ? notes[0] : '', note: notes ? notes[1] : '', noteColor: notes ? notes[2] : '',
+        canBook: c.state === 'open', canQueue: c.state === 'full', isQueued: c.state === 'queued', isBooked: c.state === 'booked',
+        canNotify: c.state === 'soon', notifyOn: c.notify,
+        notifyLabel: c.notify ? 'Vamos te avisar quando abrir' : 'Me avise quando abrir',
+        notifyBd: c.notify ? 'var(--accent)' : 'var(--border-strong)', notifyBg: c.notify ? 'var(--accent-soft)' : 'transparent', notifyFg: c.notify ? 'var(--accent-ink)' : 'var(--text)',
+        isTrained: c.state === 'trained',
+        doneText: 'Te esperamos ' + (c.i === TODAY ? 'hoje' : d2.wl) + ' às ' + c.time + '.'
+      };
+    }
+    // mês
+    const legend = [{ i: IC.flame, t: 'Treinou', c: 'var(--streak)' }, { i: IC.check, t: 'Check-in feito', c: 'var(--accent-ink)' }, { i: IC.bar, t: 'Tem aula', c: 'var(--text-muted)' }, { i: IC.dash, t: 'Fechado', c: 'var(--text-disabled)' }];
+    const pastTrained = [1, 3, 4];
+    const month = [];
+    month.push({ n: '', vis: 'hidden', disabled: true, op: 0, bd: '0', bg: 'transparent', fg: 'var(--text)', icon: '', ic: 'transparent', aria: '', pick: () => {} });
+    for (let dd = 1; dd <= 31; dd++) {
+      const idx = dd - 7;
+      const wdi = (dd - 1 + 1) % 7;
+      const closed = wdi === 6 || dd === 25;
+      let icon = IC.bar, ic = 'var(--text-muted)';
+      if (closed) { icon = IC.dash; ic = 'var(--text-disabled)'; }
+      if (idx >= 0 && idx < 14) { const cl = all[idx]; if (cl.some((c) => c.mine || c.queued)) { icon = IC.check; ic = 'var(--accent-ink)'; } if (cl.some((c) => c.did)) { icon = IC.flame; ic = 'var(--streak)'; } }
+      if (pastTrained.indexOf(dd) >= 0) { icon = IC.flame; ic = 'var(--streak)'; }
+      const inRange = idx >= 0 && idx < 14;
+      const on = idx === st.day;
+      month.push({ n: dd, vis: 'visible', disabled: !inRange, op: inRange ? 1 : 0.45, bd: on ? '1px solid var(--text)' : (idx === TODAY ? '1px solid var(--accent)' : '1px solid var(--border)'), bg: on ? 'var(--text)' : 'transparent', fg: on ? 'var(--bg)' : 'var(--text)', icon, ic: on && icon !== IC.flame ? 'var(--bg)' : ic, aria: dd + ' de dezembro' + (closed ? ', fechado' : ''), pick: () => { if (inRange) self.setState({ day: idx, sheet: null }); } });
+    }
+    const I = ['M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z', 'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4', 'M2 12h20M5 8v8M8 6v12M16 6v12M19 8v8', 'M3 17l6-6 4 4 8-8M15 7h6v6', 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0'];
+    const tabs = [['Início', 'Home.dc.html'], ['Agenda', 'Agenda.dc.html'], ['Treino', 'Treino.dc.html'], ['Evolução', 'Evolucao.dc.html'], ['Conta', 'conta/Conta.dc.html']]
+      .map(([l, href], n) => ({ l, href, i: I[n], cur: n === 1 ? 'page' : 'false', fg: n === 1 ? 'var(--accent-ink)' : 'var(--text-muted)' }));
+    const toggle = (key, id) => { const a = st[key].slice(); const k = a.indexOf(id); if (k >= 0) a.splice(k, 1); else a.push(id); return a; };
+    return {
+      monthLabel: 'DEZEMBRO · SEMANA DE 07 A 13', weekDone, days, filters, groups, closed: day.length === 0,
+      dayTitle: (st.day === TODAY ? 'HOJE, ' : WL[di.wd].toUpperCase() + ', ') + ('0' + di.n).slice(-2) + '/12', daySub,
+      tabs, sel, legend, month, weekNames: ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'],
+      sheetOpen: !!sh, isClass: !!sh && sh.type === 'class', isPeople: !!sh && sh.type === 'people', isMonth: !!sh && sh.type === 'month',
+      sheetLabel: !sh ? '' : sh.type === 'month' ? 'Calendário do mês' : sh.type === 'people' ? 'Quem vai' : 'Aula das ' + sel.time,
+      justBooked: st.just,
+      toast: !!st.toast, toastText: st.toast ? st.toast.text : '', undoLabel: st.toast ? st.toast.undo : '',
+      openMonth: () => self.setState({ sheet: { type: 'month' } }),
+      close: () => self.setState({ sheet: null, just: false }),
+      openPeople: () => sh && self.setState({ sheet: { type: 'people', id: sh.id } }),
+      backToClass: () => sh && self.setState({ sheet: { type: 'class', id: sh.id } }),
+      book: () => sh && self.setState({ booked: toggle('booked', sh.id), just: true }),
+      cancel: () => { if (!sh) return; const id = sh.id; self.setState({ booked: toggle('booked', id), sheet: null, just: false, toast: { text: 'Check-in das ' + byId[id].time + ' cancelado', undo: 'Desfazer', id } }); },
+      queue: () => sh && self.setState({ queued: toggle('queued', sh.id), just: false }),
+      leaveQueue: () => sh && self.setState({ queued: toggle('queued', sh.id) }),
+      toggleNotify: () => sh && self.setState({ notify: toggle('notify', sh.id) }),
+      undo: () => { const t0 = st.toast; if (t0 && t0.id) self.setState({ booked: st.booked.concat([t0.id]), toast: null }); else self.setState({ toast: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

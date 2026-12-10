@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Dono · unidades</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#0B0C0A}
+a{color:var(--accent-ink)}
+.hov:hover{background:var(--surface-raised)}
+
+</style>
+</helmet>
+<div data-theme="{{brand.theme}}" data-corners="{{brand.corners}}" style="{{brand.vars}};min-height:1000px;box-sizing:border-box;background:var(--bg);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-wrap:wrap">
+<nav aria-label="Menu do dono" style="flex:1 1 220px;max-width:240px;box-sizing:border-box;padding:24px 16px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;align-items:center;gap:10px">
+<span style="width:40px;height:40px;background:var(--accent);color:var(--on-accent);border-radius:var(--r-ctl);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:17px">{{brand.mono}}</span>
+<span style="display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:700;font-size:20px;line-height:1">{{brand.NAME}}</span><span style="font-size:12px;color:var(--text-muted)">2 unidades</span></span>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="12">
+<a href="{{m.href}}" aria-current="{{m.cur}}" class="{{m.cls}}" style="height:40px;padding:0 12px;display:flex;align-items:center;text-decoration:none;font-size:15px;font-weight:600;border-radius:var(--r-ctl);color:{{m.fg}};background:{{m.bg}}">{{m.n}}</a>
+</sc-for>
+</div>
+<div style="margin-top:auto;display:flex;align-items:center;gap:6px;color:var(--text-disabled)"><span style="font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:16px">BURPAY</span><span style="font-family:'Barlow Condensed';font-weight:700;font-size:10px;border:1px solid currentColor;padding:0 3px">GYM</span></div>
+</nav>
+<main style="flex:999 1 560px;min-width:0;box-sizing:border-box;padding:28px 32px 40px;display:flex;flex-direction:column;gap:24px">
+<header style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px">
+<div style="display:flex;flex-direction:column;gap:2px">
+<span style="font-size:13px;font-weight:600;letter-spacing:1px;color:var(--text-muted)">REDE {{brand.NAME}} · 212 ALUNOS</span>
+<h1 style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:48px;line-height:1">UNIDADES</h1>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"></div>
+</header>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(380px, 1fr));gap:16px">
+<sc-for list="{{units}}" as="u" hint-placeholder-count="2">
+<section aria-label="{{u.n}}" style="border:1px solid var(--border);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:14px;background:var(--surface)">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:32px;line-height:1">{{u.n}}</span><span style="font-size:13px;color:var(--text-muted)">{{u.addr}}</span></span>
+<span style="height:26px;padding:0 8px;display:inline-flex;align-items:center;border:1px solid var(--success);border-radius:var(--r-ctl);color:var(--success);font-size:12px;font-weight:600">Aberta</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+<span style="padding:10px 0;display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:32px;line-height:1">{{u.alunos}}</span><span style="font-size:12px;color:var(--text-muted)">alunos</span></span>
+<span style="padding:10px 0 10px 12px;border-left:1px solid var(--border);display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:32px;line-height:1">{{u.aulas}}</span><span style="font-size:12px;color:var(--text-muted)">aulas por semana</span></span>
+<span style="padding:10px 0 10px 12px;border-left:1px solid var(--border);display:flex;flex-direction:column"><span style="font-family:'Barlow Condensed';font-weight:800;font-size:32px;line-height:1">{{u.ocup}}</span><span style="font-size:12px;color:var(--text-muted)">ocupação</span></span>
+</div>
+<sc-for list="{{u.rows}}" as="r" hint-placeholder-count="4"><div style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><span style="color:var(--text-muted)">{{r.k}}</span><span style="font-weight:600;text-align:right">{{r.v}}</span></div></sc-for>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a href="Agenda.dc.html" style="height:40px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);text-decoration:none;font-weight:600;font-size:14px">Agenda</a><a href="Equipe.dc.html" style="height:40px;padding:0 14px;display:inline-flex;align-items:center;border:1px solid var(--border-strong);border-radius:var(--r-ctl);color:var(--text);text-decoration:none;font-weight:600;font-size:14px">Equipe</a><button type="button" style="height:40px;padding:0 14px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:transparent;color:var(--text);font-family:Barlow;font-weight:600;font-size:14px">Editar</button></div>
+</section>
+</sc-for>
+<button type="button" style="min-height:280px;border:1px dashed var(--border-strong);border-radius:var(--r-card);background:transparent;color:var(--text);font-family:Barlow;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer">
+<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+<span style="font-family:'Barlow Condensed';font-weight:800;font-size:24px">NOVA UNIDADE</span>
+<span style="font-size:14px;color:var(--text-muted);max-width:260px;text-align:center">Cada unidade tem endereço, grade e equipe próprios. Marca e alunos são da rede.</span>
+</button>
+</div>
+<section aria-label="Regras da rede" style="border:1px solid var(--border);border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;gap:14px">
+<h2 style="margin:0;font-family:'Barlow Condensed';font-weight:700;font-size:24px">REDE {{brand.NAME}}</h2>
+<sc-for list="{{net}}" as="n" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:12px;border-top:1px solid var(--border)">
+<span style="display:flex;flex-direction:column;flex:1 1 280px"><span style="font-weight:600">{{n.l}}</span><span style="font-size:13px;color:var(--text-muted)">{{n.s}}</span></span>
+<button type="button" role="switch" aria-checked="{{n.on}}" aria-label="{{n.l}}" onClick="{{n.toggle}}" style="width:52px;height:32px;flex:none;border-radius:16px;border:1px solid {{n.sw.bd}};background:{{n.sw.bg}};padding:3px;display:flex;justify-content:{{n.sw.j}};cursor:pointer"><span style="width:24px;height:24px;border-radius:12px;background:{{n.sw.k}}"></span></button>
+</div>
+</sc-for>
+</section>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() { return Object.assign({}, this._vals(), { brand: burpayBrand() }); }
+  constructor(props) { super(props); this.state = { net: [true, false, true] }; }
+  _vals() {
+    const B = burpayBrand();
+    const menu = [['Painel', 'Painel'], ['Alunos', 'Alunos'], ['Financeiro', 'Financeiro'], ['Planos', 'Planos'], ['Agenda', 'Agenda'], ['Eventos', 'Eventos'], ['Avisos', 'Avisos'], ['Equipe e permissões', 'Equipe'], ['Regras', 'Regras'], ['Cadastro do aluno', 'Formulario'], ['Unidades', 'Unidades'], ['Marca', 'Marca']].map(([n, f]) => ({ n, href: f + '.dc.html', cur: f === 'Unidades' ? 'page' : 'false', cls: f === 'Unidades' ? '' : 'hov', fg: f === 'Unidades' ? 'var(--on-accent)' : 'var(--text-muted)', bg: f === 'Unidades' ? 'var(--accent)' : 'transparent' }));
+const sw = (on) => ({ bd: on ? 'var(--accent)' : 'var(--border-strong)', bg: on ? 'var(--accent)' : 'var(--surface-raised)', j: on ? 'flex-end' : 'flex-start', k: on ? 'var(--on-accent)' : 'var(--text-muted)' });
+    const st = this.state;
+    const units = [
+      { n: (B.UNIT), addr: 'Unidade ' + B.unit + ' · ' + B.city, alunos: 162, aulas: 52, ocup: '71%', rows: [['Horário', 'Seg a sex 06–21h · sáb 08–11h'], ['Recebimento', 'Mercado Pago · conta final 8841'], ['Código do box', (B.code + '1')], ['Equipe', '5 pessoas']] },
+      { n: 'CAMPINAS', addr: 'Av. Norte-Sul, 455 · Campinas', alunos: 50, aulas: 22, ocup: '58%', rows: [['Horário', 'Seg a sex 06–21h'], ['Recebimento', 'Mesma conta da rede'], ['Código do box', (B.code + '2')], ['Equipe', '2 pessoas']] }
+    ].map((u) => Object.assign({}, u, { rows: u.rows.map(([k, v]) => ({ k, v })) }));
+    const N = [
+      ['Plano Livre vale nas duas unidades', ('Alunos do Livre fazem check-in em ' + B.unit + ' e Campinas')],
+      ['Ranking único da rede', 'Desligado: cada unidade tem o próprio ranking'],
+      ['Uma conta Mercado Pago para a rede', 'Desligado: cada unidade conecta a sua']
+    ];
+    const net = N.map(([l, s], i) => ({ l, s, on: st.net[i], sw: sw(st.net[i]), toggle: () => { const n = st.net.slice(); n[i] = !n[i]; this.setState({ net: n }); } }));
+    return { menu, units, net };
+  }
+}
+</script>
+</body>
+</html>
