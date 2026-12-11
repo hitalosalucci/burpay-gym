@@ -121,7 +121,7 @@ function EscolherPlano({
       <TituloDoPasso linhas={['Quantas vezes', 'por semana?']} />
       {doBox ? (
         <Banner tom="info" icone={Info}>
-          O box já definiu seu plano. Dá para trocar depois, em Conta.
+          O box já definiu seu plano.
         </Banner>
       ) : (
         <div className="flex flex-col gap-2">
@@ -169,10 +169,6 @@ function EscolherPlano({
               ]),
         ]}
       />
-      <p className="m-0 flex items-start gap-2 text-[13px] leading-[1.4] text-text-muted">
-        <Info tamanho={16} className="mt-px shrink-0" />
-        Dá para mudar de plano quando quiser.
-      </p>
       {recepcao.isError ? (
         <Banner tom="perigo" anunciar>
           {textoDoErro(recepcao.error)}

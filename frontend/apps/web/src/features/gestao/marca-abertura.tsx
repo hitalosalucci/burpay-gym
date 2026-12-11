@@ -59,9 +59,7 @@ export function EditorDaAbertura({
         <h2 className="m-0 font-display text-[24px] leading-none font-extrabold uppercase">
           Abertura do app
         </h2>
-        <p className="m-0 text-[14px] text-text-muted">
-          Aparece quando o aluno abre o app e, na primeira vez, vira as boas-vindas.
-        </p>
+        <p className="m-0 text-[14px] text-text-muted">Aparece quando o aluno abre o app.</p>
       </div>
 
       <EscolhaDeFundo
@@ -360,7 +358,7 @@ function EscolhaDeLogo({
         </Button>
       </div>
       <p id={idAjuda} className="m-0 text-[13px] text-text-muted">
-        PNG, JPG, WebP ou SVG, até 1 MB. Fundo transparente fica melhor.
+        PNG, JPG, WebP ou SVG, até 1 MB.
       </p>
       {erro ? (
         <p role="alert" className="m-0 flex items-center gap-1.5 text-[14px] text-danger">

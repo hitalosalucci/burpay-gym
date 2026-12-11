@@ -384,7 +384,7 @@ export function RegrasTela() {
           </Regra>
           <Toggle
             rotulo="Ranking do mês"
-            descricao="Todos os alunos aparecem; dá para desligar para a academia toda"
+            descricao="Presenças do mês entre os alunos"
             checked={r.ranking}
             aoMudar={(ranking) => mudar({ ranking })}
           />

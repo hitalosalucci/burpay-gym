@@ -7,25 +7,26 @@ import { useAcademiaAtual } from '@/lib/academia/contexto';
 import { aplicarTema, gravarTemaEscolhido, NOME_COOKIE_TEMA } from '@/lib/academia/tema';
 import { useDoNavegador } from '@/lib/movimento';
 
-type Escolha = 'academia' | Tema;
-
-const ler = (): Escolha => {
+const lerCookie = (): Tema | null => {
   const m = document.cookie.match(new RegExp(`(?:^|; )${NOME_COOKIE_TEMA}=(claro|escuro)`));
-  return (m?.[1] as Tema | undefined) ?? 'academia';
+  return (m?.[1] as Tema | undefined) ?? null;
 };
 
-/** Tema do app neste aparelho: o da academia (padrão), escuro ou claro (ADR 0022). */
+/**
+ * Tema do app: começa no da academia e o aluno troca (ADR 0022). Escolher o mesmo da academia
+ * apaga a escolha, para uma troca futura da academia valer.
+ */
 export function EscolhaDeTema() {
   const { academia } = useAcademiaAtual();
-  const gravada = useDoNavegador<Escolha>(ler, 'academia');
-  const [mudada, setEscolha] = useState<Escolha | null>(null);
-  const escolha = mudada ?? gravada;
+  const doBox = academia.marca.tema;
+  const gravada = useDoNavegador<Tema | null>(lerCookie, null);
+  const [mudada, setMudada] = useState<Tema | null>(null);
+  const tema = mudada ?? gravada ?? doBox;
 
-  function mudar(nova: Escolha) {
-    setEscolha(nova);
-    const tema = nova === 'academia' ? academia.marca.tema : nova;
-    aplicarTema(academia.marca, tema);
-    gravarTemaEscolhido(academia.endereco, nova === 'academia' ? null : nova);
+  function mudar(novo: Tema) {
+    setMudada(novo);
+    aplicarTema(academia.marca, novo);
+    gravarTemaEscolhido(academia.endereco, novo === doBox ? null : novo);
   }
 
   return (
@@ -35,15 +36,13 @@ export function EscolhaDeTema() {
       </h2>
       <Segmented
         rotulo="Tema do app"
-        valor={escolha}
+        valor={tema}
         aoMudar={mudar}
         opcoes={[
-          { valor: 'academia', rotulo: `Da ${academia.marca.nomeCurto}` },
           { valor: 'escuro', rotulo: 'Escuro' },
           { valor: 'claro', rotulo: 'Claro' },
         ]}
       />
-      <p className="m-0 text-[13px] text-text-muted">Vale só para este aparelho.</p>
     </section>
   );
 }

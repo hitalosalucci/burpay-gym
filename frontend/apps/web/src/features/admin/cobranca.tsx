@@ -285,7 +285,7 @@ export function CobrancaDaPlataformaTela() {
                 })}
               </ol>
               <p className="m-0 text-[13px] leading-[1.45] text-text-muted">
-                Alunos nunca perdem o check-in por atraso da academia com a Burpay.
+                O atraso da academia nunca bloqueia o check-in dos alunos.
               </p>
             </Bloco>
           </div>

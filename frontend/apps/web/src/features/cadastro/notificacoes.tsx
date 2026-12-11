@@ -70,7 +70,7 @@ export function Notificacoes() {
         <br />A AULA
       </h1>
       <p className="m-0 text-[16px] leading-[1.45] text-text-muted">
-        Avisamos só o que muda o seu treino. Nada de propaganda.
+        Avisamos só o que muda o seu treino.
       </p>
       <ul className="m-0 flex list-none flex-col p-0">
         {ITENS.map((i) => (
@@ -102,9 +102,6 @@ export function Notificacoes() {
         </Banner>
       ) : null}
       <div className="mt-auto flex flex-col gap-2">
-        <p className="m-0 text-center text-[13px] leading-[1.4] text-text-muted">
-          Você muda isso quando quiser em Conta › Notificações.
-        </p>
         {negado ? (
           <Button bloco render={<LinkAcademia href="/install" />}>
             CONTINUAR

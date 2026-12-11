@@ -131,7 +131,8 @@ export function Conta() {
           <li>
             <strong className="font-semibold">Check-in:</strong>{' '}
             <span className="text-text-muted">
-              abre antes da aula e fecha no prazo de cancelamento. Desistiu? Cancele pela agenda.
+              abre antes da aula e fecha no prazo de cancelamento. Para desistir, cancele pela
+              agenda.
             </span>
           </li>
           <li>

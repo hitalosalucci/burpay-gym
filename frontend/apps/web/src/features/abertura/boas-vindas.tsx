@@ -13,11 +13,10 @@ import { textoDoErro } from '@/lib/erros';
 import { useDoNavegador } from '@/lib/movimento';
 
 const OUTRO = '__outro';
-const NOME_DO_TEMA: Record<Tema, string> = { escuro: 'escuro', claro: 'claro' };
 
 /**
  * Primeira tela do onboarding, dentro da abertura: como o aluno quer ser chamado e o tema
- * do app. O tema começa no da academia; a escolha vale só para este aparelho.
+ * do app. O tema começa no da academia.
  */
 export function BoasVindas({ sessao, aoConcluir }: { sessao: Sessao; aoConcluir: () => void }) {
   const { academia } = useAcademiaAtual();
@@ -70,9 +69,6 @@ export function BoasVindas({ sessao, aoConcluir }: { sessao: Sessao; aoConcluir:
         >
           Como a gente te chama?
         </h1>
-        <p className="m-0 text-[15px] text-text-muted">
-          É assim que o app e a equipe vão falar com você.
-        </p>
       </div>
 
       <OptionPills
@@ -112,10 +108,6 @@ export function BoasVindas({ sessao, aoConcluir }: { sessao: Sessao; aoConcluir:
             { valor: 'claro', rotulo: 'Claro' },
           ]}
         />
-        <p className="m-0 text-[13px] text-text-muted">
-          A {academia.marca.nomeCurto} usa o {NOME_DO_TEMA[academia.marca.tema]}. Você muda quando
-          quiser em Conta.
-        </p>
       </div>
 
       {semInternet ? (

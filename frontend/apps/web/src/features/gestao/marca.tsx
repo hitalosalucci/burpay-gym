@@ -239,12 +239,7 @@ function Previa({ marca }: { marca: Marca }) {
   const c = calcularMarca(marca);
   return (
     <section aria-label="Pré-visualização" className="flex min-w-0 flex-col gap-3">
-      <div className="flex flex-col gap-0.5">
-        <TituloDeSecao>Pré-visualização ao vivo</TituloDeSecao>
-        <span className="text-[14px] text-text-muted">
-          Mude a cor, o tema, os cantos e a abertura para ver o app mudar
-        </span>
-      </div>
+      <TituloDeSecao>Pré-visualização ao vivo</TituloDeSecao>
       <div
         data-theme={c.tema}
         data-corners={c.atributoCantos}

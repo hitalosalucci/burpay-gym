@@ -84,7 +84,7 @@ export function EventosDaGestaoTela() {
         <EmptyState
           objeto="cone"
           titulo="Nenhum evento ainda"
-          texto="Throwdown, aulão de fim de ano ou workshop: crie e receba as inscrições pelo app."
+          texto="Crie um evento e receba as inscrições pelo app."
           acao={<Button onClick={() => void setUrl({ folha: 'novo' })}>CRIAR EVENTO</Button>}
         />
       ) : (

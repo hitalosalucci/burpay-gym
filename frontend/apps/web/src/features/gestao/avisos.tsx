@@ -91,7 +91,7 @@ export function AvisosDaGestaoTela() {
         <EmptyState
           objeto="cone"
           titulo="Nenhum aviso enviado"
-          texto="Mudança de horário, evento ou recado do coach: avise todo mundo de uma vez."
+          texto="Avise os alunos de uma mudança de horário, evento ou recado."
           acao={<Button render={<LinkAcademia href="/dashboard/notices/new" />}>NOVO AVISO</Button>}
         />
       ) : (
@@ -339,7 +339,7 @@ export function NovoAvisoTela() {
           />
           <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
             <legend className="mb-2 text-[13px] font-semibold tracking-[1px] text-text-muted uppercase">
-              Onde aparece · combine à vontade
+              Onde aparece
             </legend>
             <div className="grid grid-cols-2 gap-2">
               {(Object.keys(ROTULO_DO_FORMATO) as FormatoDoAviso[]).map((f) => {

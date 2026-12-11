@@ -136,7 +136,7 @@ export function BaixaNoBalcao() {
         <EmptyState
           objeto="anilha"
           titulo="Ninguém em atraso"
-          texto="Todas as mensalidades estão em dia. Bom trabalho."
+          texto="Todas as mensalidades estão em dia."
           acao={<Button render={<LinkAcademia href="/front-desk" />}>VOLTAR PARA O BALCÃO</Button>}
         />
       ) : (

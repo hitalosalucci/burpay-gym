@@ -150,7 +150,7 @@ export function HojeDaRecepcaoTela() {
               tamanho="bloco"
               objeto="kettlebell"
               titulo="Sem mais aulas hoje"
-              texto="O balcão fecha o dia. Amanhã a lista começa cedo."
+              texto="A lista de amanhã aparece aqui."
               acao={
                 recebe ? (
                   <Button
