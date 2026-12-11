@@ -44,6 +44,7 @@ Academias locais:
 - `usinabox.localhost:3000`: Usina Box, modo subdomínio;
 - `localhost:3000/mare`: Academia Maré, modo caminho;
 - `forja.localhost:3000`: Forja Barbell Club;
+- `boxprata.localhost:3000`: Box Prata, com abertura, entrada e transições da marca (ADR 0023);
 - `admin.localhost:3000`: super-admin;
 - `localhost:3000`: busca do box.
 
@@ -106,6 +107,7 @@ Código de login simulado: `123456`. Use a barra de desenvolvimento (canto da te
 ## Referências de design
 
 - Cópia local, que vale para o código: `docs/design/prototipo` (telas), `docs/design/design-system` (tokens, guia, componentes) e `docs/produto/PRD.md`.
+- Marcas de exemplo: `docs/marcas/<academia>/` (Box Prata: identidade, movimento e dados simulados) e as telas de referência em `docs/design/box-prata/`.
 - Originais no claude.ai, legíveis por esta sessão quando ela está logada com a conta do claude.ai (`/login`). Abra pelo `/artifacts` ou cole o link:
   - canvas: https://claude.ai/artifact/9CKVBy4YgZdvSEzNoYAeY2
   - Design System: https://claude.ai/artifact/SqkmHastpoMNWTLLyP2m4j

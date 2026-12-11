@@ -6,6 +6,7 @@ Cópia dos artefatos de design feita em 10/12/2026, para o Claude Code ler sem i
 |---|---|---|
 | `prototipo/` | Canvas "Burpay Gym — Fluxos e telas": 72 quadros em 17 páginas | https://claude.ai/artifact/9CKVBy4YgZdvSEzNoYAeY2 |
 | `design-system/` | Design System Burpay Gym: tokens, guia e 23 componentes | https://claude.ai/artifact/SqkmHastpoMNWTLLyP2m4j |
+| `box-prata/` | Telas de referência da Box Prata: abertura, entrada, transição, carregando e painel (ADR 0023) | pacote `implementacao-box-prata` |
 | `../produto/PRD.md` | PRD exportado do Claude Docs | https://claude.ai/artifact/T3qmSK7gehT4mxF75cnKGN |
 
 Para atualizar esta cópia a partir dos originais, use a skill `/sync-design`.

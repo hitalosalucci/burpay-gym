@@ -21,6 +21,7 @@ Este documento junta as decisões dos [ADRs](../adr/README.md) num desenho só: 
 | Componentes | `@burpay/ui` sobre Base UI (inclui Drawer e OTPField) | [0008](../adr/0008-componentes-base-ui.md) |
 | Catálogo | Storybook 10 (`@storybook/nextjs-vite`) com seletor de academia | [0009](../adr/0009-storybook-catalogo.md) |
 | Movimento | CSS; `motion/react` só em 3 lugares | [0010](../adr/0010-movimento-css-e-motion.md) |
+| Marca em movimento | Abertura, entrada, transição e carregando por academia em `@burpay/ui` (`src/marca/`) | [0023](../adr/0023-abertura-entrada-transicoes-por-academia.md) |
 | Dados | Serviços por recurso com adaptador `mock` ou `http` | [0011](../adr/0011-dados-adaptador-mock-ou-http.md) |
 | Contratos | `@burpay/contracts` em Zod 4 + regras de negócio puras | [0012](../adr/0012-contratos-zod-compartilhados.md) |
 | Estado | TanStack Query v5 (dados) + `nuqs` (estado na URL) | [0013](../adr/0013-estado-tanstack-query-e-url.md) |
@@ -256,6 +257,7 @@ O antigo `aluno/Checkin` ("Check-in feito") passa a ser o estado de sucesso da f
 | **Usina Box** (`usinabox`, código `USINA`) | subdomínio | escuro, lima `#C8F03C` | box de CrossFit; check-in abre 24 h antes; fotos de quem vai |
 | **Academia Maré** (`mare`, código `MARE`) | caminho | claro, laranja `#FF6A13`, cantos arredondados | academia; ficha no lugar do WOD; só o número de quem vai |
 | **Forja Barbell Club** (`forja`, código `FORJA`) | subdomínio | escuro, vermelho `#DF312E` (o `#E0322F` do protótipo dá 4,49:1 com texto branco), cantos suaves | agenda livre de 7 dias; presença por chamada |
+| **Box Prata** (`boxprata`, código `PRATA`) | subdomínio | escuro, vermelho `#E01B24` e prata `#C7CCD3`, cantos suaves | logo oficial da fênix batendo asas na abertura, entrada com fogo, comemoração do check-in e carregando com o símbolo (ADR 0023); identidade em `docs/marcas/box-prata/` |
 
 Cada academia tem, nas fixtures:
 
