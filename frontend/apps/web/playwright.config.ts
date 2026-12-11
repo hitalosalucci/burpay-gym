@@ -10,7 +10,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
-  use: { trace: 'retain-on-failure' },
+  // Movimento reduzido: a abertura do app (ADR 0022) dura meio segundo e os fluxos não esperam.
+  use: { trace: 'retain-on-failure', reducedMotion: 'reduce' },
   projects: [
     { name: 'iphone-webkit', use: { ...devices['iPhone 15'] } },
     { name: 'android-chromium', use: { ...devices['Pixel 7'] } },
