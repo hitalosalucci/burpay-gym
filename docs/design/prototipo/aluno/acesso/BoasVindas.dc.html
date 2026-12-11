@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Boas-vindas: apelido e tema</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../../theme/tokens.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>body{margin:0}a{color:var(--accent-ink)}</style>
+</helmet>
+<div data-theme="{{tema}}" data-corners="{{brand.corners}}" style="{{brand.vars}};width:390px;height:844px;box-sizing:border-box;background:var(--accent);color:var(--text);font-family:Barlow, sans-serif;display:flex;flex-direction:column;overflow:hidden">
+
+<div style="height:232px;box-sizing:border-box;padding:40px 24px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--on-accent)">
+<div aria-hidden="true" style="width:64px;height:64px;box-sizing:border-box;border:3px solid var(--on-accent);border-radius:var(--r-card);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed';font-weight:800;font-size:30px">{{brand.mono}}</div>
+<span style="font-family:'Barlow Condensed';font-style:italic;font-weight:800;font-size:28px;line-height:1">{{brand.NAME}}</span>
+</div>
+
+<form role="dialog" aria-labelledby="titulo-boas-vindas" style="flex:1;box-sizing:border-box;margin:0;background:var(--surface);border-radius:var(--r-card) var(--r-card) 0 0;padding:24px 24px 28px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:6px">
+<h1 id="titulo-boas-vindas" style="margin:0;font-family:'Barlow Condensed';font-weight:800;font-size:34px;line-height:0.95;text-transform:uppercase;color:var(--text)">Como a gente te chama?</h1>
+<p style="margin:0;font-size:15px;line-height:1.35;color:var(--text-muted)">É assim que o app e a equipe vão falar com você.</p>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:15px;font-weight:600">Nome no app</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{pills}}" as="p" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{p.ativo}}" onClick="{{p.pick}}" style="{{p.estilo}}">{{p.rotulo}}</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{outro}}" hint-placeholder-val="{{ false }}">
+<label style="display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600">Como quer ser chamado
+<input type="text" maxlength="16" autocomplete="nickname" placeholder="Até 16 letras" style="height:52px;box-sizing:border-box;padding:0 16px;border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:var(--bg);color:var(--text);font:500 16px Barlow, sans-serif">
+</label>
+</sc-if>
+
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:15px;font-weight:600">Tema do app</span>
+<div role="group" aria-label="Tema do app" style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));border:1px solid var(--border-strong);border-radius:var(--r-ctl);overflow:hidden">
+<button type="button" aria-pressed="{{escuroAtivo}}" onClick="{{escolherEscuro}}" style="{{estiloEscuro}}">Escuro</button>
+<button type="button" aria-pressed="{{claroAtivo}}" onClick="{{escolherClaro}}" style="{{estiloClaro}}">Claro</button>
+</div>
+<p style="margin:0;font-size:13px;line-height:1.35;color:var(--text-muted)">{{notaTema}}</p>
+</div>
+
+<a href="../Home.dc.html" style="margin-top:auto;height:56px;display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on-accent);border-radius:var(--r-ctl);font-family:'Barlow Condensed';font-weight:800;font-size:20px;letter-spacing:0.5px;text-decoration:none">ENTRAR NO APP</a>
+</form>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+function burpayBrand() {
+  var D = { name: 'Usina Box', short: 'Usina', mono: 'UB', unit: 'Pinheiros', city: 'São Paulo', slogan: 'Bora pro box.', accent: '#C8F03C', secondary: '#3DD6C4', theme: 'escuro', corners: '' };
+  var s = {};
+  try { s = JSON.parse(window.localStorage.getItem('burpay:marca') || '{}') || {}; } catch (e) { s = {}; }
+  var b = {};
+  Object.keys(D).forEach(function (k) { var v = s[k]; b[k] = (v === undefined || v === null || (v === '' && k !== 'corners')) ? D[k] : String(v); });
+  var hx = function (h) { h = String(h || '').replace('#', '').trim(); if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join(''); var n = parseInt(h, 16); return (h.length === 6 && !isNaN(n)) ? [n >> 16 & 255, n >> 8 & 255, n & 255] : null; };
+  var lum = function (c) { return [0.2126, 0.7152, 0.0722].reduce(function (a, w, i) { var v = c[i] / 255; v = v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + w * v; }, 0); };
+  var cr = function (x, y) { var p = lum(x), q = lum(y); return (Math.max(p, q) + 0.05) / (Math.min(p, q) + 0.05); };
+  var mix = function (x, y, t) { return x.map(function (v, i) { return Math.round(v * (1 - t) + y[i] * t); }); };
+  var toHex = function (c) { return '#' + c.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase(); };
+  var a = hx(b.accent) || hx(D.accent);
+  if (!hx(b.secondary)) b.secondary = D.secondary;
+  var dark = b.theme !== 'claro';
+  b.theme = dark ? 'escuro' : 'claro';
+  if (['', 'suaves', 'arredondados'].indexOf(b.corners) < 0) b.corners = '';
+  var surf = dark ? [21, 23, 20] : [255, 255, 255];
+  var ink = a, t = 0;
+  while (cr(ink, surf) < 4.5 && t < 1) { t += 0.05; ink = mix(a, dark ? [255, 255, 255] : [0, 0, 0], t); }
+  b.accent = toHex(a);
+  b.onAccent = cr(a, [11, 12, 10]) >= cr(a, [255, 255, 255]) ? '#0B0C0A' : '#FFFFFF';
+  b.ink = toHex(ink);
+  b.soft = toHex(mix(surf, a, dark ? 0.14 : 0.10));
+  b.NAME = b.name.toUpperCase(); b.SHORT = b.short.toUpperCase(); b.UNIT = b.unit.toUpperCase(); b.CITY = b.city.toUpperCase();
+  var w = b.NAME.split(' '); b.L1 = w[0]; b.L2 = w.slice(1).join(' ');
+  var plain = b.short.normalize('NFD').replace(/[̀-ͯ]/g, '');
+  b.slug = plain.toLowerCase().replace(/[^a-z0-9]/g, '') || 'box';
+  b.code = plain.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 5) || 'BOX';
+  b.vars = '--accent:' + b.accent + ';--on-accent:' + b.onAccent + ';--accent-ink:' + b.ink + ';--accent-soft:' + b.soft + ';--secondary:' + b.secondary + ';--notice-class:' + b.accent;
+  return b;
+}
+class Component extends DCLogic {
+  componentDidMount() { this._bp = () => this.forceUpdate(); try { window.addEventListener('storage', this._bp); window.addEventListener('burpay:marca', this._bp); } catch (e) {} }
+  componentWillUnmount() { try { window.removeEventListener('storage', this._bp); window.removeEventListener('burpay:marca', this._bp); } catch (e) {} }
+  renderVals() {
+    const brand = burpayBrand();
+    const tema = (this.state && this.state.tema) || brand.theme;
+    const escolha = (this.state && this.state.escolha) || 'Rafa';
+    const seg = (ativo) => 'min-height:48px;border:0;cursor:pointer;font:600 15px Barlow, sans-serif;' + (ativo ? 'background:var(--text);color:var(--bg)' : 'background:transparent;color:var(--text)');
+    const pill = (ativo) => 'min-height:44px;padding:0 18px;cursor:pointer;border-radius:var(--r-ctl);font:600 15px Barlow, sans-serif;' + (ativo ? 'border:2px solid var(--accent);background:var(--accent-soft);color:var(--text)' : 'border:1px solid var(--border-strong);background:transparent;color:var(--text)');
+    const pills = ['Rafa', 'Rafael', 'Outro'].map((r) => ({ rotulo: r, ativo: escolha === r, estilo: pill(escolha === r), pick: () => this.setState({ escolha: r }) }));
+    const nomeTema = brand.theme === 'claro' ? 'tema claro' : 'tema escuro';
+    return {
+      brand, tema, pills,
+      outro: escolha === 'Outro',
+      escuroAtivo: tema === 'escuro', claroAtivo: tema === 'claro',
+      estiloEscuro: seg(tema === 'escuro'), estiloClaro: seg(tema === 'claro'),
+      escolherEscuro: () => this.setState({ tema: 'escuro' }),
+      escolherClaro: () => this.setState({ tema: 'claro' }),
+      notaTema: 'A ' + brand.short + ' usa o ' + nomeTema + '. Você muda quando quiser em Conta.',
+    };
+  }
+}
+</script>
+</body>
+</html>

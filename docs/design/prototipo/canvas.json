@@ -1,729 +1,991 @@
 {
   "v": 3,
-  "createdOnFiles": {
-    "v": 1,
-    "at": "2026-12-09T18:20:00Z"
-  },
-  "title": "Burpay Gym — Fluxos e telas",
-  "launch": {
-    "view": "canvas",
-    "page": "prototipo"
-  },
-  "pages": [
-    {
-      "id": "prototipo",
-      "name": "Comece aqui · Protótipo"
-    },
-    {
-      "id": "sistema",
-      "name": "Sistema visual"
-    },
-    {
-      "id": "componentes",
-      "name": "Componentes"
-    },
-    {
-      "id": "mapa",
-      "name": "Mapa de fluxos"
-    },
-    {
-      "id": "aluno",
-      "name": "App do aluno"
-    },
-    {
-      "id": "acesso",
-      "name": "Aluno · acesso e cadastro"
-    },
-    {
-      "id": "aula",
-      "name": "Aluno · exceções de aula"
-    },
-    {
-      "id": "treino",
-      "name": "Aluno · treino e evolução"
-    },
-    {
-      "id": "avisos",
-      "name": "Aluno · avisos e eventos"
-    },
-    {
-      "id": "conta",
-      "name": "Aluno · conta e plano"
-    },
-    {
-      "id": "professor",
-      "name": "App do professor"
-    },
-    {
-      "id": "recepcao",
-      "name": "App da recepção"
-    },
-    {
-      "id": "dono",
-      "name": "App do dono"
-    },
-    {
-      "id": "desktop",
-      "name": "Desktop do dono"
-    },
-    {
-      "id": "gestao",
-      "name": "Dono no desktop · gestão"
-    },
-    {
-      "id": "config",
-      "name": "Dono no desktop · configuração"
-    },
-    {
-      "id": "admin",
-      "name": "Super-admin"
-    }
-  ],
+  "attachments": {},
   "boards": {
     "Main.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1440,
       "h": 1800,
+      "page": "sistema",
       "title": "Sistema visual e tokens",
-      "page": "sistema"
-    },
-    "aluno/Encontre.dc.html": {
+      "w": 1440,
       "x": 0,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "1 · Encontre seu box (só no domínio principal)",
-      "page": "aluno",
-      "is_interactive": true
-    },
-    "aluno/Meta.dc.html": {
-      "x": 470,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "2 · Cadastro: meta semanal",
-      "page": "aluno",
-      "is_interactive": true
-    },
-    "aluno/Home.dc.html": {
-      "x": 940,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "3 · Início (Usina Box, escuro)",
-      "page": "aluno",
-      "is_interactive": true
-    },
-    "aluno/Agenda.dc.html": {
-      "x": 1410,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "4 · Agenda da semana",
-      "page": "aluno",
-      "is_interactive": true
-    },
-    "aluno/Checkin.dc.html": {
-      "x": 1880,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "5 · Check-in feito",
-      "page": "aluno",
-      "is_interactive": true
-    },
-    "aluno/Treino.dc.html": {
-      "x": 2350,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "6 · Treino do dia (WOD)",
-      "page": "aluno",
-      "is_interactive": true
-    },
-    "aluno/Evolucao.dc.html": {
-      "x": 2820,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "7 · Evolução e gamificação",
-      "page": "aluno",
-      "is_interactive": true
-    },
-    "aluno/Plano.dc.html": {
-      "x": 3290,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "8 · Meu plano: atraso e Pix",
-      "page": "aluno",
-      "is_interactive": true
-    },
-    "aluno/HomeMare.dc.html": {
-      "x": 940,
-      "y": 964,
-      "w": 390,
-      "h": 844,
-      "title": "3b · Início (Academia Maré, claro)",
-      "page": "aluno",
-      "is_interactive": true
-    },
-    "professor/Hoje.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "1 · Hoje do professor",
-      "page": "professor",
-      "is_interactive": true
-    },
-    "professor/Chamada.dc.html": {
-      "x": 470,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "2 · Chamada (modo confirmação)",
-      "page": "professor",
-      "is_interactive": true
-    },
-    "professor/Wod.dc.html": {
-      "x": 940,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "3 · Montar e agendar WOD",
-      "page": "professor",
-      "is_interactive": true
-    },
-    "dono/Painel.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "1 · Painel no celular",
-      "page": "dono",
-      "is_interactive": true
-    },
-    "dono/Aviso.dc.html": {
-      "x": 470,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "2 · Novo aviso com formatos combinados",
-      "page": "dono",
-      "is_interactive": true
-    },
-    "desktop/Painel.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1440,
-      "h": 1260,
-      "title": "1 · Painel gerencial",
-      "page": "desktop",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "desktop/Marca.dc.html": {
-      "x": 1520,
-      "y": 0,
-      "w": 1440,
-      "h": 1000,
-      "title": "2 · Editor de marca com pré-visualização",
-      "page": "desktop",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "componentes/Biblioteca.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1440,
-      "h": 1900,
-      "title": "Biblioteca de componentes · escuro e claro",
-      "page": "componentes"
-    },
-    "mapa/Fluxos.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1440,
-      "h": 1500,
-      "title": "Mapa de fluxos por perfil",
-      "page": "mapa",
-      "is_interactive": true
-    },
-    "aluno/acesso/Convite.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "A · Convite do box (dados prontos)",
-      "page": "acesso",
-      "is_interactive": true
-    },
-    "aluno/acesso/Abertura.dc.html": {
-      "x": 470,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "B · Abertura com a marca da academia",
-      "page": "acesso",
-      "is_interactive": true
-    },
-    "aluno/acesso/Entrar.dc.html": {
-      "x": 940,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "C · Entrar com código",
-      "page": "acesso",
-      "is_interactive": true
-    },
-    "aluno/acesso/Conta.dc.html": {
-      "x": 1410,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "1–2 · Criar conta e confirmar celular",
-      "page": "acesso",
-      "is_interactive": true
-    },
-    "aluno/acesso/Dados.dc.html": {
-      "x": 1880,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "3 · Dados e perguntas da academia",
-      "page": "acesso",
-      "is_interactive": true
-    },
-    "aluno/acesso/Saude.dc.html": {
-      "x": 2350,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "5 · Saúde e termos",
-      "page": "acesso",
-      "is_interactive": true
-    },
-    "aluno/acesso/Planos.dc.html": {
-      "x": 2820,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "6 · Escolher plano e período",
-      "page": "acesso",
-      "is_interactive": true
-    },
-    "aluno/acesso/Pagamento.dc.html": {
-      "x": 3290,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "7 · Pagamento (cartão ou Pix)",
-      "page": "acesso",
-      "is_interactive": true
-    },
-    "aluno/acesso/Notificacoes.dc.html": {
-      "x": 3760,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "Depois · Ativar avisos",
-      "page": "acesso",
-      "is_interactive": true
-    },
-    "aluno/acesso/Instalar.dc.html": {
-      "x": 4230,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "Depois · Instalar na tela de início",
-      "page": "acesso",
-      "is_interactive": true
-    },
-    "aluno/aula/Aula.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "1 · Detalhe da aula",
-      "page": "aula",
-      "is_interactive": true
-    },
-    "aluno/aula/Fila.dc.html": {
-      "x": 470,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "2 · Lotada: fila e promoção automática",
-      "page": "aula",
-      "is_interactive": true
-    },
-    "aluno/aula/Limite.dc.html": {
-      "x": 940,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "3 · Limite do plano: avulsa ou upgrade",
-      "page": "aula",
-      "is_interactive": true
-    },
-    "aluno/aula/Lembrete.dc.html": {
-      "x": 1410,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "4 · Confirmação obrigatória na véspera",
-      "page": "aula",
-      "is_interactive": true
-    },
-    "aluno/treino/Resultado.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "1 · Registrar resultado do WOD",
-      "page": "treino",
-      "is_interactive": true
-    },
-    "aluno/treino/Recordes.dc.html": {
-      "x": 470,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "2 · Recordes pessoais",
-      "page": "treino",
-      "is_interactive": true
-    },
-    "aluno/treino/Ficha.dc.html": {
-      "x": 940,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "3 · Ficha em execução (Maré, claro)",
-      "page": "treino",
-      "is_interactive": true
-    },
-    "aluno/treino/Conquista.dc.html": {
-      "x": 1410,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "4 · Conquista desbloqueada",
-      "page": "treino",
-      "is_interactive": true
-    },
-    "aluno/avisos/Central.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "1 · Central de avisos",
-      "page": "avisos",
-      "is_interactive": true
-    },
-    "aluno/avisos/Modal.dc.html": {
-      "x": 470,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "2 · Aviso em modal: li e entendi",
-      "page": "avisos",
-      "is_interactive": true
-    },
-    "aluno/avisos/Eventos.dc.html": {
-      "x": 940,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "3 · Eventos",
-      "page": "avisos",
-      "is_interactive": true
-    },
-    "aluno/avisos/Evento.dc.html": {
-      "x": 1410,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "4 · Inscrição paga em evento",
-      "page": "avisos",
-      "is_interactive": true
-    },
-    "aluno/conta/Conta.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "1 · Conta",
-      "page": "conta",
-      "is_interactive": true
-    },
-    "aluno/conta/Upgrade.dc.html": {
-      "x": 470,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "2 · Subir de plano (proporcional)",
-      "page": "conta",
-      "is_interactive": true
-    },
-    "aluno/conta/Cancelar.dc.html": {
-      "x": 940,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "3 · Cancelar recorrência",
-      "page": "conta",
-      "is_interactive": true
-    },
-    "aluno/conta/Preferencias.dc.html": {
-      "x": 1410,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "4 · Notificações",
-      "page": "conta",
-      "is_interactive": true
-    },
-    "aluno/conta/Trocar.dc.html": {
-      "x": 1880,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "5 · Trocar de perfil",
-      "page": "conta",
-      "is_interactive": true
-    },
-    "aluno/conta/Estados.dc.html": {
-      "x": 2350,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "6 · Sem internet, dia vazio, sem permissão",
-      "page": "conta",
-      "is_interactive": true
-    },
-    "professor/Lista.dc.html": {
-      "x": 1410,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "4 · Lista da aula e encaixe (modo padrão)",
-      "page": "professor",
-      "is_interactive": true
-    },
-    "professor/Alunos.dc.html": {
-      "x": 1880,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "5 · Alunos",
-      "page": "professor",
-      "is_interactive": true
-    },
-    "professor/Aluno.dc.html": {
-      "x": 2350,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "6 · Perfil do aluno",
-      "page": "professor",
-      "is_interactive": true
-    },
-    "professor/Ficha.dc.html": {
-      "x": 2820,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "7 · Editor de ficha (Maré, claro)",
-      "page": "professor",
-      "is_interactive": true
-    },
-    "professor/Extra.dc.html": {
-      "x": 3290,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "8 · Agenda e aula extra",
-      "page": "professor",
-      "is_interactive": true
-    },
-    "recepcao/Hoje.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "1 · Hoje no balcão",
-      "page": "recepcao",
-      "is_interactive": true
-    },
-    "recepcao/Cadastro.dc.html": {
-      "x": 470,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "2 · Cadastro rápido e convite",
-      "page": "recepcao",
-      "is_interactive": true
-    },
-    "recepcao/Baixa.dc.html": {
-      "x": 940,
-      "y": 0,
-      "w": 390,
-      "h": 844,
-      "title": "3 · Baixa manual de pagamento",
-      "page": "recepcao",
-      "is_interactive": true
-    },
-    "desktop/Alunos.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1440,
-      "h": 1000,
-      "title": "1 · Alunos",
-      "page": "gestao",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "desktop/Financeiro.dc.html": {
-      "x": 1520,
-      "y": 0,
-      "w": 1440,
-      "h": 1400,
-      "title": "2 · Financeiro e Mercado Pago",
-      "page": "gestao",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "desktop/Planos.dc.html": {
-      "x": 3040,
-      "y": 0,
-      "w": 1440,
-      "h": 1100,
-      "title": "3 · Planos e períodos",
-      "page": "gestao",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "desktop/Agenda.dc.html": {
-      "x": 4560,
-      "y": 0,
-      "w": 1440,
-      "h": 1100,
-      "title": "4 · Grade semanal e exceções",
-      "page": "gestao",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "desktop/Eventos.dc.html": {
-      "x": 6080,
-      "y": 0,
-      "w": 1440,
-      "h": 1100,
-      "title": "5 · Eventos e inscrições",
-      "page": "gestao",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "desktop/Avisos.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1440,
-      "h": 900,
-      "title": "1 · Avisos e métricas de leitura",
-      "page": "config",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "desktop/Equipe.dc.html": {
-      "x": 1520,
-      "y": 0,
-      "w": 1440,
-      "h": 1000,
-      "title": "2 · Equipe e permissões",
-      "page": "config",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "desktop/Regras.dc.html": {
-      "x": 3040,
-      "y": 0,
-      "w": 1440,
-      "h": 1200,
-      "title": "3 · Regras da academia",
-      "page": "config",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "desktop/Formulario.dc.html": {
-      "x": 4560,
-      "y": 0,
-      "w": 1440,
-      "h": 1000,
-      "title": "4 · Formulário de cadastro",
-      "page": "config",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "desktop/Unidades.dc.html": {
-      "x": 6080,
-      "y": 0,
-      "w": 1440,
-      "h": 1000,
-      "title": "5 · Unidades da rede",
-      "page": "config",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "admin/Academias.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1440,
-      "h": 1000,
-      "title": "1 · Academias da plataforma",
-      "page": "admin",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "admin/Nova.dc.html": {
-      "x": 1520,
-      "y": 0,
-      "w": 1440,
-      "h": 900,
-      "title": "2 · Nova academia",
-      "page": "admin",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "admin/Cobranca.dc.html": {
-      "x": 3040,
-      "y": 0,
-      "w": 1440,
-      "h": 1100,
-      "title": "3 · Cobrança SaaS",
-      "page": "admin",
-      "expand": "fill",
-      "is_interactive": true
-    },
-    "admin/Saude.dc.html": {
-      "x": 4560,
-      "y": 0,
-      "w": 1440,
-      "h": 1000,
-      "title": "4 · Suporte e saúde",
-      "page": "admin",
-      "expand": "fill",
-      "is_interactive": true
+      "y": 0
     },
     "Prototipo.dc.html": {
-      "x": 0,
-      "y": 0,
-      "w": 1440,
-      "h": 2000,
-      "title": "Central do protótipo: perfis, fluxos e marca",
-      "page": "prototipo",
       "expand": "fill",
+      "h": 2000,
+      "is_interactive": true,
+      "page": "prototipo",
+      "title": "Central do protótipo: perfis, fluxos e marca",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "admin/Academias.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "1 · Academias da plataforma",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "admin/Cobranca.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "3 · Cobrança SaaS",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "admin/Nova.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "2 · Nova academia",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "admin/Saude.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "admin",
+      "title": "4 · Suporte e saúde",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "aluno/Agenda.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "aluno",
+      "title": "4 · Agenda da semana",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "aluno/Checkin.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "aluno",
+      "title": "5 · Check-in feito",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "aluno/Encontre.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "aluno",
+      "title": "1 · Encontre seu box (só no domínio principal)",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "aluno/Evolucao.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "aluno",
+      "title": "7 · Evolução e gamificação",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "aluno/Home.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "aluno",
+      "title": "3 · Início (Usina Box, escuro)",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "aluno/HomeMare.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "aluno",
+      "title": "3b · Início (Academia Maré, claro)",
+      "w": 390,
+      "x": 940,
+      "y": 964
+    },
+    "aluno/Meta.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "aluno",
+      "title": "2 · Cadastro: meta semanal",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "aluno/Plano.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "aluno",
+      "title": "8 · Meu plano: atraso e Pix",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "aluno/Treino.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "aluno",
+      "title": "6 · Treino do dia (WOD)",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "aluno/acesso/Abertura.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "acesso",
+      "title": "B · Abertura com a marca da academia",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "aluno/acesso/Conta.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "acesso",
+      "title": "1–2 · Criar conta e confirmar celular",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "aluno/acesso/Convite.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "acesso",
+      "title": "A · Convite do box (dados prontos)",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "aluno/acesso/Dados.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "acesso",
+      "title": "3 · Dados e perguntas da academia",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "aluno/acesso/Entrar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "acesso",
+      "title": "C · Entrar com código",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "aluno/acesso/Instalar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "acesso",
+      "title": "Depois · Instalar na tela de início",
+      "w": 390,
+      "x": 4230,
+      "y": 0
+    },
+    "aluno/acesso/Notificacoes.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "acesso",
+      "title": "Depois · Ativar avisos",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    },
+    "aluno/acesso/Pagamento.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "acesso",
+      "title": "7 · Pagamento (cartão ou Pix)",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "aluno/acesso/Planos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "acesso",
+      "title": "6 · Escolher plano e período",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "aluno/acesso/Saude.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "acesso",
+      "title": "5 · Saúde e termos",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "aluno/aula/Aula.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "aula",
+      "title": "1 · Detalhe da aula",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "aluno/aula/Fila.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "aula",
+      "title": "2 · Lotada: fila e promoção automática",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "aluno/aula/Lembrete.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "aula",
+      "title": "4 · Confirmação obrigatória na véspera",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "aluno/aula/Limite.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "aula",
+      "title": "3 · Limite do plano: avulsa ou upgrade",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "aluno/avisos/Central.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avisos",
+      "title": "1 · Central de avisos",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "aluno/avisos/Evento.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avisos",
+      "title": "4 · Inscrição paga em evento",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "aluno/avisos/Eventos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avisos",
+      "title": "3 · Eventos",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "aluno/avisos/Modal.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "avisos",
+      "title": "2 · Aviso em modal: li e entendi",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "aluno/conta/Cancelar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "conta",
+      "title": "3 · Cancelar recorrência",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "aluno/conta/Conta.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "conta",
+      "title": "1 · Conta",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "aluno/conta/Estados.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "conta",
+      "title": "6 · Sem internet, dia vazio, sem permissão",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "aluno/conta/Preferencias.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "conta",
+      "title": "4 · Notificações",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "aluno/conta/Trocar.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "conta",
+      "title": "5 · Trocar de perfil",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "aluno/conta/Upgrade.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "conta",
+      "title": "2 · Subir de plano (proporcional)",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "aluno/treino/Conquista.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "treino",
+      "title": "4 · Conquista desbloqueada",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "aluno/treino/Ficha.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "treino",
+      "title": "3 · Ficha em execução (Maré, claro)",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "aluno/treino/Recordes.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "treino",
+      "title": "2 · Recordes pessoais",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "aluno/treino/Resultado.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "treino",
+      "title": "1 · Registrar resultado do WOD",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "componentes/Biblioteca.dc.html": {
+      "h": 1900,
+      "page": "componentes",
+      "title": "Biblioteca de componentes · escuro e claro",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "desktop/Agenda.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "page": "gestao",
+      "title": "4 · Grade semanal e exceções",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "desktop/Alunos.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "gestao",
+      "title": "1 · Alunos",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "desktop/Avisos.dc.html": {
+      "expand": "fill",
+      "h": 900,
+      "is_interactive": true,
+      "page": "config",
+      "title": "1 · Avisos e métricas de leitura",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "desktop/Equipe.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "config",
+      "title": "2 · Equipe e permissões",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "desktop/Eventos.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "page": "gestao",
+      "title": "5 · Eventos e inscrições",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "desktop/Financeiro.dc.html": {
+      "expand": "fill",
+      "h": 1400,
+      "is_interactive": true,
+      "page": "gestao",
+      "title": "2 · Financeiro e Mercado Pago",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "desktop/Formulario.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "config",
+      "title": "4 · Formulário de cadastro",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "desktop/Marca.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "desktop",
+      "title": "2 · Editor de marca com pré-visualização",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "desktop/Painel.dc.html": {
+      "expand": "fill",
+      "h": 1260,
+      "is_interactive": true,
+      "page": "desktop",
+      "title": "1 · Painel gerencial",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "desktop/Planos.dc.html": {
+      "expand": "fill",
+      "h": 1100,
+      "is_interactive": true,
+      "page": "gestao",
+      "title": "3 · Planos e períodos",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "desktop/Regras.dc.html": {
+      "expand": "fill",
+      "h": 1200,
+      "is_interactive": true,
+      "page": "config",
+      "title": "3 · Regras da academia",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "desktop/Unidades.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "page": "config",
+      "title": "5 · Unidades da rede",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "dono/Aviso.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "dono",
+      "title": "2 · Novo aviso com formatos combinados",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "dono/Painel.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "dono",
+      "title": "1 · Painel no celular",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "mapa/Fluxos.dc.html": {
+      "h": 1500,
+      "is_interactive": true,
+      "page": "mapa",
+      "title": "Mapa de fluxos por perfil",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "professor/Aluno.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "professor",
+      "title": "6 · Perfil do aluno",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "professor/Alunos.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "professor",
+      "title": "5 · Alunos",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "professor/Chamada.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "professor",
+      "title": "2 · Chamada (modo confirmação)",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "professor/Extra.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "professor",
+      "title": "8 · Agenda e aula extra",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "professor/Ficha.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "professor",
+      "title": "7 · Editor de ficha (Maré, claro)",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "professor/Hoje.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "professor",
+      "title": "1 · Hoje do professor",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "professor/Lista.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "professor",
+      "title": "4 · Lista da aula e encaixe (modo padrão)",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "professor/Wod.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "professor",
+      "title": "3 · Montar e agendar WOD",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "recepcao/Baixa.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "recepcao",
+      "title": "3 · Baixa manual de pagamento",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "recepcao/Cadastro.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "recepcao",
+      "title": "2 · Cadastro rápido e convite",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "recepcao/Hoje.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "page": "recepcao",
+      "title": "1 · Hoje no balcão",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "aluno/acesso/BoasVindas.dc.html": {
+      "x": 0,
+      "y": 2100,
+      "w": 390,
+      "h": 844,
+      "page": "acesso",
+      "title": "D · Primeira entrada: apelido e tema",
       "is_interactive": true
+    },
+    "aluno/acesso/AberturaConfiguravel.dc.html": {
+      "x": 470,
+      "y": 2100,
+      "w": 390,
+      "h": 844,
+      "page": "acesso",
+      "title": "B2 · Abertura configurável pelo box"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-09T18:20:00Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/SqkmHastpoMNWTLLyP2m4j",
+      "copiedAt": "2026-12-09T20:09:00Z",
+      "namespace": "burpaygym",
+      "title": "Burpay Gym",
+      "version": "1796846824-2dfb"
+    }
+  ],
+  "launch": {
+    "page": "prototipo",
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t-desktop",
+    "t-dono",
+    "n-prof",
+    "t-professor",
+    "n-mare",
+    "n-fluxo-aluno",
+    "t-aluno",
+    "t-sistema",
+    "n-comp",
+    "n-mapa",
+    "t-acesso",
+    "n-acesso",
+    "n-pag",
+    "t-aula",
+    "n-aula",
+    "t-treino",
+    "n-treino",
+    "t-avisos",
+    "n-avisos",
+    "t-conta",
+    "n-conta",
+    "n-prof2",
+    "t-recepcao",
+    "n-recepcao",
+    "t-gestao",
+    "t-config",
+    "n-config",
+    "t-admin",
+    "n-admin",
+    "n-proto",
+    "t-primeira",
+    "n-primeira"
+  ],
+  "notes": {
+    "n-acesso": {
+      "fill": "gray",
+      "page": "acesso",
+      "text": "Dois caminhos: pelo link que o box manda (abre direto na Abertura, no subdomínio ou no caminho do box) ou pelo convite da recepção, que já traz nome, plano e primeira aula. A conta é da academia: o mesmo e-mail pode ter outra conta em outro box. Encontre seu box só aparece para quem abre o domínio principal sem o link. O passo 4, meta semanal, fica na página App do aluno. Os campos da caixa PERGUNTAS DA USINA vêm do formulário que o dono monta.",
+      "w": 440,
+      "x": 0,
+      "y": 964
+    },
+    "n-admin": {
+      "fill": "orange",
+      "page": "admin",
+      "text": "Só com a marca da plataforma (grafite, giz e cobalto). Preços das faixas e meio de cobrança das academias seguem em aberto no PRD: por isso os valores aparecem entre colchetes.",
+      "w": 460,
+      "x": 0,
+      "y": 1220
+    },
+    "n-aula": {
+      "fill": "gray",
+      "page": "aula",
+      "text": "Fila: quem entra pela fila já fica com check-in feito e recebe aviso. A promoção para 10 min antes da aula. Limite do plano: a semana reabre na segunda; aula avulsa não conta no limite. Confirmação obrigatória: só nos horários que o dono marcar, com prazo configurável.",
+      "w": 440,
+      "x": 0,
+      "y": 964
+    },
+    "n-avisos": {
+      "fill": "gray",
+      "page": "avisos",
+      "text": "Um aviso pode sair em vários formatos ao mesmo tempo: push, banner na home, card no feed e modal. Todo aviso fica na central, com a cor da categoria. Só o modal pode pedir confirmação de leitura; o dono vê quem já confirmou nas métricas do aviso.",
+      "w": 440,
+      "x": 0,
+      "y": 964
+    },
+    "n-comp": {
+      "fill": "gray",
+      "page": "componentes",
+      "text": "As telas do protótipo leem a marca escolhida na Central do protótipo (primeira página). Esta biblioteca mostra lado a lado as duas academias de exemplo e não muda com a marca.",
+      "w": 420,
+      "x": 1520,
+      "y": 0
+    },
+    "n-config": {
+      "fill": "gray",
+      "page": "config",
+      "text": "Tudo aqui vale na hora, sem aprovação. O dono libera permissões por perfil (Professor, Recepção, Gerente) e abre exceções por pessoa. As regras alimentam as telas do aluno: prazos de check-in, bloqueio por atraso, fila, confirmação na véspera e meta mínima.",
+      "w": 460,
+      "x": 0,
+      "y": 1320
+    },
+    "n-conta": {
+      "fill": "orange",
+      "page": "conta",
+      "text": "Subir de plano: vale na hora e cobra só a diferença dos dias que faltam no ciclo (R$ 40 × 27/31 = R$ 34,84). Descer: só na renovação. Cancelar: para a recorrência, sem reembolso, e o aluno treina até o fim do período pago. Os mesmos valores aparecem na tela de limite do plano.",
+      "w": 460,
+      "x": 0,
+      "y": 964
+    },
+    "n-fluxo-aluno": {
+      "fill": "gray",
+      "page": "aluno",
+      "text": "Fluxo clicável (Play): código do box, abertura, cadastro, início, agenda, check-in, treino, evolução e plano. Na agenda, o aluno escolhe o dia na faixa de cima (chama = treinou, check = check-in feito, halter = tem aula), toca no card e confirma na folha. Quem vai na aula e quando o check-in abre seguem as regras da academia, editáveis no painel Regras do protótipo.",
+      "w": 420,
+      "x": 0,
+      "y": 964
+    },
+    "n-mapa": {
+      "fill": "gray",
+      "page": "mapa",
+      "text": "As 66 telas estão prontas. Toque numa tela para abrir o fluxo dela no Play; as setas mostram a ordem.",
+      "w": 420,
+      "x": 1520,
+      "y": 0
+    },
+    "n-mare": {
+      "fill": "orange",
+      "page": "aluno",
+      "text": "Mesma tela, outra academia. Só os tokens mudam: primária laranja, tema claro e cantos arredondados. Como a Maré é academia (não box), a home mostra a ficha do aluno no lugar do WOD, e o plano 3x por semana aparece como aulas restantes.",
+      "w": 420,
+      "x": 1410,
+      "y": 964
+    },
+    "n-pag": {
+      "fill": "orange",
+      "page": "acesso",
+      "text": "Plano mensal: cartão recorrente ou Pix a cada mês. Trimestral, semestral e anual: à vista ou parcelado no cartão, ou Pix à vista. Sem boleto. O dinheiro cai direto na conta Mercado Pago da academia.",
+      "w": 420,
+      "x": 3290,
+      "y": 964
+    },
+    "n-prof": {
+      "fill": "gray",
+      "page": "professor",
+      "text": "A chamada só aparece quando o dono escolhe o modo de presença com confirmação do professor. No modo padrão, o check-in do aluno já conta como presença e esta tela vira só a lista da aula, com encaixe.",
+      "w": 420,
+      "x": 0,
+      "y": 964
+    },
+    "n-prof2": {
+      "fill": "gray",
+      "page": "professor",
+      "text": "O que o professor vê depende das permissões que o dono der ao perfil Professor ou à pessoa. Aqui o financeiro está fechado: a lista de alunos mostra só a situação (em dia, em atraso), sem valores. Saúde e notas da equipe aparecem só para equipe.",
+      "w": 440,
+      "x": 1410,
+      "y": 964
+    },
+    "n-proto": {
+      "fill": "blue",
+      "page": "prototipo",
+      "text": "Comece por aqui. Os botões trocam o perfil (aluno, professor, recepção, dono no celular, dono no desktop, super-admin) e mostram os fluxos dele em ordem. Toque numa tela para abrir no Play. No painel MARCA NO PROTÓTIPO você troca nome, sigla, unidade, cidade, frase, cores, tema e cantos; ao aplicar, as 61 telas de aluno, professor, recepção e dono mudam juntas.",
+      "w": 440,
+      "x": 1520,
+      "y": 0
+    },
+    "n-recepcao": {
+      "fill": "gray",
+      "page": "recepcao",
+      "text": "Cadastro no balcão vira convite: o aluno recebe o link e termina pelo celular (é o caminho A da página de acesso). Baixa manual libera o check-in na hora e fica no histórico com o nome de quem registrou.",
+      "w": 440,
+      "x": 0,
+      "y": 964
+    },
+    "n-treino": {
+      "fill": "gray",
+      "page": "treino",
+      "text": "Box registra o WOD e compara com a turma do mesmo horário. Academia usa a ficha (exemplo da Maré, tema claro e cantos arredondados). Conquistas têm quatro níveis nas cores das anilhas: verde, amarela, azul e vermelha. Aulas: 10, 50, 100, 250. Semanas seguidas na meta: 4, 8, 12, 26. Troque o nível da conquista em Tweaks.",
+      "w": 440,
+      "x": 0,
+      "y": 964
+    },
+    "t-acesso": {
+      "kind": "title1",
+      "maxW": 4620,
+      "page": "acesso",
+      "text": "Aluno · do convite ou do código do box até o primeiro check-in",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t-admin": {
+      "kind": "title1",
+      "maxW": 5960,
+      "page": "admin",
+      "text": "Super-admin · a plataforma Burpay Gym",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t-aluno": {
+      "kind": "title1",
+      "maxW": 3680,
+      "page": "aluno",
+      "text": "Aluno · do código do box ao check-in e ao pagamento",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t-aula": {
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "aula",
+      "text": "Aluno · quando a aula não é só tocar em check-in",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t-avisos": {
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "avisos",
+      "text": "Aluno · avisos, confirmação de leitura e eventos pagos",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t-config": {
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "config",
+      "text": "Dono no desktop · avisos, equipe, regras, cadastro e unidades",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t-conta": {
+      "kind": "title1",
+      "maxW": 2740,
+      "page": "conta",
+      "text": "Aluno · conta, troca de plano, cancelamento e estados",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t-desktop": {
+      "kind": "title1",
+      "maxW": 2960,
+      "page": "desktop",
+      "text": "Dono no desktop · painel gerencial e editor de marca",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t-dono": {
+      "kind": "title1",
+      "maxW": 860,
+      "page": "dono",
+      "text": "Dono no celular · painel do dia e avisos",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t-gestao": {
+      "kind": "title1",
+      "maxW": 7520,
+      "page": "gestao",
+      "text": "Dono no desktop · alunos, dinheiro, planos, agenda e eventos",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t-professor": {
+      "kind": "title1",
+      "maxW": 3680,
+      "page": "professor",
+      "text": "Professor · aulas do dia, chamada e treino",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t-recepcao": {
+      "kind": "title1",
+      "maxW": 1330,
+      "page": "recepcao",
+      "text": "Recepção · balcão, convite e baixa manual",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t-sistema": {
+      "kind": "title1",
+      "maxW": 1440,
+      "page": "sistema",
+      "text": "Burpay Gym · sistema visual e tokens",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t-treino": {
+      "kind": "title1",
+      "maxW": 1800,
+      "page": "treino",
+      "text": "Aluno · resultado, recordes, ficha e conquistas",
+      "w": 240,
+      "x": 0,
+      "y": -320
+    },
+    "t-primeira": {
+      "x": 0,
+      "y": 1780,
+      "text": "Aluno · primeira entrada e abertura do box",
+      "kind": "title1",
+      "maxW": 1400,
+      "page": "acesso"
+    },
+    "n-primeira": {
+      "x": 940,
+      "y": 2100,
+      "w": 440,
+      "fill": "blue",
+      "page": "acesso",
+      "text": "Já no app (ADR 0022). Na primeira entrada, a abertura vira as boas-vindas: o aluno escolhe como quer ser chamado e o tema. O tema começa no da academia e vale só para aquele aparelho; dá para trocar depois em Conta.\n\nNo painel Marca, o dono escolhe o fundo da abertura (cor da marca, outra cor ou gradiente simples), a logo (símbolo ou imagem própria), a animação (chama, anilhas, pulso, cronômetro, kettlebell ou nenhuma), o nome embaixo e a velocidade. Fundo com pouco contraste não publica.\n\nMovimento leve no app: transição entre abas, cards entrando em sequência, onda no check-in e grade da evolução acendendo. Com \"reduzir movimento\", tudo fica parado."
     }
   },
   "order": [
@@ -796,257 +1058,79 @@
     "admin/Academias.dc.html",
     "admin/Nova.dc.html",
     "admin/Cobranca.dc.html",
-    "admin/Saude.dc.html"
+    "admin/Saude.dc.html",
+    "aluno/acesso/BoasVindas.dc.html",
+    "aluno/acesso/AberturaConfiguravel.dc.html"
   ],
-  "notes": {
-    "t-desktop": {
-      "x": 0,
-      "y": -320,
-      "text": "Dono no desktop · painel gerencial e editor de marca",
-      "kind": "title1",
-      "maxW": 2960,
-      "page": "desktop"
-    },
-    "t-dono": {
-      "x": 0,
-      "y": -320,
-      "text": "Dono no celular · painel do dia e avisos",
-      "kind": "title1",
-      "maxW": 860,
-      "page": "dono"
-    },
-    "n-prof": {
-      "x": 0,
-      "y": 964,
-      "w": 420,
-      "text": "A chamada só aparece quando o dono escolhe o modo de presença com confirmação do professor. No modo padrão, o check-in do aluno já conta como presença e esta tela vira só a lista da aula, com encaixe.",
-      "fill": "gray",
-      "page": "professor"
-    },
-    "t-professor": {
-      "x": 0,
-      "y": -320,
-      "text": "Professor · aulas do dia, chamada e treino",
-      "kind": "title1",
-      "maxW": 3680,
-      "page": "professor"
-    },
-    "n-mare": {
-      "x": 1410,
-      "y": 964,
-      "w": 420,
-      "text": "Mesma tela, outra academia. Só os tokens mudam: primária laranja, tema claro e cantos arredondados. Como a Maré é academia (não box), a home mostra a ficha do aluno no lugar do WOD, e o plano 3x por semana aparece como aulas restantes.",
-      "fill": "orange",
-      "page": "aluno"
-    },
-    "n-fluxo-aluno": {
-      "x": 0,
-      "y": 964,
-      "w": 420,
-      "text": "Fluxo clicável (Play): código do box, abertura, cadastro, início, agenda, check-in, treino, evolução e plano. Na agenda, o aluno escolhe o dia na faixa de cima (chama = treinou, check = check-in feito, halter = tem aula), toca no card e confirma na folha. Quem vai na aula e quando o check-in abre seguem as regras da academia, editáveis no painel Regras do protótipo.",
-      "fill": "gray",
-      "page": "aluno"
-    },
-    "t-aluno": {
-      "x": 0,
-      "y": -320,
-      "text": "Aluno · do código do box ao check-in e ao pagamento",
-      "kind": "title1",
-      "maxW": 3680,
-      "page": "aluno"
-    },
-    "t-sistema": {
-      "x": 0,
-      "y": -320,
-      "text": "Burpay Gym · sistema visual e tokens",
-      "kind": "title1",
-      "maxW": 1440,
-      "page": "sistema"
-    },
-    "n-comp": {
-      "x": 1520,
-      "y": 0,
-      "w": 420,
-      "text": "As telas do protótipo leem a marca escolhida na Central do protótipo (primeira página). Esta biblioteca mostra lado a lado as duas academias de exemplo e não muda com a marca.",
-      "fill": "gray",
-      "page": "componentes"
-    },
-    "n-mapa": {
-      "x": 1520,
-      "y": 0,
-      "w": 420,
-      "text": "As 66 telas estão prontas. Toque numa tela para abrir o fluxo dela no Play; as setas mostram a ordem.",
-      "fill": "gray",
-      "page": "mapa"
-    },
-    "t-acesso": {
-      "x": 0,
-      "y": -320,
-      "text": "Aluno · do convite ou do código do box até o primeiro check-in",
-      "kind": "title1",
-      "maxW": 4620,
-      "page": "acesso"
-    },
-    "n-acesso": {
-      "x": 0,
-      "y": 964,
-      "w": 440,
-      "text": "Dois caminhos: pelo link que o box manda (abre direto na Abertura, no subdomínio ou no caminho do box) ou pelo convite da recepção, que já traz nome, plano e primeira aula. A conta é da academia: o mesmo e-mail pode ter outra conta em outro box. Encontre seu box só aparece para quem abre o domínio principal sem o link. O passo 4, meta semanal, fica na página App do aluno. Os campos da caixa PERGUNTAS DA USINA vêm do formulário que o dono monta.",
-      "fill": "gray",
-      "page": "acesso"
-    },
-    "n-pag": {
-      "x": 3290,
-      "y": 964,
-      "w": 420,
-      "text": "Plano mensal: cartão recorrente ou Pix a cada mês. Trimestral, semestral e anual: à vista ou parcelado no cartão, ou Pix à vista. Sem boleto. O dinheiro cai direto na conta Mercado Pago da academia.",
-      "fill": "orange",
-      "page": "acesso"
-    },
-    "t-aula": {
-      "x": 0,
-      "y": -320,
-      "text": "Aluno · quando a aula não é só tocar em check-in",
-      "kind": "title1",
-      "maxW": 1800,
-      "page": "aula"
-    },
-    "n-aula": {
-      "x": 0,
-      "y": 964,
-      "w": 440,
-      "text": "Fila: quem entra pela fila já fica com check-in feito e recebe aviso. A promoção para 10 min antes da aula. Limite do plano: a semana reabre na segunda; aula avulsa não conta no limite. Confirmação obrigatória: só nos horários que o dono marcar, com prazo configurável.",
-      "fill": "gray",
-      "page": "aula"
-    },
-    "t-treino": {
-      "x": 0,
-      "y": -320,
-      "text": "Aluno · resultado, recordes, ficha e conquistas",
-      "kind": "title1",
-      "maxW": 1800,
-      "page": "treino"
-    },
-    "n-treino": {
-      "x": 0,
-      "y": 964,
-      "w": 440,
-      "text": "Box registra o WOD e compara com a turma do mesmo horário. Academia usa a ficha (exemplo da Maré, tema claro e cantos arredondados). Conquistas têm quatro níveis nas cores das anilhas: verde, amarela, azul e vermelha. Aulas: 10, 50, 100, 250. Semanas seguidas na meta: 4, 8, 12, 26. Troque o nível da conquista em Tweaks.",
-      "fill": "gray",
-      "page": "treino"
-    },
-    "t-avisos": {
-      "x": 0,
-      "y": -320,
-      "text": "Aluno · avisos, confirmação de leitura e eventos pagos",
-      "kind": "title1",
-      "maxW": 1800,
-      "page": "avisos"
-    },
-    "n-avisos": {
-      "x": 0,
-      "y": 964,
-      "w": 440,
-      "text": "Um aviso pode sair em vários formatos ao mesmo tempo: push, banner na home, card no feed e modal. Todo aviso fica na central, com a cor da categoria. Só o modal pode pedir confirmação de leitura; o dono vê quem já confirmou nas métricas do aviso.",
-      "fill": "gray",
-      "page": "avisos"
-    },
-    "t-conta": {
-      "x": 0,
-      "y": -320,
-      "text": "Aluno · conta, troca de plano, cancelamento e estados",
-      "kind": "title1",
-      "maxW": 2740,
-      "page": "conta"
-    },
-    "n-conta": {
-      "x": 0,
-      "y": 964,
-      "w": 460,
-      "text": "Subir de plano: vale na hora e cobra só a diferença dos dias que faltam no ciclo (R$ 40 × 27/31 = R$ 34,84). Descer: só na renovação. Cancelar: para a recorrência, sem reembolso, e o aluno treina até o fim do período pago. Os mesmos valores aparecem na tela de limite do plano.",
-      "fill": "orange",
-      "page": "conta"
-    },
-    "n-prof2": {
-      "x": 1410,
-      "y": 964,
-      "w": 440,
-      "text": "O que o professor vê depende das permissões que o dono der ao perfil Professor ou à pessoa. Aqui o financeiro está fechado: a lista de alunos mostra só a situação (em dia, em atraso), sem valores. Saúde e notas da equipe aparecem só para equipe.",
-      "fill": "gray",
-      "page": "professor"
-    },
-    "t-recepcao": {
-      "x": 0,
-      "y": -320,
-      "text": "Recepção · balcão, convite e baixa manual",
-      "kind": "title1",
-      "maxW": 1330,
-      "page": "recepcao"
-    },
-    "n-recepcao": {
-      "x": 0,
-      "y": 964,
-      "w": 440,
-      "text": "Cadastro no balcão vira convite: o aluno recebe o link e termina pelo celular (é o caminho A da página de acesso). Baixa manual libera o check-in na hora e fica no histórico com o nome de quem registrou.",
-      "fill": "gray",
-      "page": "recepcao"
-    },
-    "t-gestao": {
-      "x": 0,
-      "y": -320,
-      "text": "Dono no desktop · alunos, dinheiro, planos, agenda e eventos",
-      "kind": "title1",
-      "maxW": 7520,
-      "page": "gestao"
-    },
-    "t-config": {
-      "x": 0,
-      "y": -320,
-      "text": "Dono no desktop · avisos, equipe, regras, cadastro e unidades",
-      "kind": "title1",
-      "maxW": 7520,
-      "page": "config"
-    },
-    "n-config": {
-      "x": 0,
-      "y": 1320,
-      "w": 460,
-      "text": "Tudo aqui vale na hora, sem aprovação. O dono libera permissões por perfil (Professor, Recepção, Gerente) e abre exceções por pessoa. As regras alimentam as telas do aluno: prazos de check-in, bloqueio por atraso, fila, confirmação na véspera e meta mínima.",
-      "fill": "gray",
-      "page": "config"
-    },
-    "t-admin": {
-      "x": 0,
-      "y": -320,
-      "text": "Super-admin · a plataforma Burpay Gym",
-      "kind": "title1",
-      "maxW": 5960,
-      "page": "admin"
-    },
-    "n-admin": {
-      "x": 0,
-      "y": 1220,
-      "w": 460,
-      "text": "Só com a marca da plataforma (grafite, giz e cobalto). Preços das faixas e meio de cobrança das academias seguem em aberto no PRD: por isso os valores aparecem entre colchetes.",
-      "fill": "orange",
-      "page": "admin"
-    },
-    "n-proto": {
-      "x": 1520,
-      "y": 0,
-      "w": 440,
-      "text": "Comece por aqui. Os botões trocam o perfil (aluno, professor, recepção, dono no celular, dono no desktop, super-admin) e mostram os fluxos dele em ordem. Toque numa tela para abrir no Play. No painel MARCA NO PROTÓTIPO você troca nome, sigla, unidade, cidade, frase, cores, tema e cantos; ao aplicar, as 61 telas de aluno, professor, recepção e dono mudam juntas.",
-      "fill": "blue",
-      "page": "prototipo"
-    }
-  },
-  "designSystems": [
+  "pages": [
     {
-      "title": "Burpay Gym",
-      "namespace": "burpaygym",
-      "artifact": "https://claude.ai/artifact/SqkmHastpoMNWTLLyP2m4j",
-      "version": "1796846824-2dfb",
-      "copiedAt": "2026-12-09T20:09:00Z"
+      "id": "prototipo",
+      "name": "Comece aqui · Protótipo"
+    },
+    {
+      "id": "sistema",
+      "name": "Sistema visual"
+    },
+    {
+      "id": "componentes",
+      "name": "Componentes"
+    },
+    {
+      "id": "mapa",
+      "name": "Mapa de fluxos"
+    },
+    {
+      "id": "aluno",
+      "name": "App do aluno"
+    },
+    {
+      "id": "acesso",
+      "name": "Aluno · acesso e cadastro"
+    },
+    {
+      "id": "aula",
+      "name": "Aluno · exceções de aula"
+    },
+    {
+      "id": "treino",
+      "name": "Aluno · treino e evolução"
+    },
+    {
+      "id": "avisos",
+      "name": "Aluno · avisos e eventos"
+    },
+    {
+      "id": "conta",
+      "name": "Aluno · conta e plano"
+    },
+    {
+      "id": "professor",
+      "name": "App do professor"
+    },
+    {
+      "id": "recepcao",
+      "name": "App da recepção"
+    },
+    {
+      "id": "dono",
+      "name": "App do dono"
+    },
+    {
+      "id": "desktop",
+      "name": "Desktop do dono"
+    },
+    {
+      "id": "gestao",
+      "name": "Dono no desktop · gestão"
+    },
+    {
+      "id": "config",
+      "name": "Dono no desktop · configuração"
+    },
+    {
+      "id": "admin",
+      "name": "Super-admin"
     }
-  ]
+  ],
+  "title": "Burpay Gym — Fluxos e telas"
 }

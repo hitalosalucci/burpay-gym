@@ -4,7 +4,7 @@ Cópia dos artefatos de design feita em 10/12/2026, para o Claude Code ler sem i
 
 | Pasta | O que é | Original no Claude |
 |---|---|---|
-| `prototipo/` | Canvas "Burpay Gym — Fluxos e telas": 70 quadros em 17 páginas | https://claude.ai/artifact/9CKVBy4YgZdvSEzNoYAeY2 |
+| `prototipo/` | Canvas "Burpay Gym — Fluxos e telas": 72 quadros em 17 páginas | https://claude.ai/artifact/9CKVBy4YgZdvSEzNoYAeY2 |
 | `design-system/` | Design System Burpay Gym: tokens, guia e 23 componentes | https://claude.ai/artifact/SqkmHastpoMNWTLLyP2m4j |
 | `../produto/PRD.md` | PRD exportado do Claude Docs | https://claude.ai/artifact/T3qmSK7gehT4mxF75cnKGN |
 
@@ -95,6 +95,7 @@ Telas que **não** são produto: `Prototipo.dc.html` (hub de navegação), `Main
 |---|---|---|
 | A · Convite do box (dados prontos) | `prototipo/aluno/acesso/Convite.dc.html` | `/invite/[code]` |
 | B · Abertura com a marca da academia | `prototipo/aluno/acesso/Abertura.dc.html` | `/welcome` |
+| B2 · Abertura configurável pelo box | `prototipo/aluno/acesso/AberturaConfiguravel.dc.html` | `/welcome` e ao abrir o app (ADR 0022) |
 | C · Entrar com código | `prototipo/aluno/acesso/Entrar.dc.html` | `/sign-in` |
 | 1–2 · Criar conta e confirmar celular | `prototipo/aluno/acesso/Conta.dc.html` | `/sign-up/account` |
 | 3 · Dados e perguntas da academia | `prototipo/aluno/acesso/Dados.dc.html` | `/sign-up/details` |
@@ -103,6 +104,7 @@ Telas que **não** são produto: `Prototipo.dc.html` (hub de navegação), `Main
 | 7 · Pagamento (cartão ou Pix) | `prototipo/aluno/acesso/Pagamento.dc.html` | `/sign-up/payment` |
 | Depois · Ativar avisos | `prototipo/aluno/acesso/Notificacoes.dc.html` | `/sign-up/notifications` |
 | Depois · Instalar na tela de início | `prototipo/aluno/acesso/Instalar.dc.html` | `/install` |
+| D · Primeira entrada: apelido e tema | `prototipo/aluno/acesso/BoasVindas.dc.html` | sobre qualquer tela do aluno, na primeira entrada (ADR 0022) |
 
 ### Aluno · exceções de aula
 

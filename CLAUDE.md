@@ -8,7 +8,7 @@ SaaS white-label para boxes de CrossFit e academias. Cada academia tem endereço
 
 1. [`docs/frontend/ARQUITETURA.md`](docs/frontend/ARQUITETURA.md): pastas, caminho da requisição e dos dados, mapa de rotas por perfil e fases.
 2. [`docs/adr/README.md`](docs/adr/README.md): índice das decisões. **ADR aceito é regra.** Para mudar uma, use `/adr` em vez de contornar.
-3. [`docs/design/README.md`](docs/design/README.md): índice das 70 telas do protótipo, com a rota de cada uma, e como ler os arquivos `.dc.html`.
+3. [`docs/design/README.md`](docs/design/README.md): índice das 72 telas do protótipo, com a rota de cada uma, e como ler os arquivos `.dc.html`.
 4. [`docs/produto/PRD.md`](docs/produto/PRD.md): regras de negócio. Se divergir de um ADR, vale o ADR.
 5. [`docs/COMECAR.md`](docs/COMECAR.md): roteiro de sessões por fase.
 
