@@ -40,6 +40,7 @@ import {
   pessoaNaAula,
   textoDeVagas,
 } from '../agenda/apresentacao';
+import { AvisoObrigatorio } from '../avisos/obrigatorio';
 import { CascaDoAluno } from '../aluno/casca';
 
 function saudacao(agora: Date): string {
@@ -58,6 +59,7 @@ export function Inicio() {
   return (
     <CascaDoAluno aba="inicio">
       <Cabecalho />
+      <AvisoObrigatorio />
       <Destaque />
       <ProximaAula />
       <SuaSemana />
@@ -150,7 +152,9 @@ function Destaque() {
       categoria={d.categoria}
       titulo={d.titulo}
       contexto={d.quando}
-      render={<LinkAcademia href={d.categoria === 'evento' ? `/eventos/${d.id}` : '/avisos'} />}
+      render={
+        <LinkAcademia href={d.categoria === 'evento' ? `/eventos/${d.id}` : `/avisos/${d.id}`} />
+      }
     />
   );
 }
