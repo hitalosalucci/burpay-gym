@@ -157,6 +157,10 @@ flowchart LR
 
 Rotas internas de `app/[academia]`, em inglês ([ADR 0020](../adr/0020-rotas-em-ingles.md)); os endereços antigos, em português, redirecionam com 308. O endereço visível ganha o prefixo `/<slug>` no modo caminho. A coluna "Protótipo" aponta a tela do canvas do Claude Design.
 
+**Barra de abas.** No celular, a barra das áreas do aluno e da equipe fica no layout do grupo (`NavegacaoDoAluno`, `NavegacaoDaEquipe`), não dentro da tela. Ela continua parada entre as telas e, nas telas internas, destaca a aba de origem. Some só em fluxos focados (confirmar e limite da aula, ficha em execução, resultado, conquista, trocar e cancelar plano, chamada, cadastro no balcão) e, no toque, enquanto o teclado está aberto. Rota nova entra no mapa de `features/aluno/navegacao.ts` ou de `features/equipe/casca.tsx`, com teste. A gestão usa a própria casca (barra no celular, lateral a partir de `lg`).
+
+**Gestos.** Na agenda, deslizar o dedo para o lado troca de dia (`useDeslizeHorizontal` em `lib/gestos.ts`). A folha da aula fecha arrastando para baixo. No app instalado no iPhone, arrastar da borda esquerda volta (`GestoDeVoltar`), usando o botão marcado com `data-voltar`.
+
 ### Público (sem sessão)
 
 | Rota | Tela | Protótipo |
