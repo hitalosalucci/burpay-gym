@@ -11,7 +11,8 @@
   },
   "scripts": {
     "typecheck": "tsc",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "test:changed": "vitest run --changed --passWithNoTests"
   },
   "dependencies": {
     "@base-ui/react": "1.9.0",

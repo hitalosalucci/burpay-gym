@@ -31,6 +31,10 @@
       "dependsOn": ["^gerar"],
       "cache": false,
       "persistent": true
+    },
+    "test:changed": {
+      "dependsOn": ["^gerar", "gerar"],
+      "cache": false
     }
   }
 }

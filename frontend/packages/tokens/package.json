@@ -14,7 +14,8 @@
   "scripts": {
     "gerar": "tsx scripts/gerar.ts",
     "typecheck": "pnpm gerar && tsc",
-    "test": "pnpm gerar && vitest run"
+    "test": "pnpm gerar && vitest run",
+    "test:changed": "pnpm gerar && vitest run --changed --passWithNoTests"
   },
   "devDependencies": {
     "@types/node": "24.19.5",

@@ -9,10 +9,12 @@
     "start": "next start -H ::",
     "typecheck": "next typegen && tsc",
     "test": "vitest run --project unidade",
+    "test:changed": "vitest run --project unidade --changed --passWithNoTests",
     "storybook": "storybook dev -p 6006 --no-open",
     "storybook:build": "storybook build",
     "storybook:test": "vitest run --project storybook",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "e2e:smoke": "playwright test e2e/fundacao.spec.ts --project desktop-chromium"
   },
   "dependencies": {
     "@burpay/contracts": "workspace:*",
