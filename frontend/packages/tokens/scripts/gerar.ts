@@ -65,11 +65,14 @@ for (const lista of [
 
 // Tipografia: vai para dist/tema.css como bloco @theme do Tailwind (classes text-title-1, text-caption…).
 // As famílias vêm de next/font (--fonte-barlow, --fonte-barlow-condensed), com o fallback do DS.
-const estilosTipo: Record<string, EstiloTipo & { family: string }> = {};
-const temaTw: string[] = [
+// Ficam num @theme inline: a classe font-display resolve a variável do next/font no próprio
+// elemento, e não no :root (onde ela só existe se o <html> tiver as classes da fonte).
+const familiasTw = [
   `  --font-display: var(--fonte-barlow-condensed), ${json.type.families.display};`,
   `  --font-body: var(--fonte-barlow), ${json.type.families.text};`,
 ];
+const estilosTipo: Record<string, EstiloTipo & { family: string }> = {};
+const temaTw: string[] = [];
 for (const g of json.type.groups) {
   for (const s of g.styles) {
     estilosTipo[s.name] = { ...s, family: g.family };
@@ -129,6 +132,6 @@ writeFileSync(join(raiz, 'dist/tokens.css'), css);
 writeFileSync(join(raiz, 'dist/tokens.ts'), ts);
 writeFileSync(
   join(raiz, 'dist/tema.css'),
-  `/* Gerado por scripts/gerar.ts. Tipografia do Design System para o Tailwind. */\n@theme {\n${temaTw.join('\n')}\n}\n`,
+  `/* Gerado por scripts/gerar.ts. Tipografia do Design System para o Tailwind. */\n@theme inline {\n${familiasTw.join('\n')}\n}\n@theme {\n${temaTw.join('\n')}\n}\n`,
 );
 console.log('tokens: dist/tokens.css, dist/tema.css e dist/tokens.ts gerados');

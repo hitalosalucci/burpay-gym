@@ -66,6 +66,11 @@ describe('calcularMarca', () => {
       for (const tema of ['escuro', 'claro'] as const) {
         const m = calcularMarca({ corPrincipal: hex, tema, cantos: 'retos' });
         expect(m.contraste.accentInk, `${hex} ${tema}`).toBeGreaterThanOrEqual(CONTRASTE_MINIMO);
+        const inkSobreSoft = razaoContraste(
+          hexParaRgb(m.cores.accentInk)!,
+          hexParaRgb(m.cores.accentSoft)!,
+        );
+        expect(inkSobreSoft, `${hex} ${tema} sobre soft`).toBeGreaterThanOrEqual(CONTRASTE_MINIMO);
       }
     }
   });

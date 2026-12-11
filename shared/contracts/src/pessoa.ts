@@ -13,7 +13,9 @@ export const Perfil = z.union([PerfilAcademia, PerfilPlataforma]);
 export type Perfil = z.infer<typeof Perfil>;
 
 /** Cor de avatar da plataforma (avatar-1 a avatar-6). */
-export const CorAvatar = z.number().int().min(1).max(6);
+/** Um dos seis tons de avatar da plataforma (`avatar-1` a `avatar-6`). */
+export const CorAvatar = z.literal([1, 2, 3, 4, 5, 6]);
+export type CorAvatar = z.infer<typeof CorAvatar>;
 
 /** Conta de uma pessoa numa academia. E-mail e celular são únicos só dentro da academia (ADR 0004). */
 export const Usuario = z.object({

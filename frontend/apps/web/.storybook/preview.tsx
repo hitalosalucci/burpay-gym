@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import { useLayoutEffect, type CSSProperties, type ReactNode } from 'react';
 import type { Decorator, Preview } from '@storybook/nextjs-vite';
 import { academias } from '@burpay/mocks';
 import { calcularMarca, type Cantos, type EntradaMarca, type Tema } from '@burpay/tokens';
@@ -9,32 +9,85 @@ const MARCAS: Record<string, EntradaMarca> = Object.fromEntries(
   academias.map((a) => [a.endereco.slug, a.marca]),
 );
 
-/** Aplica calcularMarca no contêiner da história, igual ao root layout da academia (ADR 0009). */
-const comMarca: Decorator = (Story, ctx) => {
-  const g = ctx.globals as {
-    academia?: string;
-    tema?: Tema | '';
-    cantos?: Cantos | '';
-    cor?: string;
-  };
-  const base =
-    g.academia === 'personalizada'
-      ? MARCAS.usinabox!
-      : (MARCAS[g.academia ?? ''] ?? MARCAS.usinabox!);
-  const marca = calcularMarca({
-    ...base,
-    corPrincipal: g.academia === 'personalizada' && g.cor ? g.cor : base.corPrincipal,
-    tema: g.tema || base.tema,
-    cantos: g.cantos || base.cantos,
-  });
+interface Globais {
+  academia?: string;
+  tema?: Tema | '';
+  cantos?: Cantos | '';
+  cor?: string;
+}
+
+/** Leva a marca também ao <html>, como no app: folhas, modais e toasts abrem em portal no <body>. */
+function NoDocumento({ entrada }: { entrada: EntradaMarca }) {
+  useLayoutEffect(() => {
+    const marca = calcularMarca(entrada);
+    const html = document.documentElement;
+    html.dataset.theme = marca.tema;
+    if (marca.atributoCantos) html.dataset.corners = marca.atributoCantos;
+    else delete html.dataset.corners;
+    for (const [k, v] of Object.entries(marca.variaveis)) html.style.setProperty(k, v);
+    html.classList.add(barlow.variable, barlowCondensed.variable);
+    document.body.classList.add('font-body', 'text-text', 'bg-bg');
+  }, [entrada]);
+  return null;
+}
+
+function Moldura({ entrada, children }: { entrada: EntradaMarca; children: ReactNode }) {
+  const marca = calcularMarca(entrada);
   return (
     <div
       data-theme={marca.tema}
       data-corners={marca.atributoCantos}
       style={marca.variaveis as CSSProperties}
-      className={`${barlow.variable} ${barlowCondensed.variable} min-h-dvh bg-bg p-4 font-body text-text`}
+      className={`${barlow.variable} ${barlowCondensed.variable} bg-bg p-4 font-body text-text`}
     >
-      <Story />
+      {children}
+    </div>
+  );
+}
+
+/**
+ * Aplica calcularMarca no contêiner da história, igual ao root layout da academia (ADR 0009).
+ * Com `parameters.tresAcademias`, mostra a mesma história nas três academias de exemplo, lado a lado.
+ */
+const comMarca: Decorator = (Story, ctx) => {
+  if (ctx.parameters.tresAcademias) {
+    return (
+      <div className="grid min-h-dvh grid-cols-1 md:grid-cols-3">
+        {academias.map((a) => (
+          <section key={a.id} aria-label={a.marca.nome}>
+            <Moldura entrada={a.marca}>
+              <Story />
+            </Moldura>
+          </section>
+        ))}
+      </div>
+    );
+  }
+  const g = ctx.globals as Globais;
+  const base =
+    g.academia === 'personalizada'
+      ? MARCAS.usinabox!
+      : (MARCAS[g.academia ?? ''] ?? MARCAS.usinabox!);
+  return (
+    <div className="min-h-dvh bg-bg">
+      <NoDocumento
+        entrada={{
+          ...base,
+          corPrincipal: g.academia === 'personalizada' && g.cor ? g.cor : base.corPrincipal,
+          tema: g.tema || base.tema,
+          cantos: g.cantos || base.cantos,
+        }}
+      />
+      <Moldura
+        entrada={{
+          ...base,
+          corPrincipal: g.academia === 'personalizada' && g.cor ? g.cor : base.corPrincipal,
+          tema: g.tema || base.tema,
+          cantos: g.cantos || base.cantos,
+        }}
+      >
+        <Story />
+      </Moldura>
     </div>
   );
 };

@@ -6,7 +6,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./cn": "./src/cn.ts",
-    "./icones": "./src/icones/index.ts",
+    "./icones": "./src/icones/index.tsx",
     "./formatos": "./src/formatos/index.ts"
   },
   "scripts": {
@@ -17,8 +17,10 @@
     "@base-ui/react": "1.9.0",
     "@burpay/contracts": "workspace:*",
     "@burpay/tokens": "workspace:*",
+    "@date-fns/tz": "1.5.0",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
+    "date-fns": "4.4.0",
     "tailwind-merge": "3.7.3"
   },
   "peerDependencies": {
@@ -26,6 +28,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@storybook/nextjs-vite": "10.6.10",
     "@testing-library/jest-dom": "6.10.0",
     "@testing-library/react": "16.3.3",
     "@testing-library/user-event": "14.6.15",
@@ -35,6 +38,7 @@
     "happy-dom": "21.0.4",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "storybook": "10.6.10",
     "typescript": "5.9.3",
     "vite": "8.4.2",
     "vitest": "4.1.12"

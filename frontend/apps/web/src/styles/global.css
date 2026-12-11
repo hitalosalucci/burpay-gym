@@ -48,6 +48,9 @@
   --color-avatar-4: var(--avatar-4);
   --color-avatar-5: var(--avatar-5);
   --color-avatar-6: var(--avatar-6);
+  --color-on-avatar: var(--on-avatar);
+  --color-on-notice: var(--on-notice);
+  --color-scrim: var(--scrim);
   --color-platform-graphite: var(--platform-graphite);
   --color-platform-chalk: var(--platform-chalk);
   --color-platform-cobalt: var(--platform-cobalt);
@@ -60,6 +63,17 @@
 
   --ease-saida: var(--curva-saida);
   --ease-entrada: var(--curva-entrada);
+
+  /* Barra do "Desfazer" no toast: esvazia no tempo do toast (--duracao). */
+  --animate-contagem: contagem var(--duracao, 5s) linear forwards;
+  @keyframes contagem {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
+    }
+  }
 }
 
 @custom-variant tema-claro ([data-theme='claro'] &);
@@ -79,7 +93,7 @@
     min-height: 100dvh;
     background: var(--bg);
     color: var(--text);
-    font-family: var(--font-body);
+    @apply font-body;
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
     -webkit-font-smoothing: antialiased;

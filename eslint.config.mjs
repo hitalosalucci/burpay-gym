@@ -251,7 +251,12 @@ export default tseslint.config(
   },
   {
     files: ['**/*.test.{ts,tsx}', '**/*.stories.tsx'],
-    rules: { 'no-restricted-syntax': 'off' },
+    rules: {
+      'no-restricted-syntax': 'off',
+      // `render={<a href="…" />}` (Base UI) recebe o conteúdo do componente; o axe das histórias
+      // confere o link de verdade.
+      'jsx-a11y/anchor-has-content': 'off',
+    },
   },
   // Links internos da academia sempre com <LinkAcademia> (ADR 0004).
   {

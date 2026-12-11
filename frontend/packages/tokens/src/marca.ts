@@ -47,7 +47,8 @@ const PRINCIPAL_PADRAO = '#C8F03C';
  * Porta do burpayBrand() do protótipo:
  * - on-accent: preto ou branco, o que der mais contraste sobre a cor principal;
  * - accent-ink: cor principal misturada com branco (escuro) ou preto (claro) até 4,5:1 sobre a
- *   superfície e também sobre o fundo (bg), onde o texto na cor da academia aparece;
+ *   superfície, o fundo (bg) e o accent-soft: os três lugares onde o texto na cor da academia
+ *   aparece (o protótipo só conferia a superfície);
  * - accent-soft: cor principal a 14% (escuro) ou 10% (claro) sobre a superfície.
  */
 export function calcularMarca(entrada: EntradaMarca): Marca {
@@ -62,8 +63,11 @@ export function calcularMarca(entrada: EntradaMarca): Marca {
   const superficie = SUPERFICIE[tema];
   const fundo = FUNDO[tema];
   const escuro = tema === 'escuro';
+  // O fundo suave é a cor principal misturada na superfície (card com check-in feito).
+  const soft = misturar(superficie, accent, escuro ? 0.14 : 0.1);
+  // A tinta da marca é texto sobre a superfície, o fundo da tela e o fundo suave.
   const contrasteDoInk = (c: Rgb) =>
-    Math.min(razaoContraste(c, superficie), razaoContraste(c, fundo));
+    Math.min(razaoContraste(c, superficie), razaoContraste(c, fundo), razaoContraste(c, soft));
 
   let ink: Rgb = accent;
   for (let passo = 0; contrasteDoInk(ink) < CONTRASTE_MINIMO && passo < 20;) {
@@ -75,7 +79,6 @@ export function calcularMarca(entrada: EntradaMarca): Marca {
   const contrastePreto = razaoContraste(accent, preto);
   const contrasteBranco = razaoContraste(accent, BRANCO);
   const onAccent = contrastePreto >= contrasteBranco ? preto : BRANCO;
-  const soft = misturar(superficie, accent, escuro ? 0.14 : 0.1);
 
   const cores = {
     accent: rgbParaHex(accent),
