@@ -9,3 +9,8 @@ export * from './estado';
 export * from './semana';
 export * from './documentos';
 export * from './proxima';
+export * from './troca';
+export * from './resultado';
+export * from './conquistas';
+export * from './ranking';
+export * from './recordes';

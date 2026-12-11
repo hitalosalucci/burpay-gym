@@ -27,3 +27,34 @@ export const ResumoDeAvisos = z.object({
     .nullable(),
 });
 export type ResumoDeAvisos = z.infer<typeof ResumoDeAvisos>;
+
+export const PrioridadeDoAviso = z.enum(['normal', 'importante', 'urgente']);
+export type PrioridadeDoAviso = z.infer<typeof PrioridadeDoAviso>;
+
+/** Para onde o toque no aviso leva. */
+export const DestinoDoAviso = z.object({
+  tipo: z.enum(['aula', 'confirmar', 'agenda', 'evento', 'plano', 'treino']),
+  id: Id.nullable(),
+});
+export type DestinoDoAviso = z.infer<typeof DestinoDoAviso>;
+
+/** Aviso na central (PRD · Avisos e comunicação). */
+export const Aviso = z.object({
+  id: Id,
+  categoria: CategoriaAviso,
+  titulo: z.string().max(60),
+  /** Linha curta para a lista. */
+  resumo: z.string(),
+  /** Texto completo; **negrito** e parágrafos separados por linha em branco. */
+  texto: z.string().max(500),
+  publicadoEm: DataHoraISO,
+  prioridade: PrioridadeDoAviso,
+  /** Modal com "Li e entendi". */
+  pedeConfirmacao: z.boolean(),
+  /** Quadro "antes / novo" (mudança de horário). */
+  mudancas: z.array(z.object({ rotulo: z.string(), valor: z.string(), novo: z.boolean() })),
+  destino: DestinoDoAviso.nullable(),
+  lido: z.boolean(),
+  confirmadoEm: DataHoraISO.nullable(),
+});
+export type Aviso = z.infer<typeof Aviso>;

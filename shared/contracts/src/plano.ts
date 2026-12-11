@@ -70,6 +70,8 @@ export const Assinatura = z.object({
   /** Dias desde o vencimento não pago. */
   diasDeAtraso: z.number().int().min(0),
   emAbertoCentavos: Centavos,
+  /** Recorrência cancelada: o aluno treina até esta data (fim do período pago). */
+  acessoAte: DataISO.nullable().optional(),
 });
 export type Assinatura = z.infer<typeof Assinatura>;
 
@@ -81,3 +83,14 @@ export const MeuPlano = z.object({
   usadasNaSemana: z.number().int().min(0),
 });
 export type MeuPlano = z.infer<typeof MeuPlano>;
+
+/** Motivo do cancelamento (alimenta o painel de cancelamentos do dono). */
+export const MotivoDeCancelamento = z.enum([
+  'horarios',
+  'preco',
+  'mudanca',
+  'lesao',
+  'tempo',
+  'outro',
+]);
+export type MotivoDeCancelamento = z.infer<typeof MotivoDeCancelamento>;

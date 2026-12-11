@@ -11,6 +11,11 @@ export type StatusPagamento = z.infer<typeof StatusPagamento>;
 export const ReferenciaPagamento = z.discriminatedUnion('tipo', [
   z.object({ tipo: z.literal('assinatura'), planoId: Id, periodo: z.string() }),
   z.object({ tipo: z.literal('avulsa'), aulaId: Id }),
+  /** Mensalidade em aberto (atraso). */
+  z.object({ tipo: z.literal('mensalidade'), assinaturaId: Id }),
+  /** Subir de plano: a diferença proporcional dos dias que faltam no ciclo. */
+  z.object({ tipo: z.literal('troca'), planoId: Id }),
+  z.object({ tipo: z.literal('evento'), inscricaoId: Id }),
 ]);
 export type ReferenciaPagamento = z.infer<typeof ReferenciaPagamento>;
 

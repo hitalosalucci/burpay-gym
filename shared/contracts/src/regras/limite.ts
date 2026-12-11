@@ -8,22 +8,29 @@ export type Bloqueio =
 
 /**
  * O aluno pode fazer check-in pelo plano? (ADR 0012 · limite.ts)
- * - sem assinatura ativa: precisa escolher um plano;
+ * - sem assinatura ativa: precisa escolher um plano (a cancelada vale até `acessoAte`);
  * - atraso além do limite da academia: bloqueado até pagar;
  * - plano de X aulas por semana: as avulsas não contam.
  */
 export function podeFazerCheckin(entrada: {
-  assinatura: Pick<Assinatura, 'status' | 'diasDeAtraso' | 'emAbertoCentavos'> | null;
+  assinatura: Pick<Assinatura, 'status' | 'diasDeAtraso' | 'emAbertoCentavos' | 'acessoAte'> | null;
   limite: LimiteDoPlano | null;
   /** Check-ins da semana da aula que contam no limite. */
   usadasNaSemana: number;
   regras: Pick<RegrasAgenda, 'bloqueioAtrasoDias'>;
+  /** Dia da aula: recorrência cancelada ainda vale até o fim do período pago. */
+  diaDaAula?: string;
 }): { ok: true } | { ok: false; bloqueio: Bloqueio } {
-  const { assinatura, limite, usadasNaSemana, regras } = entrada;
+  const { assinatura, limite, usadasNaSemana, regras, diaDaAula } = entrada;
+  const canceladaComAcesso =
+    assinatura?.status === 'cancelada' &&
+    !!assinatura.acessoAte &&
+    !!diaDaAula &&
+    diaDaAula <= assinatura.acessoAte;
   if (
     !assinatura ||
     !limite ||
-    ['cancelada', 'encerrada', 'pendente'].includes(assinatura.status)
+    (['cancelada', 'encerrada', 'pendente'].includes(assinatura.status) && !canceladaComAcesso)
   ) {
     return { ok: false, bloqueio: { motivo: 'sem_plano' } };
   }

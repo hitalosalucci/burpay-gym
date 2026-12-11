@@ -13,3 +13,6 @@ export * from './pagamento';
 export * from './cadastro';
 export * from './treino';
 export * from './frequencia';
+export * from './evolucao';
+export * from './evento';
+export * from './preferencias';
