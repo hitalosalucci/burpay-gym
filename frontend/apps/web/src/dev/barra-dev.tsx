@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useRef, useState, useSyncExternalStore, type PointerEvent } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { clear as limparIndexedDb } from 'idb-keyval';
 import { areaInicial, type Perfil } from '@burpay/contracts';
@@ -51,12 +51,23 @@ const ROTULO_FALHA: Record<keyof Falhas, string> = {
   lento: 'Servidor lento',
 };
 
+const CHAVE_DA_ALCA = 'burpay:dev:alca';
+/** Arrastar a alça para dentro mais do que isso abre a barra. */
+const PUXAR_PARA_ABRIR = 32;
+
 /**
  * Barra de desenvolvimento (ADR 0014): só com NEXT_PUBLIC_BARRA_DEV=1, nunca em produção.
  * Estados alternativos de tela ficam aqui ou no Storybook, nunca em botões da tela.
+ *
+ * Fica escondida numa alça fina na borda esquerda: arraste para dentro (ou toque) para abrir,
+ * arraste para cima ou para baixo para tirar do caminho.
+ *
+ * @remover-antes-do-lancamento Apague `src/dev/` e o `<BarraDev />` do documento-base quando
+ * o backend da fase 2 substituir os mocks (lista em docs/COMECAR.md, "Antes do lançamento").
  */
 export function BarraDev() {
   const [aberta, setAberta] = useState(false);
+  const alca = useAlca(() => setAberta(true));
   const academia = useAcademiaOpcional();
   const { sessao } = useSessaoInicial();
   const cliente = useQueryClient();
@@ -103,6 +114,21 @@ export function BarraDev() {
     window.location.assign(academia ? rotaDaAcademia(academia.endereco, '/welcome') : '/');
   }
 
+  /** Mostra a abertura do app de novo, como se o app tivesse acabado de abrir. */
+  function verAbertura() {
+    if (!academia) return;
+    sessionStorage.removeItem(`burpay:abertura:${academia.endereco.slug}`);
+    window.location.reload();
+  }
+
+  /** Volta a pedir as boas-vindas (como ser chamado e tema) para a conta atual. */
+  async function reverBoasVindas() {
+    if (!academia) return;
+    await chamarRotaDeSessaoDev('PUT', { academia: slug, boasVindas: 'pendente' });
+    cliente.clear();
+    verAbertura();
+  }
+
   async function zerarTudo() {
     zerarDadosSimulados();
     zerarRelogio();
@@ -116,7 +142,13 @@ export function BarraDev() {
     'min-h-11 rounded-ctl border border-border-strong px-3 text-caption font-semibold text-text hover:bg-surface-raised';
 
   return (
-    <div className="fixed bottom-24 left-3 z-50 print:hidden" data-barra-dev>
+    <div
+      className={
+        aberta ? 'fixed bottom-24 left-3 z-50 print:hidden' : 'fixed left-0 z-50 print:hidden'
+      }
+      style={aberta ? undefined : { top: `${alca.topo}%` }}
+      data-barra-dev
+    >
       {aberta ? (
         <section
           aria-label="Barra de desenvolvimento"
@@ -167,6 +199,20 @@ export function BarraDev() {
                   Sair
                 </button>
               ) : null}
+            </div>
+          ) : null}
+
+          {academia && sessao ? (
+            <div className="flex flex-col gap-2">
+              <p className="text-caption text-text-muted">Abertura</p>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" className={botao} onClick={verAbertura}>
+                  Ver abertura de novo
+                </button>
+                <button type="button" className={botao} onClick={() => void reverBoasVindas()}>
+                  Rever boas-vindas
+                </button>
+              </div>
             </div>
           ) : null}
 
@@ -234,13 +280,71 @@ export function BarraDev() {
       ) : (
         <button
           type="button"
-          onClick={() => setAberta(true)}
-          className="size-11 rounded-full border border-border-strong bg-surface text-overline font-semibold text-text uppercase"
           aria-label="Abrir barra de desenvolvimento"
+          title="Desenvolvimento: arraste para dentro"
+          {...alca.eventos}
+          className="group flex h-14 w-6 cursor-grab touch-none items-center justify-start border-0 bg-transparent p-0 active:cursor-grabbing"
         >
-          Dev
+          <span
+            aria-hidden
+            className="h-10 w-1.5 rounded-r-full bg-text-muted opacity-40 transition-[width,opacity] duration-150 group-hover:w-2.5 group-hover:opacity-80 group-focus-visible:w-2.5 group-focus-visible:opacity-100"
+          />
         </button>
       )}
     </div>
   );
+}
+
+/**
+ * Alça da barra: toque abre; arrastar para a direita abre; arrastar na vertical muda a altura
+ * (guardada no aparelho).
+ */
+function useAlca(abrir: () => void) {
+  const [topo, setTopo] = useState(() => {
+    if (typeof window === 'undefined') return 62;
+    const salvo = Number(localStorage.getItem(CHAVE_DA_ALCA));
+    return salvo >= 5 && salvo <= 90 ? salvo : 62;
+  });
+  const inicio = useRef<{ x: number; y: number; topo: number; moveu: boolean } | null>(null);
+  const arrastou = useRef(false);
+
+  return {
+    topo,
+    eventos: {
+      onPointerDown(e: PointerEvent<HTMLButtonElement>) {
+        e.currentTarget.setPointerCapture(e.pointerId);
+        inicio.current = { x: e.clientX, y: e.clientY, topo, moveu: false };
+      },
+      onPointerMove(e: PointerEvent<HTMLButtonElement>) {
+        const i = inicio.current;
+        if (!i) return;
+        const dx = e.clientX - i.x;
+        const dy = e.clientY - i.y;
+        if (Math.abs(dx) > 4 || Math.abs(dy) > 4) i.moveu = true;
+        if (dx > PUXAR_PARA_ABRIR) {
+          inicio.current = null;
+          abrir();
+          return;
+        }
+        const novo = Math.min(90, Math.max(5, i.topo + (dy / window.innerHeight) * 100));
+        setTopo(novo);
+      },
+      onPointerUp() {
+        const i = inicio.current;
+        inicio.current = null;
+        if (i?.moveu) {
+          arrastou.current = true;
+          localStorage.setItem(CHAVE_DA_ALCA, String(Math.round(topo)));
+        }
+      },
+      onClick() {
+        // Clique sem arrastar (ou teclado) abre; soltar depois de mudar a altura, não.
+        if (arrastou.current) {
+          arrastou.current = false;
+          return;
+        }
+        abrir();
+      },
+    },
+  };
 }

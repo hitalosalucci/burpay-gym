@@ -136,3 +136,11 @@ Depois da Agenda, peça o PWA instalável (ADR 0005) e teste num iPhone real.
 ## Fase 8 · Backend
 
 Fica para depois, com ADRs próprios. A troca de mock para API segue o checklist da [arquitetura](frontend/ARQUITETURA.md#checklist-para-trocar-um-recurso-de-mock-para-api).
+
+## Antes do lançamento
+
+O que existe só para o protótipo com dados simulados e sai quando o backend assumir. Procure por `@remover-antes-do-lancamento` no código.
+
+- [ ] **Barra de desenvolvimento** (`frontend/apps/web/src/dev/` e o `<BarraDev />` em `app/documento-base.tsx`). Hoje é uma alça fina na borda esquerda: arraste para dentro para abrir.
+- [ ] Rotas `app/api/dev/` (sessão, ajustes, arquivos) e os cookies `burpay_ajustes` e `burpay_contas`.
+- [ ] Adaptadores `*.mock.ts` de cada recurso, depois de trocados por HTTP.
