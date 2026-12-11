@@ -1,5 +1,11 @@
-import { PaginaDeTeste } from '@/componentes/pagina-de-teste';
+import { Suspense } from 'react';
+import { Encontre } from '@/features/plataforma/encontre';
 
 export default function PaginaPlataforma() {
-  return <PaginaDeTeste grupo="plataforma" academia={null} sessao={null} />;
+  // A busca lê ?codigo e ?busca (nuqs): a página estática espera a URL no cliente.
+  return (
+    <Suspense>
+      <Encontre />
+    </Suspense>
+  );
 }
