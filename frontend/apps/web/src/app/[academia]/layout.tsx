@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { calcularMarca } from '@burpay/tokens';
 import { academiaDoServidor } from '@/data/academias/academias.servidor';
 import { sessaoDoServidor } from '@/data/sessao/sessao.servidor';
+import { rotaDaAcademia } from '@/lib/endereco/endereco';
 import { DocumentoBase } from '../documento-base';
 
 type Props = { params: Promise<{ academia: string }> };
@@ -15,6 +16,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: academia.marca.nome,
     description: academia.marca.frase,
     applicationName: academia.marca.nomeCurto,
+    manifest: rotaDaAcademia(academia.endereco, '/manifest.webmanifest'),
+    icons: {
+      icon: rotaDaAcademia(academia.endereco, '/icones/192'),
+      apple: rotaDaAcademia(academia.endereco, '/icones/apple'),
+    },
     appleWebApp: {
       capable: true,
       title: academia.marca.nomeCurto,
