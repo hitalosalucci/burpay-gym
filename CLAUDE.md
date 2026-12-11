@@ -30,9 +30,11 @@ SaaS white-label para boxes de CrossFit e academias. Cada academia tem endereço
 pnpm i                 # instalar
 pnpm dev               # app em localhost:3000 (sem service worker)
 pnpm storybook         # catálogo em localhost:6006
-pnpm test              # Vitest
+pnpm test              # Vitest (suíte completa)
+pnpm test:changed      # só os testes ligados ao que mudou (dia a dia)
 pnpm storybook:test    # histórias como testes + acessibilidade
 pnpm e2e               # Playwright (precisa de build: pnpm build)
+pnpm e2e:smoke         # só o spec da fundação, desktop
 pnpm lint && pnpm format:check && pnpm typecheck
 pnpm --filter @burpay/tokens gerar   # depois de atualizar tokens.json
 ```
@@ -87,7 +89,8 @@ Código de login simulado: `123456`. Use a barra de desenvolvimento (canto da te
 - [ ] Componentes novos com história no Storybook, cobrindo todos os estados, e teste de comportamento.
 - [ ] Regras novas em `@burpay/contracts/regras` com testes.
 - [ ] Funciona nas três academias de exemplo, nos temas claro e escuro, em 360px e (quando for painel/admin) em 1440px.
-- [ ] `pnpm lint`, `pnpm typecheck`, `pnpm test` e, para fluxos, `pnpm e2e` verdes.
+- [ ] **Na tarefa:** `pnpm typecheck` e os testes do que ela toca (o teste da regra ou do componente, o spec E2E do fluxo num projeto só, ou `pnpm test:changed`). Não rode a suíte inteira a cada tarefa (ADR 0021).
+- [ ] **No fim da etapa ou fase, antes do push, e em mudança transversal** (proxy, sessão, permissões, tokens, contratos compartilhados, dependências): `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm storybook:test` e `pnpm build && pnpm e2e` verdes.
 - [ ] Textos revisados contra o guia de voz do Design System.
 
 ## Ferramentas deste repositório
