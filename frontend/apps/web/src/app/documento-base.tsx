@@ -4,7 +4,6 @@ import { calcularMarca, MARCA_PLATAFORMA } from '@burpay/tokens';
 import { ProvedorDaMarca, ToastProvider } from '@burpay/ui';
 import { BarraDevSobDemanda } from '@/dev/barra-dev-sob-demanda';
 import { BannerDeInstalacao } from '@/features/instalacao/banner-de-instalacao';
-import { BannerDeInstalacao } from '@/features/instalacao/banner-de-instalacao';
 import { GestoDeVoltar } from '@/lib/gesto-de-voltar';
 import { ProvedorPwa } from '@/lib/pwa/atualizacao';
 import { ProvedorAcademia, ProvedorSessao } from '@/lib/academia/contexto';
@@ -45,7 +44,6 @@ export function DocumentoBase({
           <ToastProvider>
             <ProvedorPwa>
               {academia ? <AcademiaViva /> : null}
-              {academia ? <BannerDeInstalacao /> : null}
               {academia ? <BannerDeInstalacao /> : null}
               {children}
               <GestoDeVoltar />
