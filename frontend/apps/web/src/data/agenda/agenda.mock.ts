@@ -17,7 +17,8 @@ import {
   resumoDaSemana,
   sequenciaDeSemanas,
 } from '@burpay/contracts/regras';
-import { aulaBasePorId, aulasBaseDoDia, fechamentoDoDia, pessoas } from '@burpay/mocks';
+import { fechamentoDoDia, pessoas } from '@burpay/mocks';
+import { aulaPorId, aulasDoDia } from '../mock/aulas.mock';
 import { addDays, format } from 'date-fns';
 import { agora } from '../relogio';
 import { atrasoSimulado, consumirFalha } from '../mock/infra.mock';
@@ -53,14 +54,12 @@ const somarDias = (dia: string, n: number) =>
 
 function diaDaAgenda(ctx: ContextoDoAluno, estado: EstadoDoAluno, dia: string): DiaDaAgenda {
   const motivo = fechamentoDoDia(ctx.academia, dia);
-  const aulas = aulasBaseDoDia(ctx.academia, fixturesDa(ctx.academia), dia).map((a) =>
-    montarAula(ctx, estado, a, eu(ctx)),
-  );
+  const aulas = aulasDoDia(ctx.academia, dia).map((a) => montarAula(ctx, estado, a, eu(ctx)));
   return { data: dia, fechado: !!motivo || aulas.length === 0, motivo, aulas };
 }
 
 function aulaOuErro(ctx: ContextoDoAluno, estado: EstadoDoAluno, aulaId: string): AulaParaAluno {
-  const base = aulaBasePorId(ctx.academia, fixturesDa(ctx.academia), aulaId);
+  const base = aulaPorId(ctx.academia, aulaId);
   if (!base) throw new FalhaApi('NAO_ENCONTRADO');
   return montarAula(ctx, estado, base, eu(ctx));
 }
@@ -131,7 +130,7 @@ export const agendaMock: AgendaService = {
   async aula(ctx, aulaId) {
     await atrasoSimulado();
     const estado = estadoAtual(ctx);
-    const base = aulaBasePorId(ctx.academia, fixturesDa(ctx.academia), aulaId);
+    const base = aulaPorId(ctx.academia, aulaId);
     if (!base) return null;
     const aula = montarAula(ctx, estado, base, eu(ctx));
     return { ...aula, treino: treinoDaAulaMock(ctx.academia, base) } satisfies AulaDetalhe;

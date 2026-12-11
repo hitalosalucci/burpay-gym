@@ -18,7 +18,6 @@ import {
   promoverFila,
 } from '@burpay/contracts/regras';
 import {
-  aulaBasePorId,
   colegasNaAula,
   fixturesPorAcademia,
   lerIdDaAula,
@@ -26,6 +25,7 @@ import {
   type FixturesDaAcademia,
 } from '@burpay/mocks';
 import { agora } from '../relogio';
+import { aulaPorId } from './aulas.mock';
 import { gravarStore, lerStore } from './infra.mock';
 import { lerContaNova } from './conta-nova.mock';
 
@@ -113,7 +113,7 @@ export function aplicarFila(ctx: ContextoDoAluno, estado: EstadoDoAluno): Estado
   const fila: LugarNaMinhaFila[] = [];
   const checkins = [...estado.checkins];
   for (const lugar of estado.fila) {
-    const aula = aulaBasePorId(ctx.academia, fixturesDa(ctx.academia), lugar.aulaId);
+    const aula = aulaPorId(ctx.academia, lugar.aulaId);
     if (!aula) {
       mudou = true;
       continue;

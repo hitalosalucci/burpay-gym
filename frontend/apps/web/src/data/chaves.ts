@@ -51,6 +51,25 @@ export const chaves = {
       ['aluno', slug, contaId, 'preferencias'] as const,
     dados: (slug: string, contaId: string) => ['aluno', slug, contaId, 'dados'] as const,
   },
+  /** Professor e recepção: dados da academia, compartilhados pela equipe. */
+  equipe: {
+    tudo: (slug: string) => ['equipe', slug] as const,
+    hoje: (slug: string, conta: string) => ['equipe', slug, 'hoje', conta] as const,
+    agenda: (slug: string, conta: string, desde: string) =>
+      ['equipe', slug, 'agenda', conta, desde] as const,
+    lista: (slug: string, aulaId: string) => ['equipe', slug, 'lista', aulaId] as const,
+    busca: (slug: string, aulaId: string, termo: string) =>
+      ['equipe', slug, 'busca', aulaId, termo] as const,
+    wods: (slug: string, dia: string, modalidadeId: string) =>
+      ['equipe', slug, 'wods', dia, modalidadeId] as const,
+    edicao: (slug: string, dia: string, modalidadeId: string) =>
+      ['equipe', slug, 'wods', 'edicao', dia, modalidadeId] as const,
+    alunos: (slug: string) => ['equipe', slug, 'alunos'] as const,
+    aluno: (slug: string, id: string) => ['equipe', slug, 'alunos', id] as const,
+    fichas: (slug: string, id: string) => ['equipe', slug, 'fichas', id] as const,
+    recepcao: (slug: string) => ['equipe', slug, 'recepcao'] as const,
+    cobrancas: (slug: string) => ['equipe', slug, 'cobrancas'] as const,
+  },
   planos: { vitrine: (slug: string) => ['planos', slug] as const },
   cadastro: {
     formulario: (slug: string) => ['cadastro', slug, 'formulario'] as const,

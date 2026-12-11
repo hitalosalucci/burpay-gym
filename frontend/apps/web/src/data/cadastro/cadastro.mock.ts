@@ -4,6 +4,7 @@ import { agora } from '../relogio';
 import { atrasoSimulado, gravarStore, lerStore } from '../mock/infra.mock';
 import { fixturesDa, mudarEstado } from '../mock/aluno.mock';
 import { agendaMock, registrarCheckin } from '../agenda/agenda.mock';
+import { conviteDe } from '../mock/convites.mock';
 import { RASCUNHO_VAZIO, type CadastroService } from './cadastro.service';
 
 const CHAVE = 'cadastro';
@@ -23,7 +24,7 @@ export const cadastroMock: CadastroService = {
   async convite(academia, codigo) {
     await atrasoSimulado();
     const fx = fixturesDa(academia);
-    const convite = fx.convites.find((c) => c.codigo.toUpperCase() === codigo.toUpperCase());
+    const convite = conviteDe(academia, codigo);
     if (!convite) return null;
     const plano = fx.planos.find((p) => p.id === convite.plano?.planoId) ?? null;
     // A aula aparece do ponto de vista de quem ainda não tem conta.
@@ -52,9 +53,7 @@ export const cadastroMock: CadastroService = {
 
   async aplicarConvite(ctx, codigo) {
     await atrasoSimulado();
-    const convite = fixturesDa(ctx.academia).convites.find(
-      (c) => c.codigo.toUpperCase() === codigo.toUpperCase(),
-    );
+    const convite = conviteDe(ctx.academia, codigo);
     if (!convite) throw new FalhaApi('CONVITE_INVALIDO');
     if (convite.plano) {
       const { planoId, periodo } = convite.plano;

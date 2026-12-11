@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { ContaNova, Perfil } from '@burpay/contracts';
+import { pode, type ContaNova, type Perfil, type Permissao } from '@burpay/contracts';
 import { chaves } from '../chaves';
 import { servicos } from '../servicos';
 import { useSessaoInicial } from '@/lib/academia/contexto';
@@ -15,6 +15,12 @@ export function useSessao() {
     initialData: sessao,
     staleTime: 60 * 1000,
   });
+}
+
+/** A sessão atual tem a permissão? (ADR 0014: nunca compare o nome do perfil.) */
+export function usePode(permissao: Permissao): boolean {
+  const { data } = useSessao();
+  return pode(data, permissao);
 }
 
 export function usePedirCodigo() {

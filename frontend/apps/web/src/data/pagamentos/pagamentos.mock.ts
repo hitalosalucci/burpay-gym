@@ -163,24 +163,7 @@ export function aplicarPago(ctx: ContextoDoAluno, p: Pagamento, cartaoFinal: str
     return;
   }
   if (ref.tipo === 'mensalidade') {
-    mudarEstado(ctx, (e) => {
-      const a = e.assinatura;
-      if (!a) return e;
-      const meses = MESES_DO_PERIODO[a.periodo];
-      const proximo = a.proximoVencimento
-        ? format(addMonths(emDiaEHora(a.proximoVencimento, '12:00'), meses), 'yyyy-MM-dd')
-        : null;
-      return {
-        ...e,
-        assinatura: {
-          ...a,
-          status: 'ativa',
-          diasDeAtraso: 0,
-          emAbertoCentavos: 0,
-          proximoVencimento: proximo,
-        },
-      };
-    });
+    quitarMensalidade(ctx);
     return;
   }
   const { planoId, periodo } = ref;
@@ -201,6 +184,28 @@ export function aplicarPago(ctx: ContextoDoAluno, p: Pagamento, cartaoFinal: str
       emAbertoCentavos: 0,
     },
   }));
+}
+
+/** Mensalidade em aberto paga (Pix do app ou baixa no balcão): libera o check-in. */
+export function quitarMensalidade(ctx: ContextoDoAluno): void {
+  mudarEstado(ctx, (e) => {
+    const a = e.assinatura;
+    if (!a) return e;
+    const meses = MESES_DO_PERIODO[a.periodo];
+    const proximo = a.proximoVencimento
+      ? format(addMonths(emDiaEHora(a.proximoVencimento, '12:00'), meses), 'yyyy-MM-dd')
+      : null;
+    return {
+      ...e,
+      assinatura: {
+        ...a,
+        status: 'ativa',
+        diasDeAtraso: 0,
+        emAbertoCentavos: 0,
+        proximoVencimento: proximo,
+      },
+    };
+  });
 }
 
 export function guardarPagamento(ctx: ContextoDoAluno, p: Pagamento & { criadoEmReal: number }) {

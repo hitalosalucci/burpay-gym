@@ -2,6 +2,7 @@ import {
   EntradaDeResultado,
   FalhaApi,
   type Academia,
+  type FichaCompleta,
   type Aula,
   type LinhaDaTurma,
   type Recorde,
@@ -19,7 +20,15 @@ import {
   ordenarTurma,
   vespera,
 } from '@burpay/contracts/regras';
-import { aulaBasePorId, aulasBaseDoDia, colegasNaAula } from '@burpay/mocks';
+import { colegasNaAula } from '@burpay/mocks';
+import { aulaPorId, aulasDoDia } from '../mock/aulas.mock';
+import {
+  fichasPublicadas,
+  HORA_DO_WOD,
+  resumoDoDia,
+  wodDe,
+  wodsDoDia,
+} from '../mock/publicado.mock';
 import { agora } from '../relogio';
 import { atrasoSimulado } from '../mock/infra.mock';
 import { fixturesDa, lerEstado, meuCheckin, type ContextoDoAluno } from '../mock/aluno.mock';
@@ -27,7 +36,6 @@ import { lerConteudo, mudarConteudo, novoId } from '../mock/conteudo.mock';
 import type { TreinosService } from './treinos.service';
 
 /** O WOD de um dia sai na véspera, às 20:00. */
-const HORA_DO_WOD = '20:00';
 const publicado = (dia: string) =>
   agora().getTime() >= emDiaEHora(vespera(dia), HORA_DO_WOD).getTime();
 
@@ -46,12 +54,6 @@ const TEXTO_DA_MODALIDADE: Record<string, TreinoDaAula> = {
   },
   pilates: { titulo: 'Pilates · solo', texto: 'Core, postura e respiração no colchonete.' },
 };
-
-function wodDe(academia: Academia, dia: string, modalidadeId: string): WodDoDia | null {
-  return (
-    fixturesDa(academia).wods.find((w) => w.data === dia && w.modalidadeId === modalidadeId) ?? null
-  );
-}
 
 /** Treino mostrado na folha da aula. */
 export function treinoDaAulaMock(academia: Academia, aula: Aula): TreinoDaAula {
@@ -165,7 +167,7 @@ interface ResultadoGuardado extends ResultadoDoWod {
 }
 
 function montarResultados(ctx: ContextoDoAluno, aulaId: string): ResultadosDaAula {
-  const aula = aulaBasePorId(ctx.academia, fixturesDa(ctx.academia), aulaId);
+  const aula = aulaPorId(ctx.academia, aulaId);
   if (!aula) throw new FalhaApi('NAO_ENCONTRADO');
   const dia = diaISO(aula.inicio);
   const wodBase = wodDe(ctx.academia, dia, aula.modalidadeId);
@@ -198,51 +200,66 @@ function montarResultados(ctx: ContextoDoAluno, aulaId: string): ResultadosDaAul
   };
 }
 
+/** Ficha da vez: a de exemplo do dia, entre as que a equipe publicou para você. */
+function fichaDaSemana(ctx: ContextoDoAluno): FichaCompleta | null {
+  const fx = fixturesDa(ctx.academia);
+  if (ctx.academia.tipo === 'box') return null;
+  const publicadas = fichasPublicadas(ctx.academia, ctx.contaId);
+  if (!publicadas?.length) return fx.fichaCompleta;
+  return publicadas.find((f) => f.id === fx.fichaCompleta?.id) ?? publicadas[0]!;
+}
+
 export const treinosMock: TreinosService = {
   async doDia(ctx) {
     await atrasoSimulado();
     if (ctx.academia.tipo !== 'box') return null;
     const hoje = diaISO(agora());
-    return fixturesDa(ctx.academia).treinos.find((t) => t.data === hoje) ?? null;
+    return resumoDoDia(ctx.academia, hoje);
   },
 
   async ficha(ctx) {
     await atrasoSimulado();
-    return fixturesDa(ctx.academia).ficha;
+    const f = fichaDaSemana(ctx);
+    if (!f) return null;
+    return {
+      id: f.id,
+      nome: f.nome,
+      foco: f.foco,
+      exercicios: f.itens.length,
+      duracaoMin: f.duracaoMin,
+      autoria: f.autoria,
+    };
   },
 
   async deHoje(ctx) {
     await atrasoSimulado();
-    const fx = fixturesDa(ctx.academia);
     const hoje = diaISO(agora());
     const estado = lerEstado(ctx);
     const conteudo = lerConteudo(ctx);
-    const aulas = aulasBaseDoDia(ctx.academia, fx, hoje);
-    return fx.wods
-      .filter((w) => w.data === hoje)
-      .map((w): TreinoDeHoje => {
-        const doTipo = aulas.filter((a) => a.modalidadeId === w.modalidadeId);
-        const minha = doTipo.find((a) => meuCheckin(estado, a.id));
-        const anterior = [...doTipo]
-          .filter((a) => fimDa(a) <= agora().getTime() && a.id !== minha?.id)
-          .pop();
-        const wod = comSeuRm(ctx, w);
-        const linhas = anterior ? quadro(ctx, anterior, wod, null, 'rx') : [];
-        return {
-          wod,
-          minhaAula: minha
-            ? {
-                aulaId: minha.id,
-                inicio: minha.inicio,
-                podeRegistrar: Date.parse(minha.inicio) <= agora().getTime(),
-                registrado: conteudo.resultados.some((r) => r.aulaId === minha.id),
-              }
-            : null,
-          turmaAnterior: anterior
-            ? { inicio: anterior.inicio, total: linhas.length, linhas: linhas.slice(0, 3) }
-            : null,
-        };
-      });
+    const aulas = aulasDoDia(ctx.academia, hoje);
+    return wodsDoDia(ctx.academia, hoje).map((w): TreinoDeHoje => {
+      const doTipo = aulas.filter((a) => a.modalidadeId === w.modalidadeId);
+      const minha = doTipo.find((a) => meuCheckin(estado, a.id));
+      const anterior = [...doTipo]
+        .filter((a) => fimDa(a) <= agora().getTime() && a.id !== minha?.id)
+        .pop();
+      const wod = comSeuRm(ctx, w);
+      const linhas = anterior ? quadro(ctx, anterior, wod, null, 'rx') : [];
+      return {
+        wod,
+        minhaAula: minha
+          ? {
+              aulaId: minha.id,
+              inicio: minha.inicio,
+              podeRegistrar: Date.parse(minha.inicio) <= agora().getTime(),
+              registrado: conteudo.resultados.some((r) => r.aulaId === minha.id),
+            }
+          : null,
+        turmaAnterior: anterior
+          ? { inicio: anterior.inicio, total: linhas.length, linhas: linhas.slice(0, 3) }
+          : null,
+      };
+    });
   },
 
   async resultados(ctx, aulaId) {
@@ -254,7 +271,7 @@ export const treinosMock: TreinosService = {
     await atrasoSimulado();
     const dados = EntradaDeResultado.parse(entrada);
     const atual = montarResultados(ctx, aulaId);
-    const aula = aulaBasePorId(ctx.academia, fixturesDa(ctx.academia), aulaId)!;
+    const aula = aulaPorId(ctx.academia, aulaId)!;
     if (!atual.wod) throw new FalhaApi('NAO_ENCONTRADO');
     if (!meuCheckin(lerEstado(ctx), aulaId)) {
       throw new FalhaApi('SEM_CHECKIN_NA_AULA');
@@ -353,7 +370,7 @@ export const treinosMock: TreinosService = {
 
   async fichaCompleta(ctx) {
     await atrasoSimulado();
-    return fixturesDa(ctx.academia).fichaCompleta;
+    return fichaDaSemana(ctx);
   },
 
   async execucao(ctx) {
