@@ -1,4 +1,4 @@
-import { FalhaApi, Sessao, ErroApi } from '@burpay/contracts';
+import { FalhaApi, Sessao, ErroApi, type AjustesDaAcademia } from '@burpay/contracts';
 
 type Corpo = {
   academia: string | null;
@@ -32,4 +32,28 @@ export async function chamarRotaDeSessaoDev(
     throw new FalhaApi(erro.success ? erro.data.codigo : 'ERRO_INTERNO');
   }
   return json === null ? null : Sessao.parse(json);
+}
+
+/** Fala com app/api/dev/ajustes: marca, regras, permissões e dias fechados da academia simulada. */
+export async function gravarAjustesDev(
+  academia: string,
+  ajustes: AjustesDaAcademia | null,
+): Promise<void> {
+  let resposta: Response;
+  try {
+    resposta = await fetch(
+      ajustes === null
+        ? `/api/dev/ajustes?academia=${encodeURIComponent(academia)}`
+        : '/api/dev/ajustes',
+      {
+        method: ajustes === null ? 'DELETE' : 'POST',
+        credentials: 'same-origin',
+        headers: { 'content-type': 'application/json' },
+        ...(ajustes === null ? {} : { body: JSON.stringify({ academia, ajustes }) }),
+      },
+    );
+  } catch {
+    throw new FalhaApi('SEM_INTERNET');
+  }
+  if (!resposta.ok) throw new FalhaApi('ERRO_INTERNO');
 }

@@ -2,9 +2,10 @@ import { FalhaApi, PedidoDeInscricao, type Evento, type Inscricao } from '@burpa
 import { diaISO } from '@burpay/contracts/regras';
 import { agora } from '../relogio';
 import { atrasoSimulado } from '../mock/infra.mock';
-import { dadosIniciais, fixturesDa, type ContextoDoAluno } from '../mock/aluno.mock';
+import { dadosIniciais, type ContextoDoAluno } from '../mock/aluno.mock';
 import { lerConteudo, mudarConteudo, novoId } from '../mock/conteudo.mock';
 import type { EventosService } from './eventos.service';
+import { eventosDa } from '../mock/gestao.mock';
 
 /** Eventos com a sua inscrição; inscrições novas (do mock) somam na contagem e nas vagas. */
 export function eventosDo(ctx: ContextoDoAluno): Evento[] {
@@ -12,7 +13,7 @@ export function eventosDo(ctx: ContextoDoAluno): Evento[] {
   const daFixture = new Set(
     (dadosIniciais(ctx.academia, ctx.contaId)?.inscricoes ?? []).map((i) => i.id),
   );
-  return fixturesDa(ctx.academia).eventos.map((e) => {
+  return eventosDa(ctx.academia).map((e) => {
     const minha = c.inscricoes.find((i) => i.eventoId === e.id) ?? null;
     const nova = minha && minha.status === 'confirmada' && !daFixture.has(minha.id);
     return {

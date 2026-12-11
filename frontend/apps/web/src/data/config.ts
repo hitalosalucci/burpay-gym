@@ -17,6 +17,7 @@ export const fonte = {
   eventos: ler(process.env.NEXT_PUBLIC_DADOS_EVENTOS),
   conta: ler(process.env.NEXT_PUBLIC_DADOS_CONTA),
   equipe: ler(process.env.NEXT_PUBLIC_DADOS_EQUIPE),
+  gestao: ler(process.env.NEXT_PUBLIC_DADOS_GESTAO),
 } as const;
 
 /** Mocks só rodam em desenvolvimento, testes ou prévias liberadas. */

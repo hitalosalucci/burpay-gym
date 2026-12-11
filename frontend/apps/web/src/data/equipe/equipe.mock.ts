@@ -70,6 +70,7 @@ import {
 } from '../mock/publicado.mock';
 import { quitarMensalidade } from '../pagamentos/pagamentos.mock';
 import type { ContextoDaEquipe, EquipeService } from './equipe.service';
+import { planosDa } from '../mock/gestao.mock';
 
 /* ------------------------------------------------------------------ estado da equipe */
 
@@ -84,7 +85,7 @@ interface EstadoDaEquipe {
 
 const VAZIO: EstadoDaEquipe = { chamadas: {}, encaixes: {}, notas: {}, recibos: [] };
 
-function lerEquipe(academia: Academia): EstadoDaEquipe {
+export function lerEquipe(academia: Academia): EstadoDaEquipe {
   return { ...VAZIO, ...lerStore(academia.endereco.slug, 'equipe', () => VAZIO) };
 }
 
@@ -94,7 +95,7 @@ function mudarEquipe(academia: Academia, mudar: (e: EstadoDaEquipe) => EstadoDaE
 
 /* ------------------------------------------------------------------ ajudas */
 
-const hash = (s: string) => {
+export const hash = (s: string) => {
   let h = 0;
   for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   return h;
@@ -103,7 +104,7 @@ const hash = (s: string) => {
 const semAcento = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 /** Confere a permissão em qualquer perfil da conta, com as liberações da academia. */
-function exigir(ctx: ContextoDaEquipe, permissao: Permissao) {
+export function exigir(ctx: ContextoDaEquipe, permissao: Permissao) {
   const u = pessoas.find((p) => p.id === ctx.contaId && p.academiaId === ctx.academia.id);
   const ok = u?.perfis.some((perfilAtivo) =>
     pode({ perfilAtivo, liberacoes: ctx.academia.liberacoes }, permissao),
@@ -111,18 +112,21 @@ function exigir(ctx: ContextoDaEquipe, permissao: Permissao) {
   if (!ok) throw new FalhaApi('SEM_PERMISSAO');
 }
 
-const alunoCtx = (academia: Academia, contaId: string): ContextoDoAluno => ({ academia, contaId });
+export const alunoCtx = (academia: Academia, contaId: string): ContextoDoAluno => ({
+  academia,
+  contaId,
+});
 
 /* ------------------------------------------------------------------ diretório */
 
-interface PessoaDoDiretorio extends PessoaDaAcademia {
+export interface PessoaDoDiretorio extends PessoaDaAcademia {
   /** Conta de exemplo com estado próprio (check-ins, plano, recordes). */
   real: boolean;
   convite: Convite | null;
   celular: string | null;
 }
 
-function diretorio(academia: Academia): PessoaDoDiretorio[] {
+export function diretorio(academia: Academia): PessoaDoDiretorio[] {
   const fx = fixturesDa(academia);
   const reais = new Set(fx.alunos.map((a) => a.contaId));
   const mapa = new Map<string, PessoaDoDiretorio>();
@@ -173,7 +177,7 @@ const pessoaSo = (p: PessoaDoDiretorio): PessoaDaAcademia => ({
 
 /* ------------------------------------------------------------------ dinheiro */
 
-interface Financeiro {
+export interface Financeiro {
   plano: string | null;
   diasDeAtraso: number;
   emAbertoCentavos: number;
@@ -190,13 +194,13 @@ const ROTULO_DO_PERIODO: Record<string, string> = {
   anual: 'anual',
 };
 
-function financeiro(academia: Academia, p: PessoaDoDiretorio): Financeiro {
+export function financeiro(academia: Academia, p: PessoaDoDiretorio): Financeiro {
   const fx = fixturesDa(academia);
   const t = agora();
   const bloqueia = (dias: number) => dias >= academia.regras.bloqueioAtrasoDias;
   if (p.real) {
     const a = lerEstado(alunoCtx(academia, p.contaId)).assinatura;
-    const plano = a ? fx.planos.find((x) => x.id === a.planoId) : undefined;
+    const plano = a ? planosDa(academia).find((x) => x.id === a.planoId) : undefined;
     const vence = a?.proximoVencimento ? emDiaEHora(a.proximoVencimento, '12:00') : null;
     const dias = a?.diasDeAtraso ?? 0;
     return {
@@ -446,14 +450,14 @@ function wodDaSemana(academia: Academia, dia: string, modalidadeId: string): Wod
 
 /* ------------------------------------------------------------------ alunos */
 
-interface Frequencia {
+export interface Frequencia {
   semanas: [number, number, number, number];
   diasSemTreinar: number | null;
   diasDeCasa: number;
   desde: string;
 }
 
-function frequencia(academia: Academia, p: PessoaDoDiretorio): Frequencia {
+export function frequencia(academia: Academia, p: PessoaDoDiretorio): Frequencia {
   const fx = fixturesDa(academia);
   const info = fx.equipe.pessoas[p.contaId];
   const t = agora();

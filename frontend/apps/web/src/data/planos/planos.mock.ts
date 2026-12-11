@@ -3,21 +3,15 @@ import { cicloDaAssinatura, diaISO, emDiaEHora } from '@burpay/contracts/regras'
 import { addDays, addMonths, format } from 'date-fns';
 import { agora } from '../relogio';
 import { atrasoSimulado, consumirFalha } from '../mock/infra.mock';
-import {
-  fixturesDa,
-  lerEstado,
-  mudarEstado,
-  usadasNaSemanaDe,
-  type ContextoDoAluno,
-} from '../mock/aluno.mock';
+import { lerEstado, mudarEstado, usadasNaSemanaDe, type ContextoDoAluno } from '../mock/aluno.mock';
 import { mudarConteudo } from '../mock/conteudo.mock';
 import { aplicarPago, criarPagamento, guardarPagamento } from '../pagamentos/pagamentos.mock';
 import type { PlanosService } from './planos.service';
+import { planosDa } from '../mock/gestao.mock';
 
 function meuPlano(ctx: ContextoDoAluno): MeuPlano {
   const estado = lerEstado(ctx);
-  const plano =
-    fixturesDa(ctx.academia).planos.find((p) => p.id === estado.assinatura?.planoId) ?? null;
+  const plano = planosDa(ctx.academia).find((p) => p.id === estado.assinatura?.planoId) ?? null;
   return {
     assinatura: estado.assinatura,
     plano,
@@ -73,7 +67,7 @@ function anteriores(ctx: ContextoDoAluno): Pagamento[] {
 export const planosMock: PlanosService = {
   async listar(academia) {
     await atrasoSimulado();
-    return fixturesDa(academia).planos.filter((p) => p.vendaNoApp);
+    return planosDa(academia).filter((p) => p.vendaNoApp);
   },
 
   async meu(ctx) {
@@ -88,7 +82,7 @@ export const planosMock: PlanosService = {
       assinatura: e.assinatura ?? {
         id: `as-${ctx.contaId.slice(0, 12)}`,
         contaId: ctx.contaId,
-        planoId: fixturesDa(ctx.academia).planos[0]!.id,
+        planoId: planosDa(ctx.academia)[0]!.id,
         periodo: 'mensal',
         status: 'pendente',
         inicio: diaISO(agora()),

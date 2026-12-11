@@ -9,6 +9,9 @@ import type { ContaService } from './conta/conta.service';
 import { equipeHttp } from './equipe/equipe.http';
 import { equipeMock } from './equipe/equipe.mock';
 import type { EquipeService } from './equipe/equipe.service';
+import { gestaoHttp } from './gestao/gestao.http';
+import { gestaoMock } from './gestao/gestao.mock';
+import type { GestaoService } from './gestao/gestao.service';
 import type { EventosService } from './eventos/eventos.service';
 import type { EvolucaoService } from './evolucao/evolucao.service';
 import { academiasHttp } from './academias/academias.http';
@@ -50,6 +53,7 @@ export const servicos: {
   eventos: EventosService;
   conta: ContaService;
   equipe: EquipeService;
+  gestao: GestaoService;
 } = {
   academias: fonte.academias === 'http' ? academiasHttp : academiasMock,
   sessao: fonte.sessao === 'http' ? sessaoHttp : sessaoMock,
@@ -63,4 +67,5 @@ export const servicos: {
   eventos: fonte.eventos === 'http' ? eventosHttp : eventosMock,
   conta: fonte.conta === 'http' ? contaHttp : contaMock,
   equipe: fonte.equipe === 'http' ? equipeHttp : equipeMock,
+  gestao: fonte.gestao === 'http' ? gestaoHttp : gestaoMock,
 };

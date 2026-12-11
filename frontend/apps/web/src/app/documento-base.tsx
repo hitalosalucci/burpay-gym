@@ -5,6 +5,7 @@ import { ToastProvider } from '@burpay/ui';
 import { BarraDev } from '@/dev/barra-dev';
 import { ProvedorPwa } from '@/lib/pwa/atualizacao';
 import { ProvedorAcademia, ProvedorSessao } from '@/lib/academia/contexto';
+import { AcademiaViva } from './academia-viva';
 import { barlow, barlowCondensed } from './fontes';
 import { Provedores } from './provedores';
 import '@/styles/global.css';
@@ -29,6 +30,7 @@ export function DocumentoBase({ academia, sessao, escopo = 'plataforma', childre
       <Provedores escopo={academia?.endereco.slug ?? escopo}>
         <ToastProvider>
           <ProvedorPwa>
+            {academia ? <AcademiaViva /> : null}
             {children}
             {process.env.NEXT_PUBLIC_BARRA_DEV === '1' ? <BarraDev /> : null}
           </ProvedorPwa>

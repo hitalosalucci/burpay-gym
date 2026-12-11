@@ -1,3 +1,4 @@
+import { gravarAjustesDev } from '@/data/http/dev';
 import { academias } from '@burpay/mocks';
 
 export { avancarRelogio, zerarRelogio, agora } from '@burpay/mocks/relogio';
@@ -10,3 +11,9 @@ export const academiasDeExemplo = academias.map((a) => ({
   nome: a.marca.nome,
   endereco: a.endereco,
 }));
+
+/** Volta marca, regras e permissões ao padrão da academia (cookie de ajustes do painel). */
+export async function zerarAjustes(slug: string | null): Promise<void> {
+  if (!slug) return;
+  await gravarAjustesDev(slug, null).catch(() => undefined);
+}

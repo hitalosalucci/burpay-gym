@@ -19,6 +19,7 @@ import {
   gravarFalhas,
   lerFalhas,
   pessoasDaAcademia,
+  zerarAjustes,
   zerarDadosSimulados,
   zerarRelogio,
   type Falhas,
@@ -105,6 +106,7 @@ export function BarraDev() {
   async function zerarTudo() {
     zerarDadosSimulados();
     zerarRelogio();
+    await zerarAjustes(slug);
     cliente.clear();
     await limparIndexedDb();
     window.location.reload();

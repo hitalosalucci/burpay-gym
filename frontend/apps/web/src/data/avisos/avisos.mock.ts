@@ -4,13 +4,14 @@ import { atrasoSimulado } from '../mock/infra.mock';
 import { fixturesDa, type ContextoDoAluno } from '../mock/aluno.mock';
 import { lerConteudo, mudarConteudo } from '../mock/conteudo.mock';
 import type { AvisosService } from './avisos.service';
+import { listaDeAvisosDa } from '../mock/gestao.mock';
 
 /** Avisos publicados até agora, com o lido e a confirmação do aluno. */
 function avisosDo(ctx: ContextoDoAluno): Aviso[] {
   const c = lerConteudo(ctx);
   const t = agora().getTime();
-  return fixturesDa(ctx.academia)
-    .listaDeAvisos.filter((a) => Date.parse(a.publicadoEm) <= t)
+  return listaDeAvisosDa(ctx.academia)
+    .filter((a) => Date.parse(a.publicadoEm) <= t)
     .map((a) => ({
       ...a,
       lido: c.lidos.includes(a.id) || !!c.confirmados[a.id],

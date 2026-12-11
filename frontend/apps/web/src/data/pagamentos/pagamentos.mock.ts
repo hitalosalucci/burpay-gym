@@ -17,10 +17,11 @@ import {
 import { addMonths, format } from 'date-fns';
 import { agora } from '../relogio';
 import { atrasoSimulado, consumirFalha } from '../mock/infra.mock';
-import { fixturesDa, lerEstado, mudarEstado, type ContextoDoAluno } from '../mock/aluno.mock';
+import { lerEstado, mudarEstado, type ContextoDoAluno } from '../mock/aluno.mock';
 import { agendaMock, checarPlano, registrarCheckin } from '../agenda/agenda.mock';
 import { confirmarInscricao, eventosDo } from '../eventos/eventos.mock';
 import type { PagamentosService } from './pagamentos.service';
+import { planosDa } from '../mock/gestao.mock';
 
 /** O Pix simulado confirma sozinho depois de alguns segundos, como no protótipo (ADR 0018). */
 export const PIX_CONFIRMA_EM_MS = 6000;
@@ -28,7 +29,7 @@ export const PIX_CONFIRMA_EM_MS = 6000;
 /** Diferença proporcional para subir de plano agora (regra pura `trocaProporcional`). */
 export function valorDaTroca(ctx: ContextoDoAluno, planoId: string) {
   const { assinatura } = lerEstado(ctx);
-  const planos = fixturesDa(ctx.academia).planos;
+  const planos = planosDa(ctx.academia);
   const atual = planos.find((p) => p.id === assinatura?.planoId);
   if (!assinatura || !atual || assinatura.status !== 'ativa') throw new FalhaApi('TROCA_INVALIDA');
   const novo = planosParaSubir(planos, atual, assinatura.periodo).find((p) => p.id === planoId);
@@ -86,7 +87,7 @@ function cobranca(ctx: ContextoDoAluno, ref: ReferenciaPagamento) {
       parcelas: 1,
     };
   }
-  const plano = fixturesDa(ctx.academia).planos.find((p) => p.id === ref.planoId);
+  const plano = planosDa(ctx.academia).find((p) => p.id === ref.planoId);
   const preco = plano?.precos.find((p) => p.periodo === ref.periodo);
   if (!plano || !preco) throw new FalhaApi('NAO_ENCONTRADO');
   return {
