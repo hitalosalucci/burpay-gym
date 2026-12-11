@@ -278,6 +278,13 @@ export function useSalvarMarca() {
   });
 }
 
+export function useEnviarLogo() {
+  const { ctx } = useGestao();
+  return useMutation({
+    mutationFn: (arquivo: Blob) => servicos.gestao.enviarLogo(ctx!, arquivo),
+  });
+}
+
 export function useSalvarFormulario() {
   const { ctx } = useGestao();
   const refazer = useRefazerTudo();

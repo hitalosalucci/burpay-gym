@@ -69,6 +69,8 @@ export interface GestaoService {
 
   salvarRegras(ctx: ContextoDaGestao, regras: RegrasAgenda): Promise<RegrasAgenda>;
   salvarMarca(ctx: ContextoDaGestao, marca: Marca): Promise<Marca>;
+  /** Logo da abertura: PNG, JPG, WebP ou SVG de até 1 MB. Devolve o endereço da imagem. */
+  enviarLogo(ctx: ContextoDaGestao, arquivo: Blob): Promise<{ url: string }>;
 
   formulario(ctx: ContextoDaGestao): Promise<FormularioCadastro>;
   salvarFormulario(

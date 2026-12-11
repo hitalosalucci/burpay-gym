@@ -1,4 +1,5 @@
 import {
+  aberturaDaMarca,
   type AjustesDaAcademia,
   ConviteDeEquipe,
   EdicaoDaAula,
@@ -48,10 +49,12 @@ import {
   situacaoNaGestao,
 } from '@burpay/contracts/regras';
 import { diaDaSemana, pessoas, type HorarioDaGrade } from '@burpay/mocks';
-import { calcularMarca, CONTRASTE_MINIMO } from '@burpay/tokens';
+import { calcularAbertura, calcularMarca, CONTRASTE_MINIMO } from '@burpay/tokens';
 import { addDays, addMonths, format } from 'date-fns';
 import { agora } from '../relogio';
-import { gravarAjustesDev } from '../http/dev';
+import { enviarArquivoDev, gravarAjustesDev } from '../http/dev';
+
+const TIPOS_DE_LOGO = ['image/png', 'image/jpeg', 'image/webp', 'image/svg+xml'];
 import { atrasoSimulado } from '../mock/infra.mock';
 import { fixturesDa, lerEstado } from '../mock/aluno.mock';
 import { aulasDoDia, ehExtra, gravarExtra, lerExtras, lerIdDaAula } from '../mock/aulas.mock';
@@ -1192,9 +1195,22 @@ export const gestaoMock: GestaoService = {
     if (calcularMarca(r.data!).contraste.onAccent < CONTRASTE_MINIMO) {
       throw new FalhaApi('CONTRASTE_INSUFICIENTE');
     }
+    const abertura = aberturaDaMarca(r.data!);
+    if (!calcularAbertura(abertura.fundo, r.data!.corPrincipal).legivel) {
+      throw new FalhaApi('CONTRASTE_INSUFICIENTE', 'fundo da abertura');
+    }
     await gravarAjustes(ctx.academia, { marca: r.data! });
     registrar(ctx.academia, autorDe(ctx), 'marca', 'Publicou a marca');
     return r.data!;
+  },
+
+  async enviarLogo(ctx, arquivo) {
+    exigir(ctx, 'marca:editar');
+    if (!TIPOS_DE_LOGO.includes(arquivo.type)) {
+      throw new FalhaApi('DADOS_INVALIDOS', 'Use PNG, JPG, WebP ou SVG.');
+    }
+    if (arquivo.size > 1024 * 1024) throw new FalhaApi('DADOS_INVALIDOS', 'Use até 1 MB.');
+    return enviarArquivoDev(arquivo);
   },
 
   async formulario(ctx) {

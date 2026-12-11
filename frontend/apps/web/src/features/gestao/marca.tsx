@@ -1,19 +1,25 @@
 'use client';
 
 import { useState, type CSSProperties, type ReactNode } from 'react';
+import { aberturaDaMarca } from '@burpay/contracts';
 import type { Marca } from '@burpay/contracts';
-import { calcularMarca, CONTRASTE_MINIMO, CORES_SUGERIDAS } from '@burpay/tokens';
-import { Banner, Button, Field, Segmented, cn, useToast } from '@burpay/ui';
+import { calcularAbertura, calcularMarca, CONTRASTE_MINIMO, CORES_SUGERIDAS } from '@burpay/tokens';
+import { Banner, Button, Field, Segmented, TelaDeAbertura, cn, useToast } from '@burpay/ui';
 import { Alerta, Check, CheckCirculo, Halter } from '@burpay/ui/icones';
 import { usePainelDoDono, useSalvarMarca } from '@/data/gestao/gestao.hooks';
 import { useAcademiaAtual } from '@/lib/academia/contexto';
 import { textoDoErro } from '@/lib/erros';
+import { propsDaAbertura } from '../abertura/apresentacao';
 import { CabecalhoDaGestao, CascaDaGestao, TituloDeSecao } from './casca';
+import { EditorDaAbertura } from './marca-abertura';
 
 const HEX = /^#[0-9A-Fa-f]{6}$/;
 const razao = (n: number) => n.toFixed(1).replace('.', ',');
 
-/** /dashboard/brand: cor, tema, cantos e frase, com prévia ao vivo e checagem de contraste. */
+/**
+ * /dashboard/brand: cor, tema, cantos, frase e a abertura do app (fundo, logo, animação),
+ * com prévia ao vivo e checagem de contraste.
+ */
 export function MarcaTela() {
   const { academia } = useAcademiaAtual();
   const [m, setM] = useState<Marca>(academia.marca);
@@ -23,6 +29,7 @@ export function MarcaTela() {
   const { mostrar } = useToast();
   const calculada = calcularMarca(m);
   const legivel = calculada.contraste.onAccent >= CONTRASTE_MINIMO;
+  const aberturaLegivel = calcularAbertura(aberturaDaMarca(m).fundo, m.corPrincipal).legivel;
   const mudou = JSON.stringify(m) !== JSON.stringify(academia.marca);
   const ativos = painel.data?.alunos.ativos;
   const tintaAjustada = calculada.cores.accentInk.toUpperCase() !== m.corPrincipal.toUpperCase();
@@ -159,6 +166,8 @@ export function MarcaTela() {
             onChange={(e) => mudar({ frase: e.target.value })}
           />
 
+          <EditorDaAbertura marca={m} aoMudar={(abertura) => mudar({ abertura })} />
+
           <section
             aria-label="Contraste"
             className="flex flex-col gap-1.5 rounded-card border border-solid border-border bg-surface p-3 text-[14px]"
@@ -209,7 +218,9 @@ export function MarcaTela() {
             <Button
               type="submit"
               className="flex-1"
-              disabled={!mudou || !legivel || !m.nomeCurto.trim() || !m.sigla.trim()}
+              disabled={
+                !mudou || !legivel || !aberturaLegivel || !m.nomeCurto.trim() || !m.sigla.trim()
+              }
               carregando={salvar.isPending}
             >
               {ativos ? `PUBLICAR PARA ${ativos} ALUNOS` : 'PUBLICAR MARCA'}
@@ -231,7 +242,7 @@ function Previa({ marca }: { marca: Marca }) {
       <div className="flex flex-col gap-0.5">
         <TituloDeSecao>Pré-visualização ao vivo</TituloDeSecao>
         <span className="text-[14px] text-text-muted">
-          Mude a cor, o tema e os cantos para ver o app mudar
+          Mude a cor, o tema, os cantos e a abertura para ver o app mudar
         </span>
       </div>
       <div
@@ -241,18 +252,7 @@ function Previa({ marca }: { marca: Marca }) {
         className="flex snap-x gap-4 overflow-x-auto pb-2"
       >
         <Celular legenda="Abertura">
-          <div className="flex flex-1 flex-col items-center justify-center gap-3 bg-accent text-on-accent">
-            <span className="flex size-20 items-center justify-center rounded-card border-[3px] border-solid border-current font-display text-[36px] font-extrabold">
-              {marca.sigla}
-            </span>
-            <span className="font-display text-[28px] leading-none font-extrabold uppercase">
-              {marca.nome}
-            </span>
-            <span className="text-[15px]">{marca.frase || ' '}</span>
-          </div>
-          <span className="bg-accent pb-4 text-center text-[11px] text-on-accent opacity-80">
-            com Burpay Gym
-          </span>
+          <PreviaDaAbertura marca={marca} />
         </Celular>
         <Celular legenda="Início">
           <div className="flex flex-col gap-3 p-3">
@@ -330,6 +330,23 @@ function Previa({ marca }: { marca: Marca }) {
         </Celular>
       </div>
     </section>
+  );
+}
+
+/** A abertura de verdade, em miniatura, com "ver de novo" para rever a animação. */
+function PreviaDaAbertura({ marca }: { marca: Marca }) {
+  const [vez, setVez] = useState(0);
+  return (
+    <div className="relative flex flex-1 flex-col">
+      <TelaDeAbertura key={vez} {...propsDaAbertura(marca)} modo="previa" />
+      <button
+        type="button"
+        onClick={() => setVez((v) => v + 1)}
+        className="absolute top-2 right-2 z-10 min-h-8 cursor-pointer rounded-ctl border border-solid border-border bg-surface px-2.5 font-body text-[11px] font-semibold text-text"
+      >
+        Ver de novo
+      </button>
+    </div>
   );
 }
 
