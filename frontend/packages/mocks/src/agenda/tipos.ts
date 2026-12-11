@@ -57,6 +57,52 @@ export interface DadosDoAluno {
   inscricoes?: Inscricao[];
 }
 
+/** O que a equipe sabe de alguém (saúde, notas, frequência). Só a equipe vê. */
+export interface InfoDaEquipe {
+  idade?: number;
+  /** Linha curta para a lista: "Ombro direito: sem overhead pesado". */
+  saude?: string;
+  saudeDetalhe?: string;
+  nota?: string;
+  /** "MM-DD". */
+  aniversario?: string;
+  desde?: string;
+  plano?: string;
+  /** Presenças nas 4 últimas semanas, a mais antiga primeiro. */
+  semanas?: [number, number, number, number];
+  /** Último treino antes de hoje (yyyy-MM-dd). */
+  ultimoTreino?: string;
+  termoPendente?: boolean;
+  diasDeAtraso?: number;
+  /** Dias até a próxima cobrança. */
+  venceEmDias?: number;
+  recordes?: Recorde[];
+}
+
+/** Mensalidade em aberto de alguém da turma que não é conta de exemplo. */
+export interface Devedor {
+  id: string;
+  plano: string;
+  centavos: number;
+  diasDeAtraso: number;
+  venceuEm: string;
+  historico: string | null;
+}
+
+/** Fichas que o professor montou para um aluno (academia). */
+export interface FichasDeExemplo {
+  objetivo: string;
+  semanas: number;
+  fichas: FichaCompleta[];
+  publicadaEm: string | null;
+}
+
+export interface DadosDaEquipe {
+  pessoas: Record<string, InfoDaEquipe>;
+  devedores: Devedor[];
+  fichas: Record<string, FichasDeExemplo>;
+}
+
 export interface FixturesDaAcademia {
   academiaId: string;
   /** Prefixo dos ids de aula: aula-<prefixo>-20261209-1800. */
@@ -83,6 +129,8 @@ export interface FixturesDaAcademia {
   /** Ficha do aluno (academia sem WOD). */
   ficha: ResumoDaFicha | null;
   avisos: ResumoDeAvisos;
+  /** Saúde, notas, frequência e cobranças que a equipe vê. */
+  equipe: DadosDaEquipe;
   /** Ajustes de lotação por aula: "2026-12-09 18:00". */
   ajustes: Record<string, { ocupadas?: number; naFila?: number }>;
 }

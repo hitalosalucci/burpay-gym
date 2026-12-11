@@ -36,6 +36,7 @@ export const academia: Academia = {
     conquistas: true,
     bloqueioAtrasoDias: 5,
     metaMinimaSemanal: 2,
+    prazoChamadaHoras: 2,
   },
   modalidades: [
     { id: 'crossfit', nome: 'CrossFit', cor: 'accent' },
@@ -43,7 +44,7 @@ export const academia: Academia = {
     { id: 'mobilidade', nome: 'Mobilidade', cor: 'info' },
   ],
   liberacoes: {
-    professor: { liberar: [], bloquear: [] },
+    professor: { liberar: ['checkin:encaixar', 'eventos:gerenciar'], bloquear: [] },
     recepcao: { liberar: [], bloquear: [] },
   },
   fechamentos: [

@@ -1,3 +1,4 @@
+import { equipe } from './equipe';
 import { resumos } from '../../conteudo/wod';
 import { eventos, listaDeAvisos, wods } from './conteudo';
 import type { FixturesDaAcademia } from '../../agenda/tipos';
@@ -210,5 +211,6 @@ export const fixtures: FixturesDaAcademia = {
   listaDeAvisos,
   eventos,
   avisos: { naoLidos: 1, destaque: null },
+  equipe,
   ajustes: {},
 };

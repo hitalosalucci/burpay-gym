@@ -143,3 +143,28 @@ describe('relógio simulado', () => {
     expect(aulasBaseDoDia(usina, fx, '2026-12-13')).toEqual([]);
   });
 });
+
+describe('dados da equipe', () => {
+  it('saúde, recordes, fichas e devedores apontam para gente da academia', () => {
+    for (const a of academias) {
+      const fx = fixturesPorAcademia[a.id]!;
+      const ids = new Set([...fx.turma.map((t) => t.id), ...fx.alunos.map((x) => x.contaId)]);
+      for (const [id, info] of Object.entries(fx.equipe.pessoas)) {
+        expect(ids.has(id), `${a.id}: ${id}`).toBe(true);
+        for (const r of info.recordes ?? []) expect(() => Recorde.parse(r)).not.toThrow();
+        if (info.semanas) expect(info.semanas).toHaveLength(4);
+      }
+      for (const d of fx.equipe.devedores) {
+        expect(ids.has(d.id), d.id).toBe(true);
+        expect(d.centavos).toBeGreaterThan(0);
+      }
+      for (const [id, f] of Object.entries(fx.equipe.fichas)) {
+        expect(
+          fx.alunos.some((x) => x.contaId === id),
+          id,
+        ).toBe(true);
+        for (const ficha of f.fichas) expect(() => FichaCompleta.parse(ficha)).not.toThrow();
+      }
+    }
+  });
+});

@@ -1,3 +1,4 @@
+import { equipe } from './equipe';
 import { eventos, fichaCompleta, listaDeAvisos } from './conteudo';
 import type { FixturesDaAcademia } from '../../agenda/tipos';
 import { idDaAula } from '../../agenda/gerar';
@@ -214,5 +215,6 @@ export const fixtures: FixturesDaAcademia = {
   listaDeAvisos,
   eventos,
   avisos: { naoLidos: 0, destaque: null },
+  equipe,
   ajustes: { '2026-12-09 19:30': { ocupadas: 12 } },
 };

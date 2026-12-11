@@ -1,0 +1,100 @@
+import type { DadosDaEquipe } from '../../agenda/tipos';
+
+/** O que a equipe da Usina sabe da turma (quadros professor/Lista, Alunos, Aluno e recepção). */
+export const equipe: DadosDaEquipe = {
+  pessoas: {
+    'tu-marina': {
+      idade: 34,
+      desde: '2026-03-02',
+      plano: 'Livre',
+      saude: 'Ombro direito: sem overhead pesado',
+      saudeDetalhe:
+        'Tendinite no ombro direito (2024). Evitar overhead pesado até nova avaliação. Questionário: 1 sim · atestado enviado em 02/03.',
+      nota: 'Thruster com 25 kg sem dor (08/12). Pode subir 2,5 kg por semana se não reclamar. · Bia',
+      semanas: [3, 4, 3, 4],
+      venceEmDias: 3,
+      recordes: [
+        {
+          id: 'rm-1',
+          movimento: 'Back squat',
+          categoria: 'forca',
+          unidade: 'kg',
+          valor: 85,
+          data: '2026-11-18',
+          anterior: 80,
+        },
+        {
+          id: 'rm-2',
+          movimento: 'Deadlift',
+          categoria: 'forca',
+          unidade: 'kg',
+          valor: 110,
+          data: '2026-10-07',
+          anterior: null,
+        },
+        {
+          id: 'rm-3',
+          movimento: 'Fran',
+          categoria: 'benchmark',
+          unidade: 'tempo',
+          valor: 598,
+          data: '2026-09-16',
+          anterior: null,
+        },
+      ],
+    },
+    'tu-caio': {
+      idade: 29,
+      desde: '2025-08-11',
+      plano: 'Livre',
+      diasDeAtraso: 6,
+      semanas: [3, 2, 2, 1],
+    },
+    'tu-diego': {
+      idade: 41,
+      desde: '2025-02-03',
+      plano: '3x por semana',
+      ultimoTreino: '2026-11-22',
+      semanas: [3, 2, 0, 0],
+    },
+    'tu-fernanda': {
+      idade: 27,
+      desde: '2025-06-20',
+      plano: '2x por semana',
+      ultimoTreino: '2026-11-25',
+      semanas: [3, 1, 0, 0],
+    },
+    'tu-helena': { idade: 38, desde: '2025-09-01', plano: 'Livre', semanas: [4, 4, 2, 1] },
+    'tu-nina': { idade: 25, aniversario: '12-09', semanas: [3, 3, 2, 3] },
+    'tu-lia': {
+      idade: 31,
+      saude: 'Joelho: evitar saltos',
+      saudeDetalhe: 'Condromalácia no joelho esquerdo. Box jump vira step-up.',
+      semanas: [2, 2, 2, 2],
+    },
+    'tu-renata': { idade: 36, plano: '3x por semana', diasDeAtraso: 2, semanas: [3, 3, 3, 2] },
+    'tu-gustavo': { idade: 33, plano: '2x por semana', semanas: [2, 2, 1, 1] },
+    'us-carla': { idade: 28, termoPendente: true },
+    'us-gabi': { idade: 30, nota: 'RX desde outubro. Pede para treinar muscle-up.' },
+    'us-rafa': { idade: 32, aniversario: '03-14' },
+  },
+  devedores: [
+    {
+      id: 'tu-caio',
+      plano: 'Livre · mensal',
+      centavos: 28900,
+      diasDeAtraso: 6,
+      venceuEm: '2026-12-03',
+      historico: 'Pix enviado 2 vezes, sem resposta.',
+    },
+    {
+      id: 'tu-renata',
+      plano: '3x por semana · mensal',
+      centavos: 22900,
+      diasDeAtraso: 2,
+      venceuEm: '2026-12-07',
+      historico: null,
+    },
+  ],
+  fichas: {},
+};

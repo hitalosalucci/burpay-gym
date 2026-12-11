@@ -1,3 +1,4 @@
+import { equipe } from './equipe';
 import { resumos } from '../../conteudo/wod';
 import { eventos, listaDeAvisos, recordesDoRafa, wods } from './conteudo';
 import type { FixturesDaAcademia } from '../../agenda/tipos';
@@ -58,7 +59,7 @@ export const fixtures: FixturesDaAcademia = {
       dias: [1, 3, 5],
       hora: '12:00',
       modalidadeId: 'crossfit',
-      coachId: 'co-lu',
+      coachId: 'us-bia',
       capacidade: 12,
       sala: 'Sala 1',
       duracaoMin: 60,
@@ -85,7 +86,7 @@ export const fixtures: FixturesDaAcademia = {
       dias: SEG_SEX,
       hora: '19:00',
       modalidadeId: 'crossfit',
-      coachId: 'co-davi',
+      coachId: 'us-bia',
       capacidade: 16,
       sala: 'Sala 1',
       duracaoMin: 60,
@@ -320,6 +321,7 @@ export const fixtures: FixturesDaAcademia = {
       inicio: '2026-12-19T09:00:00-03:00',
     },
   },
+  equipe,
   ajustes: {
     '2026-12-09 18:00': { ocupadas: 10 },
     '2026-12-10 07:00': { ocupadas: 13 },

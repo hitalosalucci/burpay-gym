@@ -28,3 +28,4 @@ export const fixturesPorAcademia: Record<string, FixturesDaAcademia> = {
   [fxMare.academiaId]: fxMare,
   [fxForja.academiaId]: fxForja,
 };
+export { wod as montarWod, resumos } from './conteudo/wod';
