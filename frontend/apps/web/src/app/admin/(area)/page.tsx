@@ -1,8 +1,5 @@
-import { PaginaDeTeste } from '@/componentes/pagina-de-teste';
-import { sessaoDoServidor } from '@/data/sessao/sessao.servidor';
+import { AcademiasDaPlataformaTela } from '@/features/admin/academias';
 
-export default async function PaginaAdmin() {
-  return (
-    <PaginaDeTeste grupo="super-admin" academia={null} sessao={await sessaoDoServidor(null)} />
-  );
+export default function PaginaAdmin() {
+  return <AcademiasDaPlataformaTela />;
 }
