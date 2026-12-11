@@ -69,6 +69,7 @@ test.describe('fundação', () => {
     await expect(page).toHaveURL(url.admin('/entrar'));
     await entrarComo(page, 'pl-lia');
     await expect(page).toHaveURL(url.admin('/'));
-    await expect(page.getByTestId('teste-perfil')).toHaveText('Lia Moraes · superadmin');
+    await expect(page.getByRole('heading', { name: /^academias$/i })).toBeVisible();
+    expect(await corPrincipal(page)).toBe('#3D5AFE');
   });
 });
