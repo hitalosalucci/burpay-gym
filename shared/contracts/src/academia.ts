@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Id, Slug } from './comum';
+import { Centavos, DataISO, HoraMinuto, Id, Slug } from './comum';
 import { Liberacoes } from './permissoes';
 
 /** Slugs que nunca podem ser academia (ADR 0003). */
@@ -10,6 +10,7 @@ export const SLUGS_RESERVADOS = [
   'entrar',
   '_next',
   'sw.js',
+  'serwist',
   'manifest.webmanifest',
   'static',
   'assets',
@@ -79,8 +80,14 @@ export const RegrasAgenda = z.object({
   /** Confirmação obrigatória na véspera, só nos horários marcados. */
   confirmacaoVespera: z.object({
     ativa: z.boolean(),
-    horarios: z.array(z.string().regex(/^\d{2}:\d{2}$/)),
+    horarios: z.array(HoraMinuto),
+    /** Hora da véspera em que sai o aviso. */
+    aviso: HoraMinuto,
+    /** Hora da véspera em que a confirmação fecha; depois, a vaga vai para a fila. */
+    prazo: HoraMinuto,
   }),
+  /** Preço da aula avulsa, em centavos (quando `avulsaPix`). */
+  precoAvulsaCentavos: Centavos,
   ranking: z.boolean(),
   conquistas: z.boolean(),
   /** Dias de atraso até bloquear o check-in. */
@@ -112,6 +119,8 @@ export const Academia = z.object({
   regras: RegrasAgenda,
   modalidades: z.array(Modalidade).min(1),
   liberacoes: Liberacoes,
+  /** Dias fechados (feriados, recesso): o dia some da agenda e não quebra a sequência. */
+  fechamentos: z.array(z.object({ data: DataISO, motivo: z.string().min(1) })),
   contato: z.object({
     endereco: z.string(),
     whatsapp: z.string().optional(),

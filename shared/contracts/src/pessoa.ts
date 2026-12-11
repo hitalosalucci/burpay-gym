@@ -42,3 +42,17 @@ export const ContaPlataforma = z.object({
   perfis: z.array(PerfilPlataforma).min(1),
 });
 export type ContaPlataforma = z.infer<typeof ContaPlataforma>;
+
+/** Pessoa numa lista de aula (quem vai, chamada). Só o necessário para mostrar o rosto e o nome. */
+export const Participante = z.object({
+  id: Id,
+  nome: z.string().min(1),
+  iniciais: z.string().min(1).max(3),
+  corAvatar: CorAvatar,
+  foto: z.string().optional(),
+  /** Primeira aula na academia: a lista mostra a etiqueta "1ª aula". */
+  primeiraAula: z.boolean(),
+  /** É a pessoa logada. */
+  voce: z.boolean(),
+});
+export type Participante = z.infer<typeof Participante>;

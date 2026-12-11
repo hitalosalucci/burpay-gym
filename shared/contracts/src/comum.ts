@@ -12,6 +12,10 @@ export type DataHoraISO = z.infer<typeof DataHoraISO>;
 export const DataISO = z.iso.date();
 export type DataISO = z.infer<typeof DataISO>;
 
+/** Hora do dia, sem data: 18:00. */
+export const HoraMinuto = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
+export type HoraMinuto = z.infer<typeof HoraMinuto>;
+
 /** Dinheiro em centavos inteiros: 22900 = R$ 229,00. */
 export const Centavos = z.number().int();
 export type Centavos = z.infer<typeof Centavos>;
