@@ -1,6 +1,25 @@
 import { describe, expect, it } from 'vitest';
-import { Academia, ContaPlataforma, Usuario } from '@burpay/contracts';
-import { academias, pessoas, superadmins } from './index';
+import {
+  Academia,
+  Assinatura,
+  Checkin,
+  ContaPlataforma,
+  Convite,
+  FormularioCadastro,
+  Plano,
+  ResumoDaFicha,
+  ResumoDeAvisos,
+  TreinoDoDia,
+  Usuario,
+} from '@burpay/contracts';
+import {
+  academias,
+  aulaBasePorId,
+  aulasBaseDoDia,
+  fixturesPorAcademia,
+  pessoas,
+  superadmins,
+} from './index';
 import { AGORA_PADRAO, agora, avancarRelogio, zerarRelogio } from './relogio';
 
 describe('fixtures seguem o contrato', () => {
@@ -47,5 +66,56 @@ describe('relógio simulado', () => {
     avancarRelogio(60 * 60 * 1000);
     expect(agora().getTime() - Date.parse(AGORA_PADRAO)).toBe(3600000);
     zerarRelogio();
+  });
+
+  it('grade, planos, alunos, convites e formulário seguem o contrato', () => {
+    for (const a of academias) {
+      const fx = fixturesPorAcademia[a.id]!;
+      expect(fx, a.id).toBeDefined();
+      for (const p of fx.planos) expect(() => Plano.parse(p), p.id).not.toThrow();
+      for (const c of fx.convites) expect(() => Convite.parse(c), c.codigo).not.toThrow();
+      for (const t of fx.treinos) expect(() => TreinoDoDia.parse(t)).not.toThrow();
+      if (fx.ficha) expect(() => ResumoDaFicha.parse(fx.ficha)).not.toThrow();
+      expect(() => FormularioCadastro.parse(fx.formulario)).not.toThrow();
+      expect(() => ResumoDeAvisos.parse(fx.avisos)).not.toThrow();
+      for (const aluno of fx.alunos) {
+        expect(
+          pessoas.some((p) => p.id === aluno.contaId && p.academiaId === a.id),
+          aluno.contaId,
+        ).toBe(true);
+        if (aluno.assinatura) {
+          expect(() => Assinatura.parse(aluno.assinatura)).not.toThrow();
+          expect(fx.planos.some((p) => p.id === aluno.assinatura!.planoId)).toBe(true);
+        }
+        for (const c of aluno.checkins) {
+          expect(() => Checkin.parse(c)).not.toThrow();
+          expect(aulaBasePorId(a, fx, c.aulaId), c.aulaId).not.toBeNull();
+        }
+      }
+      for (const c of fx.convites) {
+        if (c.primeiraAulaId) expect(aulaBasePorId(a, fx, c.primeiraAulaId)).not.toBeNull();
+      }
+    }
+  });
+
+  it('gera a grade da semana: aulas no dia útil, nada no Natal', () => {
+    const usina = academias[0]!;
+    const fx = fixturesPorAcademia[usina.id]!;
+    const quarta = aulasBaseDoDia(usina, fx, '2026-12-09');
+    expect(quarta.map((x) => x.inicio.slice(11, 16))).toEqual([
+      '09:00',
+      '10:00',
+      '15:00',
+      '20:00',
+      '21:00',
+      '22:00',
+    ]);
+    expect(quarta.find((x) => x.id === 'aula-usina-20261209-1800')?.ocupadas).toBe(10);
+    expect(quarta.find((x) => x.id === 'aula-usina-20261209-1900')).toMatchObject({
+      ocupadas: 16,
+      naFila: 3,
+    });
+    expect(aulasBaseDoDia(usina, fx, '2026-12-25')).toEqual([]);
+    expect(aulasBaseDoDia(usina, fx, '2026-12-13')).toEqual([]);
   });
 });

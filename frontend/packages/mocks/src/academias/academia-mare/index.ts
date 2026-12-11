@@ -25,7 +25,8 @@ export const academia: Academia = {
     presenca: 'checkin',
     fila: true,
     avulsaPix: true,
-    confirmacaoVespera: { ativa: false, horarios: [] },
+    confirmacaoVespera: { ativa: false, horarios: [], aviso: '20:00', prazo: '22:00' },
+    precoAvulsaCentavos: 3500,
     ranking: false,
     conquistas: true,
     bloqueioAtrasoDias: 10,
@@ -35,10 +36,15 @@ export const academia: Academia = {
     { id: 'musculacao', nome: 'Musculação', cor: 'accent' },
     { id: 'funcional', nome: 'Funcional', cor: 'secondary' },
     { id: 'pilates', nome: 'Pilates', cor: 'info' },
+    { id: 'spinning', nome: 'Spinning', cor: 'accent' },
   ],
   liberacoes: {
     professor: { liberar: ['financeiro:ver'], bloquear: [] },
   },
+  fechamentos: [
+    { data: '2026-12-25', motivo: 'Natal' },
+    { data: '2027-01-01', motivo: 'Ano-novo' },
+  ],
   contato: {
     endereco: 'Av. Ana Costa, 480 · Gonzaga, Santos',
     whatsapp: '13991234567',

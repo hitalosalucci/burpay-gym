@@ -26,7 +26,8 @@ export const academia: Academia = {
     presenca: 'chamada',
     fila: false,
     avulsaPix: false,
-    confirmacaoVespera: { ativa: false, horarios: [] },
+    confirmacaoVespera: { ativa: false, horarios: [], aviso: '20:00', prazo: '22:00' },
+    precoAvulsaCentavos: 5000,
     ranking: true,
     conquistas: false,
     bloqueioAtrasoDias: 3,
@@ -39,6 +40,10 @@ export const academia: Academia = {
   liberacoes: {
     professor: { liberar: ['checkin:encaixar'], bloquear: ['avisos:publicar'] },
   },
+  fechamentos: [
+    { data: '2026-12-25', motivo: 'Natal' },
+    { data: '2027-01-01', motivo: 'Ano-novo' },
+  ],
   contato: {
     endereco: 'Rua Pernambuco, 900 · Savassi, Belo Horizonte',
     instagram: '@forjabarbell',

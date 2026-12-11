@@ -25,7 +25,13 @@ export const academia: Academia = {
     presenca: 'checkin',
     fila: true,
     avulsaPix: true,
-    confirmacaoVespera: { ativa: true, horarios: ['06:00', '07:00'] },
+    confirmacaoVespera: {
+      ativa: true,
+      horarios: ['06:00', '07:00'],
+      aviso: '20:00',
+      prazo: '22:00',
+    },
+    precoAvulsaCentavos: 4500,
     ranking: true,
     conquistas: true,
     bloqueioAtrasoDias: 5,
@@ -40,6 +46,10 @@ export const academia: Academia = {
     professor: { liberar: [], bloquear: [] },
     recepcao: { liberar: [], bloquear: [] },
   },
+  fechamentos: [
+    { data: '2026-12-25', motivo: 'Natal' },
+    { data: '2027-01-01', motivo: 'Ano-novo' },
+  ],
   contato: {
     endereco: 'Rua dos Pinheiros, 1200 · Pinheiros, São Paulo',
     whatsapp: '11940028922',
@@ -69,6 +79,17 @@ export const pessoas: Usuario[] = [
     celular: '11976543210',
     perfis: ['aluno'],
     corAvatar: 4,
+  },
+  {
+    id: 'us-gabi',
+    academiaId: 'ac-usina',
+    nome: 'Gabi Rocha',
+    apelido: 'Gabi',
+    iniciais: 'GR',
+    email: 'gabi.rocha@email.com',
+    celular: '11932109876',
+    perfis: ['aluno'],
+    corAvatar: 3,
   },
   {
     id: 'us-bia',
