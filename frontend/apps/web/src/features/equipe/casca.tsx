@@ -72,7 +72,10 @@ export function CascaDaEquipe({
   const abas = useAbasDaEquipe();
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col">
-      <main className={cn('flex flex-1 flex-col gap-4 px-4 pt-4 pb-[calc(72px+16px)]', className)}>
+      <main
+        data-tela
+        className={cn('flex flex-1 flex-col gap-4 px-4 pt-4 pb-[calc(72px+16px)]', className)}
+      >
         {semInternet ? (
           <Banner tom="atencao" icone={SemSinal}>
             Sem internet. Mostrando o que ficou salvo; mudanças esperam a conexão.

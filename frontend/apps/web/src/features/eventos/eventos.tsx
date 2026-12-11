@@ -63,7 +63,7 @@ export function Eventos() {
           }
         />
       ) : (
-        <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
+        <ul data-entrada className="m-0 flex list-none flex-col gap-2.5 p-0">
           {lista.map((e) => (
             <li key={e.id}>
               <CartaoDoEvento e={e} />

@@ -202,7 +202,7 @@ function Atencao({ p }: { p: PainelDoDono }) {
   return (
     <section aria-labelledby="atencao" className="flex flex-col gap-2">
       <TituloDeSecao id="atencao">Precisa de atenção</TituloDeSecao>
-      <ul className="m-0 flex list-none flex-col gap-2 p-0 lg:grid lg:grid-cols-2">
+      <ul data-entrada className="m-0 flex list-none flex-col gap-2 p-0 lg:grid lg:grid-cols-2">
         {p.alertas.map((a) => {
           const Icone = TOM[a.tom].icone;
           return (

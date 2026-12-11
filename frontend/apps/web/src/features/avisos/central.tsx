@@ -93,7 +93,7 @@ export function CentralDeAvisos() {
           }
         />
       ) : (
-        <ul className="m-0 flex list-none flex-col p-0">
+        <ul data-entrada className="m-0 flex list-none flex-col p-0">
           {lista.map((a) => (
             <li key={a.id}>
               <LinkAcademia

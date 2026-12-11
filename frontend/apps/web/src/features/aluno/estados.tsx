@@ -68,7 +68,10 @@ export function TopoDaTela({
 /** Página interna sem abas (telas que saem de uma aba): coluna central com respiro. */
 export function TelaInterna({ children }: { children: ReactNode }) {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 pt-5 pb-8">
+    <main
+      data-tela
+      className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 pt-5 pb-8"
+    >
       {children}
     </main>
   );

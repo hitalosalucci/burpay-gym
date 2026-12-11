@@ -161,6 +161,73 @@
     }
   }
 
+  /* Movimento do app (ADR 0010): curto, só transform e opacity, uma vez por ação. */
+  --animate-tela: tela 240ms var(--curva-saida) both;
+  --animate-entrar: entrar 320ms var(--curva-saida) both;
+  --animate-icone-pop: icone-pop 380ms var(--curva-saida) both;
+  --animate-indicador: indicador 280ms var(--curva-saida) both;
+  --animate-onda: onda 700ms var(--curva-saida) both;
+  --animate-acender: acender 600ms var(--curva-saida) both;
+  --animate-balancar: balancar 800ms ease-in-out 300ms both;
+  --animate-celula: celula 360ms var(--curva-saida) both;
+  @keyframes tela {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  @keyframes entrar {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes icone-pop {
+    40% {
+      transform: scale(1.22) translateY(-2px);
+    }
+  }
+  @keyframes indicador {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes onda {
+    from {
+      opacity: 0.55;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 0;
+      transform: scale(2.2);
+    }
+  }
+  @keyframes acender {
+    0% {
+      opacity: 0.3;
+      transform: scale(0.5) rotate(-12deg);
+    }
+    60% {
+      transform: scale(1.18) rotate(4deg);
+    }
+  }
+  @keyframes balancar {
+    20%,
+    60% {
+      transform: rotate(14deg);
+    }
+    40%,
+    80% {
+      transform: rotate(-10deg);
+    }
+  }
+  @keyframes celula {
+    from {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+  }
+
   /* Barra do "Desfazer" no toast: esvazia no tempo do toast (--duracao). */
   --animate-contagem: contagem var(--duracao, 5s) linear forwards;
   @keyframes contagem {
@@ -174,6 +241,41 @@
 }
 
 @custom-variant tema-claro ([data-theme='claro'] &);
+
+/*
+ * Entrada escalonada dos cards de uma lista: marque o contêiner com `data-entrada`.
+ * Só os 8 primeiros esperam; o resto entra junto (lista longa não fica lenta).
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-entrada] > * {
+    animation: var(--animate-entrar);
+  }
+  [data-entrada] > :nth-child(2) {
+    animation-delay: 40ms;
+  }
+  [data-entrada] > :nth-child(3) {
+    animation-delay: 80ms;
+  }
+  [data-entrada] > :nth-child(4) {
+    animation-delay: 120ms;
+  }
+  [data-entrada] > :nth-child(5) {
+    animation-delay: 160ms;
+  }
+  [data-entrada] > :nth-child(6) {
+    animation-delay: 200ms;
+  }
+  [data-entrada] > :nth-child(7) {
+    animation-delay: 240ms;
+  }
+  [data-entrada] > :nth-child(n + 8) {
+    animation-delay: 280ms;
+  }
+  /* Conteúdo de cada tela ao trocar de menu; a barra de abas fica parada. */
+  [data-tela] {
+    animation: var(--animate-tela);
+  }
+}
 
 /* Abertura já vista nesta aba (script antes da pintura): não pisca na recarga. */
 html[data-abertura-vista] [data-abertura]:not([data-boas-vindas]) {

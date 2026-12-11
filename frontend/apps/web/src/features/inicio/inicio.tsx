@@ -58,7 +58,7 @@ export function rotaDaFolha(aula: Pick<AulaParaAluno, 'id' | 'inicio'>, folha?: 
 export function Inicio() {
   const { academia } = useAcademiaAtual();
   return (
-    <CascaDoAluno aba="inicio">
+    <CascaDoAluno entrada aba="inicio">
       <Cabecalho />
       <AvisoObrigatorio />
       <Destaque />
@@ -94,7 +94,12 @@ function Cabecalho() {
         aria-label={novos ? `Avisos, ${plural(novos, 'novo', 'novos')}` : 'Avisos'}
         className="relative flex size-11 shrink-0 items-center justify-center rounded-ctl border border-solid border-border bg-surface text-text"
       >
-        <Sino tamanho={22} />
+        {/* Com aviso novo, o sino balança uma vez ao abrir o início. */}
+        <span
+          className={novos ? 'flex origin-top animate-balancar motion-reduce:animate-none' : 'flex'}
+        >
+          <Sino tamanho={22} />
+        </span>
         {novos ? (
           <span
             aria-hidden

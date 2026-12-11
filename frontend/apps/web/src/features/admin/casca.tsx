@@ -144,7 +144,10 @@ export function CascaDaPlataforma({
             </ul>
           </nav>
         </header>
-        <main className="flex flex-1 flex-col gap-5 px-4 pt-5 pb-10 lg:gap-6 lg:px-8 lg:pt-7">
+        <main
+          data-tela
+          className="flex flex-1 flex-col gap-5 px-4 pt-5 pb-10 lg:gap-6 lg:px-8 lg:pt-7"
+        >
           {semInternet ? (
             <Banner tom="atencao" icone={SemSinal}>
               Sem internet. Mostrando o que ficou salvo; mudanças esperam a conexão.

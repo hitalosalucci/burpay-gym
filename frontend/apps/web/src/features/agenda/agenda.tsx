@@ -146,7 +146,9 @@ export function Agenda() {
               className="inline-flex h-8 items-center gap-1.5 rounded-ctl bg-streak-soft px-2.5 text-[13px] font-bold text-streak"
               aria-label={`${plural(semana.data.sequencia, 'semana', 'semanas')} seguidas na meta`}
             >
-              <Chama tamanho={16} espessura={2.2} />
+              <span className="flex animate-acender motion-reduce:animate-none">
+                <Chama tamanho={16} espessura={2.2} />
+              </span>
               {semana.data.sequencia}
             </span>
           ) : null}
@@ -261,7 +263,12 @@ export function Agenda() {
           const aulas = filtradas.filter((a) => horaDe(a) >= de && horaDe(a) < p.ate);
           if (!aulas.length) return null;
           return (
-            <section key={p.rotulo} aria-label={p.rotulo} className="flex flex-col gap-2">
+            <section
+              key={p.rotulo}
+              aria-label={p.rotulo}
+              data-entrada
+              className="flex flex-col gap-2"
+            >
               <span className="text-[11px] font-bold tracking-[1px] text-text-muted">
                 {p.rotulo}
               </span>

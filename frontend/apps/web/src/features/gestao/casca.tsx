@@ -200,6 +200,7 @@ export function CascaDaGestao({
       <BarraLateral atual={secao} />
       <div className="mx-auto flex w-full max-w-md min-w-0 flex-1 flex-col lg:max-w-none">
         <main
+          data-tela
           className={cn(
             'flex flex-1 flex-col gap-4 px-4 pt-4 pb-[calc(72px+16px)] lg:gap-6 lg:px-8 lg:pt-7 lg:pb-10',
             className,

@@ -138,10 +138,19 @@ export function DetalheDaAula({
     <div className="flex flex-col gap-3.5">
       {recemFeito || guardado ? (
         <div className="flex items-center gap-3" role="status">
-          <Carimbo className="flex size-14 shrink-0 -rotate-6 items-center justify-center rounded-card bg-accent text-on-accent">
-            {guardado ? <Ampulheta tamanho={30} /> : <Check tamanho={34} espessura={3} />}
-          </Carimbo>
-          <span className="flex flex-col">
+          <span className="relative flex shrink-0">
+            {/* Onda da cor da academia saindo do carimbo: o check-in "bateu". */}
+            {guardado ? null : (
+              <span
+                aria-hidden
+                className="absolute inset-0 animate-onda rounded-card bg-accent motion-reduce:hidden"
+              />
+            )}
+            <Carimbo className="relative flex size-14 shrink-0 -rotate-6 items-center justify-center rounded-card bg-accent text-on-accent">
+              {guardado ? <Ampulheta tamanho={30} /> : <Check tamanho={34} espessura={3} />}
+            </Carimbo>
+          </span>
+          <span className="flex animate-entrar flex-col [animation-delay:120ms] motion-reduce:animate-none">
             <span className="font-display text-[32px] leading-none font-extrabold">
               {guardado ? 'CHECK-IN GUARDADO' : 'CHECK-IN FEITO'}
             </span>
