@@ -5,7 +5,11 @@ import {
   formatarData,
   formatarDiaCurto,
   formatarDuracao,
+  formatarHaQuanto,
   formatarHora,
+  formatarKg,
+  formatarMesPorExtenso,
+  formatarTempo,
   formatarMesAno,
   formatarPreco,
   formatarReais,
@@ -79,5 +83,27 @@ describe('números e textos', () => {
     expect(nomeCurto('Rafa')).toBe('Rafa');
     expect(iniciais('Marina Alves')).toBe('MA');
     expect(iniciais('bia')).toBe('B');
+  });
+});
+
+describe('formatos da Fase 4', () => {
+  it('tempo e carga', () => {
+    expect(formatarTempo(462)).toBe('7:42');
+    expect(formatarTempo(462, true)).toBe('07:42');
+    expect(formatarKg(57.5)).toBe('57,5 kg');
+    expect(formatarKg(125)).toBe('125 kg');
+  });
+
+  it('mês por extenso', () => {
+    expect(formatarMesPorExtenso('2026-03-02T12:00:00-03:00')).toBe('março de 2026');
+  });
+
+  it('há quanto tempo, como a central de avisos mostra', () => {
+    expect(formatarHaQuanto('2026-12-09T16:50:00-03:00', AGORA)).toBe('agora');
+    expect(formatarHaQuanto('2026-12-09T16:35:00-03:00', AGORA)).toBe('15 min');
+    expect(formatarHaQuanto('2026-12-09T14:50:00-03:00', AGORA)).toBe('2 h');
+    expect(formatarHaQuanto('2026-12-08T22:00:00-03:00', AGORA)).toBe('ontem');
+    expect(formatarHaQuanto('2026-12-07T08:00:00-03:00', AGORA)).toBe('seg');
+    expect(formatarHaQuanto('2026-11-30T12:00:00-03:00', AGORA)).toBe('30/11');
   });
 });

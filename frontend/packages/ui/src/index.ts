@@ -4,6 +4,7 @@
  */
 export { cn } from './cn';
 export * from './achievement-badge';
+export * from './activity-grid';
 export * from './attendees-sheet';
 export * from './avatar';
 export * from './avatar-stack';
@@ -28,6 +29,7 @@ export * from './otp';
 export * from './pix-qr';
 export * from './presence-check';
 export * from './radio-cards';
+export * from './rank-list';
 export * from './search-field';
 export * from './segmented';
 export * from './sheet';

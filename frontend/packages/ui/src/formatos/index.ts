@@ -121,3 +121,37 @@ export function iniciais(nome: string): string {
   const ultima = partes.length > 1 ? partes[partes.length - 1]!.charAt(0) : '';
   return (primeira + ultima).toUpperCase();
 }
+
+/** "7:42" a partir de segundos; com `zeros`, "07:42". */
+export function formatarTempo(segundos: number, zeros = false): string {
+  const m = Math.floor(segundos / 60);
+  const s = String(Math.round(segundos % 60)).padStart(2, '0');
+  return `${zeros ? String(m).padStart(2, '0') : m}:${s}`;
+}
+
+/** "57,5 kg", "125 kg". */
+export function formatarKg(kg: number): string {
+  return `${String(Math.round(kg * 10) / 10).replace('.', ',')} kg`;
+}
+
+/** "março de 2026" */
+export function formatarMesPorExtenso(m: Momento, fuso = FUSO_PADRAO): string {
+  return format(noFuso(m, fuso), "MMMM 'de' yyyy", { locale: ptBR });
+}
+
+/**
+ * Há quanto tempo, curto, como a central de avisos mostra: "agora", "15 min", "2 h", "ontem",
+ * o dia da semana nesta semana ("seg") e a data antes disso ("02/12").
+ */
+export function formatarHaQuanto(m: Momento, agora: Momento, fuso = FUSO_PADRAO): string {
+  const ms = new Date(agora).getTime() - new Date(m).getTime();
+  const dias = -diasAte(m, agora, fuso);
+  if (dias <= 0) {
+    if (ms < 60_000) return 'agora';
+    if (ms < 3_600_000) return `${Math.floor(ms / 60_000)} min`;
+    return `${Math.floor(ms / 3_600_000)} h`;
+  }
+  if (dias === 1) return 'ontem';
+  if (dias < 7) return format(noFuso(m, fuso), 'EEEE', { locale: ptBR }).slice(0, 3);
+  return formatarData(m, fuso);
+}
