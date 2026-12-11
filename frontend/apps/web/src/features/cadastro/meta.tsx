@@ -7,8 +7,10 @@ import { useAcademiaAtual } from '@/lib/academia/contexto';
 import { Stepper } from '@burpay/ui';
 import { TelaDoPasso, useFluxoDoCadastro, usePrecisaDeConta } from './fluxo';
 
-const MIN = 2;
-const MAX = 6;
+export const META_MIN = 2;
+export const META_MAX = 6;
+const MIN = META_MIN;
+const MAX = META_MAX;
 const LETRAS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
 /** Dias de exemplo para cada meta, de segunda (0) a domingo (6). */
 const EXEMPLO: Record<number, number[]> = {
@@ -53,7 +55,6 @@ function EscolherMeta({ inicial }: { inicial: number | null }) {
   const salvarMeta = useSalvarMeta();
   const minimo = Math.max(MIN, academia.regras.metaMinimaSemanal);
   const [meta, setMeta] = useState(Math.min(MAX, Math.max(minimo, inicial ?? 3)));
-  const dias = EXEMPLO[meta] ?? [];
 
   async function continuar() {
     await salvarMeta.mutateAsync(meta);
@@ -74,11 +75,40 @@ function EscolherMeta({ inicial }: { inicial: number | null }) {
         </h1>
         <p className="m-0 text-[16px] leading-[1.45] text-text-muted">Dá para mudar depois.</p>
       </div>
+      <QuadroDaMeta meta={meta} min={minimo} max={MAX} aoMudar={setMeta} />
+      <Button
+        bloco
+        className="mt-auto"
+        onClick={() => void continuar()}
+        carregando={salvarMeta.isPending || fluxo.salvando}
+      >
+        CONTINUAR
+      </Button>
+    </div>
+  );
+}
+
+/** Stepper da meta com a semana de exemplo e a dica. Usado no cadastro e na conta. */
+export function QuadroDaMeta({
+  meta,
+  min,
+  max,
+  aoMudar,
+}: {
+  meta: number;
+  min: number;
+  max: number;
+  aoMudar: (meta: number) => void;
+}) {
+  const { academia } = useAcademiaAtual();
+  const dias = EXEMPLO[meta] ?? [];
+  return (
+    <>
       <Stepper
         valor={meta}
-        min={minimo}
-        max={MAX}
-        aoMudar={setMeta}
+        min={min}
+        max={max}
+        aoMudar={aoMudar}
         unidade="dias por semana"
         rotuloMenos="Menos um dia"
         rotuloMais="Mais um dia"
@@ -101,14 +131,6 @@ function EscolherMeta({ inicial }: { inicial: number | null }) {
           {dica(meta, academia.marca.nomeCurto)}
         </p>
       </div>
-      <Button
-        bloco
-        className="mt-auto"
-        onClick={() => void continuar()}
-        carregando={salvarMeta.isPending || fluxo.salvando}
-      >
-        CONTINUAR
-      </Button>
-    </div>
+    </>
   );
 }

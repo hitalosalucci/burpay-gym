@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { academiaDoServidor } from '@/data/academias/academias.servidor';
 import { sessaoDoServidor } from '@/data/sessao/sessao.servidor';
-import { podeEntrar, type Area } from '@/lib/acesso';
+import type { PerfilAcademia } from '@burpay/contracts';
+import { INICIO_DO_PERFIL, podeEntrar, type Area } from '@/lib/acesso';
 import { SemAcesso } from './estados/sem-acesso';
 
 const NOMES: Record<Area, string> = {
@@ -26,7 +27,20 @@ export async function GuardaDeArea({
   if (!academia) notFound();
   const sessao = await sessaoDoServidor(academia.id);
   if (!podeEntrar(sessao, area)) {
-    return <SemAcesso nomeCurto={academia.marca.nomeCurto} area={NOMES[area]} />;
+    const atual = (sessao?.perfilAtivo ?? null) as PerfilAcademia | null;
+    const trocarPara =
+      (sessao?.perfis.find(
+        (p) => p !== atual && podeEntrar({ ...sessao, perfilAtivo: p }, area),
+      ) as PerfilAcademia | undefined) ?? null;
+    return (
+      <SemAcesso
+        nomeCurto={academia.marca.nomeCurto}
+        area={NOMES[area]}
+        atual={atual}
+        trocarPara={trocarPara}
+        inicio={atual && atual in INICIO_DO_PERFIL ? INICIO_DO_PERFIL[atual] : null}
+      />
+    );
   }
   return children;
 }
