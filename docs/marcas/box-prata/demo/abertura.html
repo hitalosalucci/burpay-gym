@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Box Prata · abertura (demo)</title>
+<link rel="stylesheet" href="../css/marca-movimento.css">
+<style>
+  :root { --font-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; }
+  body { margin: 0; background: #000; font-family: Barlow, system-ui, sans-serif; }
+  .local { position: absolute; left: 0; right: 0; bottom: 96px; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: 4px; color: #f2f2ef; text-shadow: 0 1px 8px rgb(0 0 0 / .9); }
+  .trilho { position: absolute; left: 50%; bottom: 72px; width: 120px; height: 3px; translate: -50% 0; border-radius: 2px; background: rgb(242 242 239 / .16); overflow: hidden; }
+  .trilho > div { width: 100%; height: 100%; background: #e01b24; }
+  .dica { position: fixed; top: 12px; left: 12px; z-index: 200; font: 12px/1.4 system-ui, sans-serif; color: #9aa1ab; }
+  .dica a { color: #e6444b; }
+</style>
+</head>
+<body>
+<!--
+  Demo estática da abertura do Box Prata (ADR 0023). Abra direto no navegador.
+  Parâmetros: ?fundo=pedra|fogo|noite  &animacao=bater-asas|acender|sem-movimento  &brasas=0
+  Toque na tela para tocar de novo.
+-->
+<p class="dica">Demo · <a href="?fundo=pedra">pedra</a> · <a href="?fundo=fogo">fogo</a> · <a href="?fundo=noite">noite</a> · <a href="?animacao=acender">acender</a> · <a href="?animacao=sem-movimento">sem movimento</a></p>
+<main id="palco" class="marca-abertura" data-fundo="pedra" data-animacao="bater-asas" aria-label="Abrindo o app da Box Prata">
+  <img class="marca-fundo" data-tipo="pedra" src="../assets/texturas/pedra-vulcanica.webp" alt="">
+  <div class="marca-veu"></div>
+  <div id="fogo" aria-hidden="true">
+    <div class="marca-calor"></div>
+    <img class="marca-chama marca-chama-b" src="../assets/texturas/fogo.webp" alt="">
+    <img class="marca-chama marca-chama-a" src="../assets/texturas/fogo.webp" alt="">
+  </div>
+  <div class="marca-halo" aria-hidden="true"></div>
+  <div id="brasas" aria-hidden="true"></div>
+  <div class="marca-logo" role="img" aria-label="Box Prata" style="--pivo-esq: 43.58% 44.98%; --pivo-dir: 55.95% 44.98%">
+    <img class="marca-asa-esq" src="../assets/animacao/fenix-oficial-asa-esquerda-800.webp" alt="">
+    <img class="marca-asa-dir" src="../assets/animacao/fenix-oficial-asa-direita-800.webp" alt="">
+    <img class="marca-corpo" src="../assets/animacao/fenix-oficial-corpo-800.webp" alt="">
+  </div>
+  <p class="marca-frase">SUPERE SEUS LIMITES</p>
+  <span class="local">JERÔNIMO MONTEIRO · ES</span>
+  <div class="trilho" aria-hidden="true"><div class="marca-barra"></div></div>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const palco = document.getElementById('palco');
+  const fundo = q.get('fundo') || 'pedra';
+  palco.dataset.fundo = fundo;
+  palco.dataset.animacao = q.get('animacao') || 'bater-asas';
+  const pedra = palco.querySelector('.marca-fundo');
+  if (fundo !== 'pedra') pedra.style.display = 'none';
+  if (fundo === 'noite') document.getElementById('fogo').style.display = 'none';
+  // 20 brasas com posição, altura, desvio, duração e atraso sorteados (mesmas faixas do canvas)
+  if (q.get('brasas') !== '0') {
+    const box = document.getElementById('brasas');
+    const cores = ['#FF7A3D', '#FF7A3D', '#FFB15C', '#FF3B3B'];
+    for (let i = 0; i < 20; i++) {
+      const s = document.createElement('span');
+      const dur = 3.2 + Math.random() * 2.8;
+      s.className = 'marca-brasa';
+      s.style.cssText = `--x:${8 + Math.random() * 84}%;--sobe:${340 + Math.random() * 240}px;--desvio:${Math.round(Math.random() * 52 - 26)}px;--dur:${dur.toFixed(1)}s;--atraso:${(-Math.random() * dur).toFixed(1)}s;--tam:${[1.2, 1.6, 2, 2.4][i % 4]}px;--cor:${cores[i % 4]}`;
+      box.appendChild(s);
+    }
+  }
+  // pausa o fogo com a aba escondida
+  document.addEventListener('visibilitychange', () => { palco.toggleAttribute('data-pausado', document.hidden); });
+  // toque toca de novo (no app: toque PULA a abertura)
+  palco.addEventListener('click', () => location.reload());
+</script>
+</body>
+</html>

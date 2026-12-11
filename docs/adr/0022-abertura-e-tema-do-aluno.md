@@ -4,6 +4,7 @@
 - **Data:** 2026-12-11
 - **Área:** frontend e compartilhado
 - **Decisores:** dono do produto (aceito em 2026-12-11)
+- **Complementado por:** [0023](0023-abertura-entrada-transicoes-por-academia.md) (logo animada, texturas, tela de entrada, transição e carregando da marca)
 
 ## Contexto
 

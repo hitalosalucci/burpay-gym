@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Entrar na Box Prata</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/tokens.css">
+<link rel="stylesheet" href="./theme/boxprata.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600;700;800&amp;display=swap">
+<style>body{margin:0}input:focus{outline:2px solid #E6444B;outline-offset:1px}</style>
+</helmet>
+<div data-theme="escuro" data-corners="suaves" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--bg); color: var(--text); font-family: Barlow, system-ui, sans-serif; display: flex; flex-direction: column"><img src="../../../marcas/box-prata/assets/texturas/pedra-vulcanica.webp" alt="" style="position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 300px; object-fit: cover; opacity: 0.4; -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 100%); mask-image: linear-gradient(180deg, #000 0%, transparent 100%)">
+<img src="../../../marcas/box-prata/assets/texturas/fogo.webp" alt="" aria-hidden="true" style="position: absolute; left: -12%; width: 124%; bottom: -40px; height: 220px; object-fit: cover; object-position: 50% 75%; mix-blend-mode: screen; opacity: 0.5; -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 100%); mask-image: linear-gradient(to top, #000 0%, transparent 100%)">
+<header style="position: relative; height: 56px; padding: 8px 8px 0; display: flex; align-items: center; flex: none">
+<a href="FluxoBoasVindas.dc.html" aria-label="Voltar" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: var(--text)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+</header>
+<div style="position: relative; display: flex; justify-content: center; flex: none"><img src="../../../marcas/box-prata/assets/logos/logo-oficial-transparente-800.webp" alt="Box Prata" style="width: 210px; height: auto; display: block"></div>
+<div style="position: relative; padding: 16px 24px 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 40px; line-height: 1">ENTRAR</h1>
+<p style="margin: 0; font-size: 16px; line-height: 1.45; color: var(--text-muted)">Use o celular que você deu na recepção.</p>
+</div>
+<sc-if value="{{celular}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="cel" style="font-size: 14px; font-weight: 600">Celular</label>
+<input id="cel" type="tel" inputmode="tel" value="(28) 99912-3456" style="height: 56px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--surface); color: var(--text); font-family: Barlow, sans-serif; font-size: 18px; box-sizing: border-box">
+</div>
+<button type="button" onClick="{{pedir}}" style="height: 56px; border: 0; border-radius: var(--r-ctl); background: var(--accent); color: var(--on-accent); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 1px; cursor: pointer">RECEBER CÓDIGO</button>
+</sc-if>
+<sc-if value="{{codigo}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 14px; font-weight: 600">Código de 6 números</span>
+<div role="group" aria-label="Código de 6 números" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{digitos}}" as="d" hint-placeholder-count="6"><span style="height: 58px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--surface); display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 28px">{{d}}</span></sc-for>
+</div>
+<span style="font-size: 14px; line-height: 1.45; color: var(--text-muted)">Enviamos por SMS para (28) 99912-3456. Reenviar em 0:42.</span>
+</div>
+<a href="MovTransicaoFoto.dc.html" style="height: 56px; border-radius: var(--r-ctl); background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 20px; letter-spacing: 1px; text-decoration: none">ENTRAR</a>
+<button type="button" onClick="{{trocar}}" style="height: 44px; border: 0; background: transparent; color: var(--accent-ink); font-family: Barlow, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">Trocar o número</button>
+</sc-if>
+</div>
+<p style="position: absolute; left: 24px; right: 24px; bottom: 32px; margin: 0; font-size: 13px; line-height: 1.45; color: #F2F2EF; text-align: center; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9)">Sua conta vale só na Box Prata.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { etapa: 'celular' }; }
+  renderVals() {
+    const codigo = this.state.etapa === 'codigo';
+    return {
+      celular: !codigo, codigo,
+      pedir: () => this.setState({ etapa: 'codigo' }),
+      trocar: () => this.setState({ etapa: 'celular' }),
+      digitos: ['1', '2', '3', '4', '5', '6']
+    };
+  }
+}
+</script>
+</body>
+</html>

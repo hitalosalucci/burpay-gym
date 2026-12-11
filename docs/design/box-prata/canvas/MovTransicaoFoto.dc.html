@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Transição com foto do box</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/tokens.css">
+<link rel="stylesheet" href="./theme/boxprata.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+@keyframes bpZoom{0%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes bpUp{0%,20%{opacity:0;transform:translateY(14px)}45%,100%{opacity:1;transform:none}}
+.bp-zoom{animation:bpZoom 3s cubic-bezier(.2,.8,.2,1) infinite alternate}
+.bp-up{animation:bpUp 3s cubic-bezier(.2,.8,.2,1) infinite}
+@media (prefers-reduced-motion: reduce){.bp-zoom,.bp-up{animation:none}}
+.bp-sym{position:relative;aspect-ratio:1400/600}
+.bp-sym>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bp-sym-l{transform-origin:43.43% 74.67%}.bp-sym-r{transform-origin:56.57% 74.67%}
+.bp-sym-batida{animation:bpSymBob 1.1s cubic-bezier(.45,0,.25,1) infinite}
+.bp-sym-batida .bp-sym-l{animation:bpSymL 1.1s cubic-bezier(.45,0,.25,1) infinite}
+.bp-sym-batida .bp-sym-r{animation:bpSymR 1.1s cubic-bezier(.45,0,.25,1) infinite}
+.bp-sym-voo{animation:bpSymVoo 2.6s cubic-bezier(.2,.8,.2,1) infinite}
+.bp-sym-voo .bp-sym-l{animation:bpSymL .55s cubic-bezier(.45,0,.25,1) infinite}
+.bp-sym-voo .bp-sym-r{animation:bpSymR .55s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes bpSymL{0%,100%{rotate:0deg}40%{rotate:-14deg}80%{rotate:8deg}}
+@keyframes bpSymR{0%,100%{rotate:0deg}40%{rotate:14deg}80%{rotate:-8deg}}
+@keyframes bpSymBob{0%,100%{translate:0 0}40%{translate:0 -6%}80%{translate:0 3%}}
+@keyframes bpSymVoo{0%{transform:translateY(90px) scale(.55);opacity:0}12%{opacity:1}50%{transform:translateY(-6px) scale(1)}82%{transform:translateY(-34px) scale(1.12);opacity:1}100%{transform:translateY(90px) scale(.55);opacity:0}}
+@media (prefers-reduced-motion: reduce){.bp-sym,.bp-sym>img{animation:none !important}}
+</style>
+</helmet>
+<div data-theme="escuro" data-corners="suaves" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0B0B0D; color: #F2F2EF; font-family: Barlow, system-ui, sans-serif">
+<div class="bp-zoom" style="position: absolute; inset: 0">
+<div data-picture-slot style="position: absolute; inset: 0; background: #1A1B1F; color: #6F747C; display: flex; align-items: center; justify-content: center; font-size: 14px">Foto do box</div>
+</div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 11, 13, 0.62) 0%, rgba(11, 11, 13, 0.7) 40%, rgba(11, 11, 13, 0.94) 72%, #0B0B0D 100%)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 96px; display: flex; justify-content: center">
+<div class="bp-sym bp-sym-batida" role="img" aria-label="Box Prata" style="width: 220px"><img class="bp-sym-l" src="../../../marcas/box-prata/assets/animacao/simbolo-asa-esquerda-600.webp" alt=""><img class="bp-sym-r" src="../../../marcas/box-prata/assets/animacao/simbolo-asa-direita-600.webp" alt=""><img class="bp-sym-c" src="../../../marcas/box-prata/assets/animacao/simbolo-corpo-600.webp" alt=""></div>
+</div>
+<div class="bp-up" style="position: absolute; left: 24px; right: 24px; bottom: 120px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #C7CCD3">BOX PRATA · JERÔNIMO MONTEIRO</span>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 56px; line-height: 0.92">BOA, MARINA.<br>BORA TREINAR?</span>
+<span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-radius: 8px; background: rgba(224, 27, 36, 0.16); border: 1px solid rgba(255, 59, 59, 0.45); font-size: 15px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF6B70" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Próxima aula: hoje, 18:00</span>
+</div>
+<a href="FluxoInicio.dc.html" aria-label="Continuar" style="position: absolute; inset: 0; z-index: 2"></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

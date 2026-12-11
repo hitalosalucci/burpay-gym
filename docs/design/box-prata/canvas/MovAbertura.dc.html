@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Abertura do app Box Prata</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/tokens.css">
+<link rel="stylesheet" href="./theme/boxprata.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600;700;800&amp;display=swap">
+<style>body{margin:0}
+.bp-ab{--ciclo:6s}
+.bp-chama{position:absolute;left:-12%;width:124%;bottom:-3%;object-fit:cover;object-position:50% 72%;mix-blend-mode:screen;transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000 0%,#000 28%,rgba(0,0,0,.55) 55%,transparent 100%);mask-image:linear-gradient(to top,#000 0%,#000 28%,rgba(0,0,0,.55) 55%,transparent 100%)}
+.bp-chamaA{animation:bpChamaA 2.6s cubic-bezier(.45,0,.55,1) infinite alternate,bpTremula 1.7s linear infinite}
+.bp-chamaB{opacity:.7;animation:bpChamaB 3.4s cubic-bezier(.45,0,.55,1) -1.2s infinite alternate}
+.bp-calor{animation:bpCalor 2.2s ease-in-out infinite alternate}
+@keyframes bpChamaA{from{transform:translateY(0) scaleY(1)}to{transform:translateY(-16px) scaleY(1.08)}}
+@keyframes bpChamaB{from{transform:scaleX(-1) translate(-10px,0) scaleY(1.04)}to{transform:scaleX(-1) translate(10px,-12px) scaleY(.95)}}
+@keyframes bpTremula{0%{opacity:.95}18%{opacity:.8}32%{opacity:1}54%{opacity:.86}76%{opacity:.98}100%{opacity:.95}}
+@keyframes bpCalor{from{opacity:.55}to{opacity:1}}
+.bp-asa,.bp-corpo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bp-asaL{transform-origin:43.58% 44.98%}
+.bp-asaR{transform-origin:55.95% 44.98%}
+[data-anim="bater-asas"] .bp-logo,[data-anim="acender"] .bp-logo{animation:bpLogo var(--ciclo) cubic-bezier(.2,.7,.2,1) infinite}
+[data-anim="bater-asas"] .bp-asaL{animation:bpAsaL var(--ciclo) cubic-bezier(.45,0,.25,1) infinite}
+[data-anim="bater-asas"] .bp-asaR{animation:bpAsaR var(--ciclo) cubic-bezier(.45,0,.25,1) infinite}
+[data-anim="bater-asas"] .bp-halo,[data-anim="acender"] .bp-halo{animation:bpHalo var(--ciclo) ease-in-out infinite}
+.bp-frase{animation:bpFrase var(--ciclo) ease-out infinite}
+.bp-barra{animation:bpBarra var(--ciclo) cubic-bezier(.3,0,.2,1) infinite}
+@keyframes bpLogo{0%{opacity:0;transform:translateY(12px) scale(.9);filter:brightness(.3)}10%{opacity:1;transform:translateY(0) scale(1);filter:brightness(1.35)}15%{transform:translateY(-5px) scale(1);filter:brightness(1.1)}21%{transform:translateY(2px) scale(1)}27%{transform:translateY(-4px) scale(1)}33%{transform:translateY(1px) scale(1);filter:brightness(1)}40%{transform:translateY(0) scale(1)}90%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(0) scale(1.03);filter:brightness(1)}}
+@keyframes bpAsaL{0%,10%{transform:rotate(0)}15%{transform:rotate(-10deg)}21%{transform:rotate(6deg)}27%{transform:rotate(-9deg)}33%{transform:rotate(4deg)}40%{transform:rotate(0)}55%{transform:rotate(-2deg)}70%{transform:rotate(0)}85%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+@keyframes bpAsaR{0%,10%{transform:rotate(0)}15%{transform:rotate(10deg)}21%{transform:rotate(-6deg)}27%{transform:rotate(9deg)}33%{transform:rotate(-4deg)}40%{transform:rotate(0)}55%{transform:rotate(2deg)}70%{transform:rotate(0)}85%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+@keyframes bpHalo{0%{opacity:0}10%{opacity:.9}15%{opacity:1}21%{opacity:.6}27%{opacity:1}33%{opacity:.7}90%{opacity:.7}100%{opacity:0}}
+@keyframes bpFrase{0%,20%{opacity:0;transform:translateY(8px)}27%{opacity:1;transform:translateY(0)}90%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(0)}}
+@keyframes bpBarra{0%{transform:scaleX(0)}70%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){.bp-ab *{animation:none !important}}</style>
+</helmet>
+<div class="bp-ab" data-anim="{{anim}}" data-theme="escuro" data-corners="suaves" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #0B0B0D; color: #F2F2EF; font-family: Barlow, system-ui, sans-serif">
+<img src="../../../marcas/box-prata/assets/texturas/pedra-vulcanica.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{pedraOp}}">
+<sc-if value="{{foto}}">
+<div data-picture-slot style="position: absolute; inset: 0; background: #1A1B1F; color: #6F747C; display: flex; align-items: center; justify-content: center; font-size: 14px">Foto do box</div>
+</sc-if>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 11, 13, {{veuTopo}}) 0%, rgba(11, 11, 13, {{veuMeio}}) 50%, rgba(11, 11, 13, 0.1) 100%)"></div>
+<div aria-hidden="true" style="display: {{fogoShow}}">
+<div class="bp-calor" style="position: absolute; left: -20%; right: -20%; bottom: -30%; height: 70%; background: radial-gradient(ellipse at 50% 100%, rgba(224, 27, 36, 0.55) 0%, rgba(122, 11, 18, 0.25) 45%, rgba(11, 11, 13, 0) 70%)"></div>
+<img class="bp-chama bp-chamaB" src="../../../marcas/box-prata/assets/texturas/fogo.webp" alt="" style="height: {{chamaB}}">
+<img class="bp-chama bp-chamaA" src="../../../marcas/box-prata/assets/texturas/fogo.webp" alt="" style="height: {{chamaA}}">
+</div>
+<div aria-hidden="true" style="position: absolute; left: -10%; right: -10%; top: 170px; height: 380px; background: radial-gradient(ellipse at 50% 50%, rgba(11, 11, 13, 0.88) 0%, rgba(11, 11, 13, 0.6) 40%, rgba(11, 11, 13, 0) 70%)"></div>
+<div class="bp-halo" aria-hidden="true" style="position: absolute; left: 45px; right: 45px; top: 250px; height: 200px; background: radial-gradient(ellipse at 50% 55%, rgba(224, 27, 36, 0.35) 0%, rgba(224, 27, 36, 0) 65%); opacity: 0.8"></div>
+<svg width="390" height="844" viewBox="0 0 390 844" aria-hidden="true" style="position: absolute; inset: 0; display: {{brasas}}"><circle cx="195" cy="860" r="1.6" fill="#FF7A3D"><animate attributeName="cy" values="860;417" dur="4.3s" begin="-0.2s" repeatCount="indefinite"/><animate attributeName="cx" values="195;221;208" dur="4.3s" begin="-0.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="4.3s" begin="-0.2s" repeatCount="indefinite"/></circle><circle cx="217" cy="860" r="1.2" fill="#FF3B3B"><animate attributeName="cy" values="860;391" dur="5.7s" begin="-1.2s" repeatCount="indefinite"/><animate attributeName="cx" values="217;196;206" dur="5.7s" begin="-1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="5.7s" begin="-1.2s" repeatCount="indefinite"/></circle><circle cx="65" cy="860" r="1.6" fill="#FF7A3D"><animate attributeName="cy" values="860;424" dur="3.5s" begin="-1.5s" repeatCount="indefinite"/><animate attributeName="cx" values="65;91;78" dur="3.5s" begin="-1.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="3.5s" begin="-1.5s" repeatCount="indefinite"/></circle><circle cx="144" cy="860" r="1.2" fill="#FF7A3D"><animate attributeName="cy" values="860;291" dur="4.8s" begin="-1.9s" repeatCount="indefinite"/><animate attributeName="cx" values="144;132;138" dur="4.8s" begin="-1.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="4.8s" begin="-1.9s" repeatCount="indefinite"/></circle><circle cx="178" cy="860" r="2.4" fill="#FF7A3D"><animate attributeName="cy" values="860;423" dur="3.6s" begin="-0.4s" repeatCount="indefinite"/><animate attributeName="cx" values="178;171;174" dur="3.6s" begin="-0.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="3.6s" begin="-0.4s" repeatCount="indefinite"/></circle><circle cx="82" cy="860" r="1.6" fill="#FF7A3D"><animate attributeName="cy" values="860;424" dur="4.2s" begin="-2.3s" repeatCount="indefinite"/><animate attributeName="cx" values="82;60;71" dur="4.2s" begin="-2.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="4.2s" begin="-2.3s" repeatCount="indefinite"/></circle><circle cx="346" cy="860" r="1.6" fill="#FF3B3B"><animate attributeName="cy" values="860;360" dur="4.6s" begin="-2.4s" repeatCount="indefinite"/><animate attributeName="cx" values="346;369;357" dur="4.6s" begin="-2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="4.6s" begin="-2.4s" repeatCount="indefinite"/></circle><circle cx="329" cy="860" r="2.4" fill="#FF7A3D"><animate attributeName="cy" values="860;458" dur="4.2s" begin="-1.0s" repeatCount="indefinite"/><animate attributeName="cx" values="329;314;321" dur="4.2s" begin="-1.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="4.2s" begin="-1.0s" repeatCount="indefinite"/></circle><circle cx="71" cy="860" r="2.0" fill="#FFB15C"><animate attributeName="cy" values="860;394" dur="4.7s" begin="-4.1s" repeatCount="indefinite"/><animate attributeName="cx" values="71;91;81" dur="4.7s" begin="-4.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="4.7s" begin="-4.1s" repeatCount="indefinite"/></circle><circle cx="341" cy="860" r="1.2" fill="#FF7A3D"><animate attributeName="cy" values="860;367" dur="3.5s" begin="-1.5s" repeatCount="indefinite"/><animate attributeName="cx" values="341;363;352" dur="3.5s" begin="-1.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="3.5s" begin="-1.5s" repeatCount="indefinite"/></circle><circle cx="280" cy="860" r="2.4" fill="#FFB15C"><animate attributeName="cy" values="860;422" dur="3.3s" begin="-2.2s" repeatCount="indefinite"/><animate attributeName="cx" values="280;302;291" dur="3.3s" begin="-2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="3.3s" begin="-2.2s" repeatCount="indefinite"/></circle><circle cx="204" cy="860" r="2.0" fill="#FF7A3D"><animate attributeName="cy" values="860;297" dur="4.9s" begin="-2.8s" repeatCount="indefinite"/><animate attributeName="cx" values="204;207;205" dur="4.9s" begin="-2.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="4.9s" begin="-2.8s" repeatCount="indefinite"/></circle><circle cx="168" cy="860" r="2.4" fill="#FFB15C"><animate attributeName="cy" values="860;459" dur="5.2s" begin="-0.3s" repeatCount="indefinite"/><animate attributeName="cx" values="168;188;178" dur="5.2s" begin="-0.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="5.2s" begin="-0.3s" repeatCount="indefinite"/></circle><circle cx="325" cy="860" r="2.4" fill="#FF7A3D"><animate attributeName="cy" values="860;368" dur="4.0s" begin="-1.5s" repeatCount="indefinite"/><animate attributeName="cx" values="325;341;333" dur="4.0s" begin="-1.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="4.0s" begin="-1.5s" repeatCount="indefinite"/></circle><circle cx="266" cy="860" r="2.0" fill="#FFB15C"><animate attributeName="cy" values="860;335" dur="3.7s" begin="-0.4s" repeatCount="indefinite"/><animate attributeName="cx" values="266;243;254" dur="3.7s" begin="-0.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="3.7s" begin="-0.4s" repeatCount="indefinite"/></circle><circle cx="96" cy="860" r="1.6" fill="#FF7A3D"><animate attributeName="cy" values="860;300" dur="4.3s" begin="-3.9s" repeatCount="indefinite"/><animate attributeName="cx" values="96;101;98" dur="4.3s" begin="-3.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="4.3s" begin="-3.9s" repeatCount="indefinite"/></circle><circle cx="259" cy="860" r="2.4" fill="#FFB15C"><animate attributeName="cy" values="860;390" dur="4.7s" begin="-4.2s" repeatCount="indefinite"/><animate attributeName="cx" values="259;285;272" dur="4.7s" begin="-4.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="4.7s" begin="-4.2s" repeatCount="indefinite"/></circle><circle cx="242" cy="860" r="2.0" fill="#FF7A3D"><animate attributeName="cy" values="860;318" dur="5.1s" begin="-1.9s" repeatCount="indefinite"/><animate attributeName="cx" values="242;230;236" dur="5.1s" begin="-1.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="5.1s" begin="-1.9s" repeatCount="indefinite"/></circle><circle cx="120" cy="860" r="1.6" fill="#FF7A3D"><animate attributeName="cy" values="860;492" dur="3.8s" begin="-0.9s" repeatCount="indefinite"/><animate attributeName="cx" values="120;125;122" dur="3.8s" begin="-0.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="3.8s" begin="-0.9s" repeatCount="indefinite"/></circle><circle cx="164" cy="860" r="2.0" fill="#FFB15C"><animate attributeName="cy" values="860;436" dur="3.2s" begin="-1.3s" repeatCount="indefinite"/><animate attributeName="cx" values="164;161;162" dur="3.2s" begin="-1.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;.7;0" keyTimes="0;.15;.7;1" dur="3.2s" begin="-1.3s" repeatCount="indefinite"/></circle></svg>
+<div class="bp-logo" role="img" aria-label="Box Prata" style="position: absolute; left: 25px; top: 236px; width: 340px; height: 228px">
+<img class="bp-asa bp-asaL" src="../../../marcas/box-prata/assets/animacao/fenix-oficial-asa-esquerda-800.webp" alt="">
+<img class="bp-asa bp-asaR" src="../../../marcas/box-prata/assets/animacao/fenix-oficial-asa-direita-800.webp" alt="">
+<img class="bp-corpo" src="../../../marcas/box-prata/assets/animacao/fenix-oficial-corpo-800.webp" alt="">
+</div>
+<p class="bp-frase" style="position: absolute; left: 0; right: 0; top: 486px; margin: 0; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 6px; color: #F2F2EF">{{frase}}</p>
+<span style="position: absolute; left: 0; right: 0; bottom: 96px; text-align: center; font-size: 12px; font-weight: 600; letter-spacing: 4px; color: #F2F2EF; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9)">JERÔNIMO MONTEIRO · ES</span>
+<div aria-hidden="true" style="position: absolute; left: 135px; bottom: 72px; width: 120px; height: 3px; border-radius: 2px; background: rgba(242, 242, 239, 0.16); overflow: hidden">
+<div class="bp-barra" style="width: 100%; height: 100%; background: #E01B24; transform-origin: 0 50%"></div>
+</div>
+<a href="FluxoBoasVindas.dc.html" aria-label="Continuar" style="position: absolute; inset: 0; z-index: 2"></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"animacao": {"editor": "enum", "options": ["bater-asas", "acender", "sem-movimento"], "default": "bater-asas"}, "fundo": {"editor": "enum", "options": ["pedra", "fogo", "noite", "foto"], "default": "pedra"}, "fogo": {"editor": "boolean", "default": true}, "brasas": {"editor": "boolean", "default": true}, "frase": {"editor": "text", "default": "SUPERE SEUS LIMITES"}, "$preview": {"width": 390, "height": 844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const fundo = this.props.fundo ?? 'pedra';
+    const fogo = this.props.fogo ?? true;
+    return {
+      anim: this.props.animacao ?? 'bater-asas',
+      foto: fundo === 'foto',
+      pedraOp: fundo === 'pedra' ? 0.6 : 0,
+      veuTopo: fundo === 'foto' ? 0.7 : 0.55,
+      veuMeio: fundo === 'foto' ? 0.55 : 0.2,
+      fogoShow: fogo ? 'block' : 'none',
+      chamaA: fundo === 'fogo' ? '82%' : '56%',
+      chamaB: fundo === 'fogo' ? '74%' : '48%',
+      brasas: (this.props.brasas ?? true) ? 'block' : 'none',
+      frase: this.props.frase ?? 'SUPERE SEUS LIMITES'
+    };
+  }
+}
+</script>
+</body>
+</html>

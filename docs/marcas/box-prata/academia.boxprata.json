@@ -1,0 +1,285 @@
+{
+  "$comentario": "Dados simulados da academia Box Prata para o pacote @burpay/mocks (fase 1). Valores de preço, telefone e pessoas são fictícios. Caminhos de arquivo são relativos a frontend/apps/web/public/.",
+  "academia": {
+    "id": "acad_boxprata",
+    "nome": "Box Prata",
+    "nomeCurto": "Box Prata",
+    "descricao": "CrossFit em Jerônimo Monteiro, ES. Aulas com a coach Yasmin Prata.",
+    "cidade": "Jerônimo Monteiro",
+    "uf": "ES",
+    "fusoHorario": "America/Sao_Paulo",
+    "endereco": {
+      "modo": "subdominio",
+      "slug": "boxprata",
+      "codigo": "PRATA"
+    },
+    "statusAssinaturaSaaS": "ativa"
+  },
+  "marca": {
+    "corPrincipal": "#E01B24",
+    "corSecundaria": "#C7CCD3",
+    "tema": "escuro",
+    "cantos": "suaves",
+    "corDoTema": "#0B0B0D",
+    "logos": {
+      "oficial": "/marcas/boxprata/logos/logo-oficial-transparente-800.webp",
+      "oficialPng": "/marcas/boxprata/logos/logo-oficial-transparente.png",
+      "prata": "/marcas/boxprata/logos/logo-oficial-prata-800.webp",
+      "vermelha": "/marcas/boxprata/logos/logo-oficial-vermelha-800.webp",
+      "fundoClaro": "/marcas/boxprata/logos/logo-oficial-escura-800.webp",
+      "horizontal": "/marcas/boxprata/logos/horizontal-oficial-900.webp",
+      "simbolo": "/marcas/boxprata/logos/simbolo-oficial-600.webp"
+    },
+    "camadasAsas": {
+      "asaEsquerda": "/marcas/boxprata/animacao/fenix-oficial-asa-esquerda-800.webp",
+      "asaDireita": "/marcas/boxprata/animacao/fenix-oficial-asa-direita-800.webp",
+      "corpo": "/marcas/boxprata/animacao/fenix-oficial-corpo-800.webp",
+      "proporcao": {
+        "largura": 1487,
+        "altura": 996
+      },
+      "pivoAsaEsquerda": {
+        "x": "43.58%",
+        "y": "44.98%"
+      },
+      "pivoAsaDireita": {
+        "x": "55.95%",
+        "y": "44.98%"
+      }
+    },
+    "camadasSimbolo": {
+      "asaEsquerda": "/marcas/boxprata/animacao/simbolo-asa-esquerda-600.webp",
+      "asaDireita": "/marcas/boxprata/animacao/simbolo-asa-direita-600.webp",
+      "corpo": "/marcas/boxprata/animacao/simbolo-corpo-600.webp",
+      "proporcao": {
+        "largura": 1400,
+        "altura": 600
+      },
+      "pivoAsaEsquerda": {
+        "x": "43.43%",
+        "y": "74.67%"
+      },
+      "pivoAsaDireita": {
+        "x": "56.57%",
+        "y": "74.67%"
+      }
+    },
+    "animacaoPropria": null,
+    "texturas": [
+      {
+        "id": "fogo",
+        "nome": "Fogo",
+        "url": "/marcas/boxprata/texturas/fogo.webp",
+        "padrao": true
+      },
+      {
+        "id": "pedra-vulcanica",
+        "nome": "Pedra vulcânica",
+        "url": "/marcas/boxprata/texturas/pedra-vulcanica.webp",
+        "padrao": true
+      }
+    ],
+    "abertura": {
+      "fundo": "pedra",
+      "animacao": "bater-asas",
+      "fogo": true,
+      "brasas": true,
+      "frase": "SUPERE SEUS LIMITES",
+      "foto": null
+    },
+    "entrada": {
+      "fundo": "fogo",
+      "fogoEmMovimento": true,
+      "foto": null
+    },
+    "transicao": {
+      "momentos": {
+        "depoisDeEntrar": true,
+        "depoisDoCheckin": true,
+        "aoSalvarResultado": false
+      },
+      "estilo": "fenix-voando",
+      "foto": null
+    },
+    "carregando": "fenix",
+    "icones": {
+      "favicon": "/marcas/boxprata/icones/favicon.ico",
+      "favicon32": "/marcas/boxprata/icones/favicon-32.png",
+      "png192": "/marcas/boxprata/icones/icone-192.png",
+      "png512": "/marcas/boxprata/icones/icone-512.png",
+      "maskable512": "/marcas/boxprata/icones/icone-maskable-512.png",
+      "apple180": "/marcas/boxprata/icones/apple-touch-icon-180.png"
+    }
+  },
+  "regras": {
+    "abertura": "24h",
+    "quemVai": "fotos",
+    "fechaAntesMin": 10,
+    "cancelarSemFaltaMin": 120,
+    "presenca": "checkin",
+    "fila": true
+  },
+  "modalidades": [
+    {
+      "id": "mod_crossfit",
+      "nome": "CrossFit",
+      "cor": "accent"
+    },
+    {
+      "id": "mod_mobilidade",
+      "nome": "Mobilidade",
+      "cor": "secondary"
+    },
+    {
+      "id": "mod_openbox",
+      "nome": "Open box",
+      "cor": "secondary"
+    }
+  ],
+  "grade": [
+    {
+      "dias": [
+        "seg",
+        "ter",
+        "qua",
+        "qui",
+        "sex"
+      ],
+      "hora": "06:00",
+      "duracaoMin": 60,
+      "modalidade": "mod_crossfit",
+      "professor": "usr_yasmin",
+      "vagas": 14
+    },
+    {
+      "dias": [
+        "seg",
+        "ter",
+        "qua",
+        "qui",
+        "sex"
+      ],
+      "hora": "07:00",
+      "duracaoMin": 60,
+      "modalidade": "mod_crossfit",
+      "professor": "usr_yasmin",
+      "vagas": 14
+    },
+    {
+      "dias": [
+        "ter",
+        "qui"
+      ],
+      "hora": "17:00",
+      "duracaoMin": 45,
+      "modalidade": "mod_mobilidade",
+      "professor": "usr_caio",
+      "vagas": 10
+    },
+    {
+      "dias": [
+        "seg",
+        "ter",
+        "qua",
+        "qui",
+        "sex"
+      ],
+      "hora": "18:00",
+      "duracaoMin": 60,
+      "modalidade": "mod_crossfit",
+      "professor": "usr_yasmin",
+      "vagas": 12
+    },
+    {
+      "dias": [
+        "seg",
+        "ter",
+        "qua",
+        "qui",
+        "sex"
+      ],
+      "hora": "19:00",
+      "duracaoMin": 60,
+      "modalidade": "mod_crossfit",
+      "professor": "usr_caio",
+      "vagas": 12
+    },
+    {
+      "dias": [
+        "sab"
+      ],
+      "hora": "08:00",
+      "duracaoMin": 90,
+      "modalidade": "mod_openbox",
+      "professor": "usr_yasmin",
+      "vagas": 16
+    }
+  ],
+  "pessoas": [
+    {
+      "id": "usr_yasmin",
+      "nome": "Yasmin Prata",
+      "apelido": "Coach Yasmin",
+      "perfis": [
+        "dono",
+        "professor"
+      ],
+      "celular": "(28) 99900-0001",
+      "avatar": 1
+    },
+    {
+      "id": "usr_caio",
+      "nome": "Caio Rezende",
+      "apelido": "Coach Caio",
+      "perfis": [
+        "professor"
+      ],
+      "celular": "(28) 99900-0002",
+      "avatar": 3
+    },
+    {
+      "id": "usr_marina",
+      "nome": "Marina Alves",
+      "apelido": "Marina",
+      "perfis": [
+        "aluno"
+      ],
+      "celular": "(28) 99912-3456",
+      "avatar": 2,
+      "plano": "plano_3x",
+      "treinosNaSemana": 2
+    }
+  ],
+  "planos": [
+    {
+      "id": "plano_3x",
+      "nome": "3x por semana",
+      "checkinsPorSemana": 3,
+      "precoMensalCentavos": 18990
+    },
+    {
+      "id": "plano_livre",
+      "nome": "Livre",
+      "checkinsPorSemana": null,
+      "precoMensalCentavos": 23990
+    }
+  ],
+  "treinoDoDia": {
+    "data": "2026-12-09",
+    "nome": "FRAN",
+    "esquema": "21-15-9",
+    "movimentos": [
+      "Thruster 43/30 kg",
+      "Barra fixa"
+    ],
+    "capMin": 10
+  },
+  "resultadosExemplo": [
+    {
+      "pessoa": "usr_marina",
+      "treino": "FRAN",
+      "tempo": "6:42",
+      "recordePessoal": true
+    }
+  ]
+}

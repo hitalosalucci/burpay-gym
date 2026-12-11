@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Box Prata · cores, tipografia e referências</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/tokens.css">
+<link rel="stylesheet" href="./theme/boxprata.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600;700;800&amp;family=Exo+2:ital,wght@1,800;1,900&amp;display=swap">
+<style>
+body{margin:0}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;border:1px solid #24252A;border-radius:8px}
+.t th,.t td{padding:12px 16px;border-bottom:1px solid #24252A;text-align:left;vertical-align:middle}
+.t thead th{font-size:12px;font-weight:600;letter-spacing:1.5px;color:#9AA1AB;background:#121215}
+.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
+</style>
+</helmet>
+<div data-theme="escuro" data-corners="suaves" style="width: 1440px; box-sizing: border-box; background: #0B0B0D; color: #F2F2EF; font-family: Barlow, system-ui, sans-serif; padding: 72px 96px; display: flex; flex-direction: column; gap: 64px">
+
+<section style="display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 24px">
+<h1 style="margin: 0; font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: 34px; letter-spacing: 1px">CORES</h1>
+<span style="font-size: 15px; color: #9AA1AB">Brasa e neon para o fogo, prata para o metal, noite para o fundo.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+<div style="display: flex; flex-direction: column; border: 1px solid #24252A; border-radius: 8px; overflow: hidden"><div style="height: 150px; background: #E01B24; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box"><span style="font-size: 13px; font-weight: 600; color: #FFFFFF">Aa · branco 4,8:1</span></div><div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 17px">Brasa</strong><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 16px; color: #C7CCD3">#E01B24</span><span style="font-size: 14px; line-height: 1.4; color: #A9AEB6">Cor do app: botões, check-in, destaque do dia.</span></div></div>
+<div style="display: flex; flex-direction: column; border: 1px solid #24252A; border-radius: 8px; overflow: hidden"><div style="height: 150px; background: #0B0B0D; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #24252A"><span style="width: 120px; height: 6px; border-radius: 3px; background: #FF3B3B; box-shadow: 0 0 10px #FF3B3B, 0 0 28px #FF1F1F"></span></div><div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 17px">Neon</strong><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 16px; color: #C7CCD3">#FF3B3B</span><span style="font-size: 14px; line-height: 1.4; color: #A9AEB6">Brilho da fênix e das animações. Só sobre fundo escuro.</span></div></div>
+<div style="display: flex; flex-direction: column; border: 1px solid #24252A; border-radius: 8px; overflow: hidden"><div style="height: 150px; background: #7A0B12"></div><div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 17px">Brasa profunda</strong><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 16px; color: #C7CCD3">#7A0B12</span><span style="font-size: 14px; line-height: 1.4; color: #A9AEB6">Sombra do brilho e fundo da transição. Nunca com texto.</span></div></div>
+<div style="display: flex; flex-direction: column; border: 1px solid #24252A; border-radius: 8px; overflow: hidden"><div style="height: 150px; background: #FF7A3D"></div><div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 17px">Fagulha</strong><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 16px; color: #C7CCD3">#FF7A3D</span><span style="font-size: 14px; line-height: 1.4; color: #A9AEB6">Brasas que sobem na abertura. Fora da interface.</span></div></div>
+<div style="display: flex; flex-direction: column; border: 1px solid #24252A; border-radius: 8px; overflow: hidden"><div style="height: 150px; background: #C7CCD3; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box"><span style="font-size: 13px; font-weight: 600; color: #0B0B0D">Aa · 11,2:1 sobre o card</span></div><div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 17px">Prata</strong><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 16px; color: #C7CCD3">#C7CCD3</span><span style="font-size: 14px; line-height: 1.4; color: #A9AEB6">Segunda cor: nome no logotipo, tipo de aula, gráficos.</span></div></div>
+<div style="display: flex; flex-direction: column; border: 1px solid #24252A; border-radius: 8px; overflow: hidden"><div style="height: 150px; background: #7D848E"></div><div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 17px">Prata escura</strong><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 16px; color: #C7CCD3">#7D848E</span><span style="font-size: 14px; line-height: 1.4; color: #A9AEB6">Sombra do metal e linhas finas nos materiais.</span></div></div>
+<div style="display: flex; flex-direction: column; border: 1px solid #24252A; border-radius: 8px; overflow: hidden"><div style="position: relative; height: 150px; background: #0B0B0D; border-bottom: 1px solid #24252A"><span style="position: absolute; left: 14px; bottom: 12px; font-size: 13px; font-weight: 700; color: #F2F2EF">Aa · giz 17,5:1</span></div><div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 17px">Noite</strong><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 16px; color: #C7CCD3">#0B0B0D</span><span style="font-size: 14px; line-height: 1.4; color: #A9AEB6">Fundo da abertura, da transição e dos materiais.</span></div></div>
+<div style="display: flex; flex-direction: column; border: 1px solid #24252A; border-radius: 8px; overflow: hidden"><div style="height: 150px; background: #F2F2EF"></div><div style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 17px">Giz</strong><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 16px; color: #C7CCD3">#F2F2EF</span><span style="font-size: 14px; line-height: 1.4; color: #A9AEB6">Papel, impressos e a versão em linha do logotipo.</span></div></div>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 40px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: 24px; letter-spacing: 1px">NO APP</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #A9AEB6">O dono escolhe só a brasa e a prata. A plataforma calcula o resto e mantém o tema escuro do Burpay Gym.</p>
+<table class="t" style="width: 100%">
+<thead><tr><th scope="col" style="width: 26%">Variável</th><th scope="col" style="width: 22%">Valor</th><th scope="col" style="width: 18%">Contraste</th><th scope="col" style="width: 34%">Onde aparece</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700">--accent</th><td><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #E01B24"></span>#E01B24</span></td><td style="font-size: 15px; color: #C7CCD3">branco 4,8:1</td><td style="font-size: 15px; color: #A9AEB6">Botões, card com check-in, dia de hoje</td></tr>
+<tr><th scope="row" style="font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700">--on-accent</th><td><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #FFFFFF"></span>#FFFFFF</span></td><td style="font-size: 15px; color: #C7CCD3">4,8:1</td><td style="font-size: 15px; color: #A9AEB6">Texto sobre a brasa</td></tr>
+<tr><th scope="row" style="font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700">--accent-ink</th><td><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #E6444B"></span>#E6444B</span></td><td style="font-size: 15px; color: #C7CCD3">4,6:1 no card</td><td style="font-size: 15px; color: #A9AEB6">Links e números em vermelho</td></tr>
+<tr><th scope="row" style="font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700">--accent-soft</th><td><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #290E0E; border: 1px solid #3A3C42"></span>#290E0E</span></td><td style="font-size: 15px; color: #C7CCD3">fundo</td><td style="font-size: 15px; color: #A9AEB6">Card com check-in, item escolhido</td></tr>
+<tr><th scope="row" style="font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700">--secondary</th><td><span style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px"><span style="width: 14px; height: 14px; border-radius: 3px; background: #C7CCD3"></span>#C7CCD3</span></td><td style="font-size: 15px; color: #C7CCD3">11,2:1 no card</td><td style="font-size: 15px; color: #A9AEB6">Modalidade, gráficos, etiquetas</td></tr>
+<tr><th scope="row" style="font-family: 'Barlow Condensed', sans-serif; font-size: 17px; font-weight: 700">cantos</th><td style="font-size: 15px">suaves</td><td style="font-size: 15px; color: #C7CCD3">8 px</td><td style="font-size: 15px; color: #A9AEB6">Cards, botões e campos</td></tr>
+</tbody>
+</table>
+<div style="display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid #3A2A12; background: #1F1A0D; border-radius: 8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5B83D" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 1px"><path d="M12 3l10 18H2L12 3zM12 10v5M12 18v.5"/></svg><span style="font-size: 15px; line-height: 1.45; color: #E8E2D2">A brasa é parecida com o vermelho de erro da plataforma. Erros, faltas e atrasos continuam com ícone e texto, nunca só com cor.</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: 24px; letter-spacing: 1px">TIPOGRAFIA</h2>
+<div style="padding: 20px; border: 1px solid #24252A; border-radius: 8px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: 44px; letter-spacing: 1px; line-height: 1; transform: scaleX(1.12); transform-origin: 0 50%">BOX PRATA</span><span style="font-size: 14px; line-height: 1.45; color: #A9AEB6">Exo 2 Black Itálico, alargada. É a letra mais próxima do nome na logo oficial. Só em títulos de materiais (camiseta, fachada, redes). Nas telas do app, o nome aparece sempre pela imagem da logo.</span></div>
+<div style="padding: 20px; border: 1px solid #24252A; border-radius: 8px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 44px; line-height: 1">CHECK-IN 18:00</span><span style="font-size: 14px; line-height: 1.45; color: #A9AEB6">Barlow Condensed. Títulos, horários e números do app (fonte da plataforma).</span></div>
+<div style="padding: 20px; border: 1px solid #24252A; border-radius: 8px; display: flex; flex-direction: column; gap: 6px"><span style="font-weight: 500; font-size: 22px; line-height: 1.3">Aula com a coach Yasmin, 12 vagas.</span><span style="font-size: 14px; line-height: 1.45; color: #A9AEB6">Barlow. Textos, botões e avisos do app.</span></div>
+</div>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 24px">
+<h2 style="margin: 0; font-family: 'Exo 2', sans-serif; font-style: italic; font-weight: 900; font-size: 24px; letter-spacing: 1px">REFERÊNCIAS</h2>
+<span style="font-size: 15px; color: #9AA1AB">O que foi enviado e o que cada peça faz na marca.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 20px">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="../../../marcas/box-prata/assets/logos/logo-oficial-transparente-800.webp" alt="Logo oficial do Box Prata: fênix de fogo com o nome em prata" style="width: 100%; aspect-ratio: 3 / 2; object-fit: contain; border-radius: 8px; border: 1px solid #24252A; background: #000; display: block"><figcaption style="font-size: 14px; line-height: 1.45; color: #A9AEB6"><strong style="color: #F2F2EF">Logo oficial.</strong> Arquivo enviado pela dona. Fênix de fogo, nome em prata itálico e lâmina vermelha com V. Manda em tudo.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="../../../marcas/box-prata/assets/referencias/moodboard-box-prata.jpg" alt="Painel de referência: logo, texturas, telas de abertura, entrada e início" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; border: 1px solid #24252A; background: #000; display: block"><figcaption style="font-size: 14px; line-height: 1.45; color: #A9AEB6"><strong style="color: #F2F2EF">Painel de referência.</strong> Fogo na base, pedra escura, botões vermelhos e ícones em anel. Guia o clima das telas.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="../../../marcas/box-prata/assets/referencias/primeira-referencia-neon.png" alt="Primeira referência: fênix em neon vermelho com o nome Box Prata" style="width: 100%; aspect-ratio: 3 / 2; object-fit: contain; border-radius: 8px; border: 1px solid #24252A; background: #000; display: block"><figcaption style="font-size: 14px; line-height: 1.45; color: #A9AEB6"><strong style="color: #F2F2EF">Primeira referência.</strong> Fênix em neon. Foi o ponto de partida; a logo oficial a substituiu em tudo.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="../../../marcas/box-prata/assets/texturas/fogo.webp" alt="Textura de fogo: chamas laranja e vermelhas sobre fundo preto" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; border: 1px solid #24252A; background: #000; display: block"><figcaption style="font-size: 14px; line-height: 1.45; color: #A9AEB6"><strong style="color: #F2F2EF">Textura · Fogo.</strong> Sobe pela base da abertura e da tela de entrada, com máscara que some para cima. Duas camadas em movimento.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><img src="../../../marcas/box-prata/assets/texturas/pedra-vulcanica.webp" alt="Textura de pedra vulcânica escura e porosa" style="width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; border: 1px solid #24252A; background: #000; display: block"><figcaption style="font-size: 14px; line-height: 1.45; color: #A9AEB6"><strong style="color: #F2F2EF">Textura · Pedra vulcânica.</strong> Fundo escuro com relevo, por trás de tudo, a 60%. Dá peso sem roubar a cena.</figcaption></figure>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px"><div style="width: 100%; aspect-ratio: 3 / 2; border-radius: 8px; border: 1px solid #24252A; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 4px), linear-gradient(180deg, #FFFFFF 0%, #D3D7DC 42%, #7B828C 52%, #B9BEC5 70%, #F1F3F5 100%)"></div><figcaption style="font-size: 14px; line-height: 1.45; color: #A9AEB6"><strong style="color: #F2F2EF">Prata forjada.</strong> Barra olímpica e anilha: o nome da casa em metal escovado.</figcaption></figure>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1840}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-11T19:27:11Z"
+ },
+ "title": "Box Prata — marca e fluxo",
+ "launch": {
+  "view": "canvas",
+  "page": "marca"
+ },
+ "pages": [
+  {
+   "id": "marca",
+   "name": "Identidade"
+  },
+  {
+   "id": "movimento",
+   "name": "Movimento"
+  },
+  {
+   "id": "fluxo",
+   "name": "Fluxo do aluno"
+  },
+  {
+   "id": "admin",
+   "name": "Admin · abertura e transições"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2657,
+   "title": "Box Prata · logo oficial e versões",
+   "page": "marca"
+  },
+  "Cores.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2203,
+   "title": "Cores, tipografia e referências",
+   "page": "marca"
+  },
+  "MovAbertura.dc.html": {
+   "x": 0,
+   "y": 0,
+   "title": "Abertura do app (logo oficial batendo asas sobre fogo)",
+   "page": "movimento",
+   "is_interactive": true,
+   "w": 390,
+   "h": 844
+  },
+  "MovCarregando.dc.html": {
+   "x": 470,
+   "y": 0,
+   "title": "Carregando dentro do app",
+   "page": "movimento",
+   "w": 390,
+   "h": 844
+  },
+  "MovTransicao.dc.html": {
+   "x": 940,
+   "y": 0,
+   "title": "Transição em movimento: fênix batendo asas",
+   "page": "movimento",
+   "is_interactive": true,
+   "w": 390,
+   "h": 844
+  },
+  "MovTransicaoFoto.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "title": "Transição com foto do box",
+   "page": "movimento",
+   "is_interactive": true,
+   "w": 390,
+   "h": 844
+  },
+  "MovRoteiro.dc.html": {
+   "x": 0,
+   "y": 964,
+   "w": 1800,
+   "h": 1934,
+   "title": "Roteiro do movimento: quadros, fogo, tempos e regras",
+   "page": "movimento"
+  },
+  "FluxoBoasVindas.dc.html": {
+   "x": 0,
+   "y": 0,
+   "title": "1 · Boas-vindas com fogo (fundo escolhido no painel)",
+   "page": "fluxo",
+   "is_interactive": true,
+   "w": 390,
+   "h": 844
+  },
+  "FluxoEntrar.dc.html": {
+   "x": 470,
+   "y": 0,
+   "title": "2 · Entrar",
+   "page": "fluxo",
+   "is_interactive": true,
+   "w": 390,
+   "h": 844
+  },
+  "FluxoInicio.dc.html": {
+   "x": 940,
+   "y": 0,
+   "title": "3 · Início",
+   "page": "fluxo",
+   "is_interactive": true,
+   "w": 390,
+   "h": 844
+  },
+  "FluxoAgenda.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "title": "4 · Agenda depois do check-in",
+   "page": "fluxo",
+   "is_interactive": true,
+   "w": 390,
+   "h": 844
+  },
+  "AdminAbertura.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2506,
+   "title": "Painel do dono · Marca › Abertura, entrada e transições",
+   "page": "admin",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Interface.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1342,
+   "title": "Interface e texturas (do painel de referência)",
+   "page": "marca"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Cores.dc.html",
+  "Interface.dc.html",
+  "MovAbertura.dc.html",
+  "MovCarregando.dc.html",
+  "MovTransicao.dc.html",
+  "MovTransicaoFoto.dc.html",
+  "MovRoteiro.dc.html",
+  "FluxoBoasVindas.dc.html",
+  "FluxoEntrar.dc.html",
+  "FluxoInicio.dc.html",
+  "FluxoAgenda.dc.html",
+  "AdminAbertura.dc.html"
+ ],
+ "notes": {
+  "t-marca": {
+   "x": 0,
+   "y": -300,
+   "text": "Box Prata · identidade visual",
+   "kind": "title1",
+   "maxW": 4480,
+   "page": "marca"
+  },
+  "n-marca": {
+   "x": 3040,
+   "y": 1420,
+   "w": 520,
+   "text": "Todas as versões saem da logo oficial enviada pela dona: colorida, prata, vermelha, escura (fundo claro), horizontal, símbolo e as camadas que fazem a fênix bater asas. A fênix desenhada antes foi retirada do canvas e do pacote.",
+   "page": "marca",
+   "fill": "gray"
+  },
+  "t-mov": {
+   "x": 0,
+   "y": -300,
+   "text": "Movimento: abertura, carregando e transição",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "movimento"
+  },
+  "t-fluxo": {
+   "x": 0,
+   "y": -300,
+   "text": "Fluxo do aluno com a marca Box Prata",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "fluxo"
+  },
+  "n-fluxo": {
+   "x": 1880,
+   "y": 0,
+   "w": 360,
+   "text": "Play começa na Abertura (página Movimento): toque para seguir. Boas-vindas → Entrar → transição com foto → Início → check-in com a fênix voando → Agenda.",
+   "page": "fluxo",
+   "fill": "gray"
+  },
+  "t-admin": {
+   "x": 0,
+   "y": -300,
+   "text": "Painel do dono: abertura e transições",
+   "kind": "title1",
+   "maxW": 1440,
+   "page": "admin"
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Burpay Gym",
+   "namespace": "burpaygym",
+   "artifact": "https://claude.ai/artifact/SqkmHastpoMNWTLLyP2m4j",
+   "version": "1796949981-82d3",
+   "copiedAt": "2026-12-11T19:27:11Z"
+  }
+ ]
+}

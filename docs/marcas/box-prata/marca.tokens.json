@@ -1,0 +1,44 @@
+{
+  "$comentario": "Tokens da marca Box Prata. As cores do app (accent, on-accent, accent-ink, accent-soft, secondary) saem de calcularMarca() (ADR 0006); os valores abaixo são o resultado esperado para conferir nos testes. As cores bp.* são da identidade, para materiais e para as telas de marca (abertura, entrada, transição).",
+  "app": {
+    "tema": "escuro",
+    "cantos": "suaves",
+    "accent": "#E01B24",
+    "on-accent": "#FFFFFF",
+    "accent-ink": "#E6444B",
+    "accent-soft": "#290E0E",
+    "secondary": "#C7CCD3",
+    "notice-class": "#E01B24"
+  },
+  "identidade": {
+    "bp.brasa": { "valor": "#E01B24", "papel": "Cor principal. Botões, aba ativa, lâmina sob o nome." },
+    "bp.neon": { "valor": "#FF3B3B", "papel": "Brilho da fênix e do letreiro. Só sobre escuro." },
+    "bp.brasa-profunda": { "valor": "#7A0B12", "papel": "Calor no pé da tela, sombras vermelhas." },
+    "bp.fagulha": { "valor": "#FF7A3D", "papel": "Brasas subindo e bordas acesas das penas." },
+    "bp.prata": { "valor": "#C7CCD3", "papel": "Nome da casa, texto secundário sobre escuro." },
+    "bp.prata-escura": { "valor": "#7D848E", "papel": "Metal escovado, contornos." },
+    "bp.noite": { "valor": "#0B0B0D", "papel": "Fundo das telas de marca e do ícone." },
+    "bp.giz": { "valor": "#F2F2EF", "papel": "Texto principal sobre escuro; fundo das peças impressas." }
+  },
+  "tipografia": {
+    "nome": { "familia": "Exo 2", "peso": 900, "estilo": "italic", "uso": "Só materiais e versão vetorial do nome. No app, o nome vem pela imagem da logo." },
+    "titulos": { "familia": "Barlow Condensed", "pesos": [600, 700, 800], "uso": "Títulos e botões do app (igual à plataforma)." },
+    "texto": { "familia": "Barlow", "pesos": [400, 500, 600, 700], "uso": "Texto do app (igual à plataforma)." }
+  },
+  "movimento": {
+    "abertura.ciclo": "2400ms de batidas + respiração até carregar",
+    "abertura.maximo": "3000ms",
+    "abertura.saida": "300ms",
+    "abertura.curva-entrada": "cubic-bezier(.2,.7,.2,1)",
+    "abertura.curva-asas": "cubic-bezier(.45,0,.25,1)",
+    "fogo.chama-a": "2600ms alternate",
+    "fogo.chama-b": "3400ms alternate, atraso -1200ms",
+    "fogo.tremulacao": "1700ms",
+    "fogo.calor": "2200ms alternate",
+    "fogo.curva": "cubic-bezier(.45,0,.55,1)",
+    "entrada.chama-a": "3200ms alternate",
+    "entrada.chama-b": "4200ms alternate, atraso -1600ms",
+    "transicao.duracao": "1200ms",
+    "carregando.batida": "1100ms"
+  }
+}

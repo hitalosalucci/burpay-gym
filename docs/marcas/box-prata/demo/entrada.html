@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Box Prata · tela de entrada (demo)</title>
+<link rel="stylesheet" href="../css/marca-movimento.css">
+<style>
+  body { margin: 0; background: #0b0b0d; color: #f2f2ef; font-family: Barlow, system-ui, sans-serif; }
+  .marca-entrada { position: relative; min-height: 100dvh; overflow: hidden; background: #0b0b0d; }
+  .zona { position: absolute; left: 0; right: 0; top: 0; height: 560px; }
+  .zona .marca-fundo { height: 560px; }
+  .calor { position: absolute; left: -20%; right: -20%; top: 300px; height: 300px; background: radial-gradient(ellipse at 50% 70%, rgb(224 27 36 / .45) 0%, rgb(122 11 18 / .2) 45%, rgb(11 11 13 / 0) 70%); }
+  .veu { position: absolute; left: 0; right: 0; top: 0; height: 600px; background: linear-gradient(180deg, rgb(11 11 13 / .35) 0%, rgb(11 11 13 / .15) 55%, rgb(11 11 13 / .6) 82%, #0b0b0d 100%); }
+  .halo { position: absolute; left: -10%; right: -10%; top: 40px; height: 320px; background: radial-gradient(ellipse at 50% 50%, rgb(11 11 13 / .85) 0%, rgb(11 11 13 / .5) 42%, rgb(11 11 13 / 0) 70%); }
+  .logo { position: absolute; left: 50%; top: 92px; width: min(82vw, 320px); translate: -50% 0; }
+  .conteudo { position: absolute; left: 24px; right: 24px; bottom: 40px; display: flex; flex-direction: column; gap: 22px; }
+  h1 { margin: 0; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800; font-size: 40px; line-height: .95; }
+  p { margin: 0; font-size: 17px; line-height: 1.45; color: #c7ccd3; }
+  .botoes { display: flex; flex-direction: column; gap: 10px; }
+  .botoes a { height: 56px; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-decoration: none; font-weight: 700; }
+  .principal { background: #e01b24; color: #fff; font-family: "Barlow Condensed", "Arial Narrow", sans-serif; font-size: 20px; letter-spacing: 1px; box-shadow: 0 8px 28px rgb(224 27 36 / .35); }
+  .secundario { height: 52px !important; border: 1px solid #6f747c; background: rgb(11 11 13 / .6); color: #f2f2ef; font-size: 16px; font-weight: 600 !important; }
+</style>
+</head>
+<body>
+<!-- Parâmetros: ?fundo=fogo|pedra|liso  &parado=1 -->
+<main class="marca-entrada" id="tela">
+  <div class="zona">
+    <img class="marca-fundo" src="../assets/texturas/pedra-vulcanica.webp" alt="" style="opacity: .55">
+    <div id="fogo" aria-hidden="true">
+      <div class="calor"></div>
+      <img class="marca-chama marca-chama-b" src="../assets/texturas/fogo.webp" alt="">
+      <img class="marca-chama marca-chama-a" src="../assets/texturas/fogo.webp" alt="">
+    </div>
+    <div class="veu" aria-hidden="true"></div>
+    <div class="halo" aria-hidden="true"></div>
+    <img class="logo" src="../assets/logos/logo-oficial-transparente-800.webp" alt="Box Prata">
+  </div>
+  <div class="conteudo">
+    <div>
+      <h1>CROSSFIT EM JERÔNIMO MONTEIRO</h1>
+      <p style="margin-top: 8px">Aulas com a coach Yasmin Prata. Marque o horário e faça check-in pelo app.</p>
+    </div>
+    <div class="botoes">
+      <a class="principal" href="#">ENTRAR</a>
+      <a class="secundario" href="#">Tenho um convite</a>
+    </div>
+  </div>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const fundo = q.get('fundo') || 'fogo';
+  const tela = document.getElementById('tela');
+  if (fundo !== 'fogo') document.getElementById('fogo').style.display = 'none';
+  if (fundo === 'liso') tela.querySelector('.marca-fundo').style.display = 'none';
+  if (q.get('parado') === '1') tela.setAttribute('data-fogo-parado', '');
+  document.addEventListener('visibilitychange', () => tela.toggleAttribute('data-pausado', document.hidden));
+</script>
+</body>
+</html>

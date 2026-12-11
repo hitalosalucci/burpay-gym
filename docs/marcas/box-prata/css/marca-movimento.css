@@ -1,0 +1,236 @@
+/*
+ * Movimento das telas de marca: abertura (splash), tela de entrada e fogo.
+ * Referência para o app (ADR 0023). Mesmos tempos e curvas do canvas "Box Prata — marca e fluxo".
+ *
+ * Só transform, opacity e filter animam. Tudo para com prefers-reduced-motion.
+ * As imagens vêm da marca da academia (academia.marca.*), nunca fixas no CSS:
+ *   <img class="marca-chama marca-chama-a" src={textura.fogo}>
+ *   style="--pivo-esq: 43.58% 44.98%; --pivo-dir: 55.95% 44.98%" no .marca-logo
+ */
+
+/* ---------- Abertura: palco ---------- */
+.marca-abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  background: #0b0b0d;
+  color: #f2f2ef;
+  --ciclo: 6s; /* laço da prévia; no app a sequência toca uma vez e fica na respiração */
+}
+.marca-abertura[data-saindo] {
+  opacity: 0;
+  transition: opacity 300ms cubic-bezier(.4, 0, 1, 1);
+}
+
+/* 1 · Pedra (ou foto do box), parada */
+.marca-fundo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.marca-fundo[data-tipo="pedra"] { opacity: .6; }
+.marca-veu {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(11 11 13 / .55) 0%, rgb(11 11 13 / .2) 50%, rgb(11 11 13 / .1) 100%);
+}
+
+/* 2 · Calor no pé da tela */
+.marca-calor {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -30%;
+  height: 70%;
+  background: radial-gradient(ellipse at 50% 100%, rgb(224 27 36 / .55) 0%, rgb(122 11 18 / .25) 45%, rgb(11 11 13 / 0) 70%);
+  animation: marca-calor 2.2s ease-in-out infinite alternate;
+}
+
+/* 3 e 4 · Chamas: a mesma textura duas vezes, uma espelhada, em modo tela */
+.marca-chama {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  bottom: -3%;
+  height: 56%;
+  object-fit: cover;
+  object-position: 50% 72%;
+  mix-blend-mode: screen;
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 28%, rgb(0 0 0 / .55) 55%, transparent 100%);
+          mask-image: linear-gradient(to top, #000 0%, #000 28%, rgb(0 0 0 / .55) 55%, transparent 100%);
+  will-change: transform, opacity;
+}
+.marca-abertura[data-fundo="fogo"] .marca-chama-a { height: 82%; }
+.marca-abertura[data-fundo="fogo"] .marca-chama-b { height: 74%; }
+.marca-chama-a {
+  animation:
+    marca-chama-a 2.6s cubic-bezier(.45, 0, .55, 1) infinite alternate,
+    marca-tremula 1.7s linear infinite;
+}
+.marca-chama-b {
+  height: 48%;
+  opacity: .7;
+  transform: scaleX(-1);
+  animation: marca-chama-b 3.4s cubic-bezier(.45, 0, .55, 1) -1.2s infinite alternate;
+}
+
+/* Véu escuro atrás da logo: a fênix vermelha some se ficar sobre a chama */
+.marca-halo {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: 20%;
+  height: 45%;
+  background: radial-gradient(ellipse at 50% 50%, rgb(11 11 13 / .88) 0%, rgb(11 11 13 / .6) 40%, rgb(11 11 13 / 0) 70%);
+}
+
+/* 5 · Brasas: 20 partículas, cada uma com --x, --sobe, --desvio, --dur e --atraso */
+.marca-brasa {
+  position: absolute;
+  bottom: -8px;
+  left: var(--x);
+  width: var(--tam, 2px);
+  height: var(--tam, 2px);
+  border-radius: 50%;
+  background: var(--cor, #ff7a3d);
+  opacity: 0;
+  animation: marca-brasa var(--dur, 4.5s) linear var(--atraso, 0s) infinite;
+}
+
+/* ---------- Logo oficial em três camadas ---------- */
+.marca-logo {
+  position: absolute;
+  left: 50%;
+  top: 28%;
+  width: min(87vw, 360px);
+  aspect-ratio: 1487 / 996;
+  translate: -50% 0;
+  animation: marca-logo-entra 600ms cubic-bezier(.2, .7, .2, 1) both;
+}
+.marca-logo > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.marca-asa-esq { transform-origin: var(--pivo-esq, 43.58% 44.98%); }
+.marca-asa-dir { transform-origin: var(--pivo-dir, 55.95% 44.98%); }
+
+/* Bater asas: duas batidas (600 a 2 400 ms) e depois respiração em laço */
+.marca-abertura[data-animacao="bater-asas"] .marca-logo {
+  animation:
+    marca-logo-entra 600ms cubic-bezier(.2, .7, .2, 1) both,
+    marca-logo-sobe 1800ms cubic-bezier(.45, 0, .25, 1) 600ms forwards;
+}
+.marca-abertura[data-animacao="bater-asas"] .marca-asa-esq {
+  animation:
+    marca-bate-esq 1800ms cubic-bezier(.45, 0, .25, 1) 600ms both,
+    marca-respira-esq 3s ease-in-out 2400ms infinite;
+}
+.marca-abertura[data-animacao="bater-asas"] .marca-asa-dir {
+  animation:
+    marca-bate-dir 1800ms cubic-bezier(.45, 0, .25, 1) 600ms both,
+    marca-respira-dir 3s ease-in-out 2400ms infinite;
+}
+
+/* Acender: só a entrada, depois o brilho respira */
+.marca-abertura[data-animacao="acender"] .marca-logo {
+  animation:
+    marca-logo-entra 600ms cubic-bezier(.2, .7, .2, 1) both,
+    marca-brilho 2.6s ease-in-out 600ms infinite;
+}
+
+/* Frase */
+.marca-frase {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(28% + min(87vw, 360px) * 0.67 + 20px);
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 17px;
+  letter-spacing: 6px;
+  animation: marca-frase 400ms ease-out 1200ms both;
+}
+
+/* Barra de progresso (indeterminada até os dados chegarem) */
+.marca-barra { transform-origin: 0 50%; animation: marca-barra 2400ms cubic-bezier(.3, 0, .2, 1) both; }
+
+/* ---------- Tela de entrada (boas-vindas e login) ---------- */
+.marca-entrada .marca-chama {
+  top: 200px;
+  bottom: auto;
+  height: 400px;
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 18%, #000 38%, rgb(0 0 0 / .5) 62%, transparent 100%);
+          mask-image: linear-gradient(to top, transparent 0%, #000 18%, #000 38%, rgb(0 0 0 / .5) 62%, transparent 100%);
+}
+.marca-entrada .marca-chama-a { animation-duration: 3.2s, 2.1s; }
+.marca-entrada .marca-chama-b { animation-duration: 4.2s; animation-delay: -1.6s; }
+.marca-entrada[data-fogo-parado] .marca-chama { animation: none; }
+
+/* ---------- Símbolo em três camadas (carregando e transição) ---------- */
+.marca-simbolo { position: relative; aspect-ratio: 1400 / 600; }
+.marca-simbolo > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.marca-simbolo-asa-esq { transform-origin: var(--pivo-esq, 43.43% 74.67%); }
+.marca-simbolo-asa-dir { transform-origin: var(--pivo-dir, 56.57% 74.67%); }
+.marca-simbolo[data-animacao="batida"] { animation: marca-simbolo-sobe 1.1s cubic-bezier(.45, 0, .25, 1) infinite; }
+.marca-simbolo[data-animacao="batida"] .marca-simbolo-asa-esq { animation: marca-simbolo-esq 1.1s cubic-bezier(.45, 0, .25, 1) infinite; }
+.marca-simbolo[data-animacao="batida"] .marca-simbolo-asa-dir { animation: marca-simbolo-dir 1.1s cubic-bezier(.45, 0, .25, 1) infinite; }
+.marca-simbolo[data-animacao="voo"] { animation: marca-simbolo-voo 1.2s cubic-bezier(.2, .8, .2, 1) both; }
+.marca-simbolo[data-animacao="voo"] .marca-simbolo-asa-esq { animation: marca-simbolo-esq .55s cubic-bezier(.45, 0, .25, 1) infinite; }
+.marca-simbolo[data-animacao="voo"] .marca-simbolo-asa-dir { animation: marca-simbolo-dir .55s cubic-bezier(.45, 0, .25, 1) infinite; }
+
+/* ---------- Keyframes ---------- */
+@keyframes marca-simbolo-esq { 0%, 100% { rotate: 0deg; } 40% { rotate: -14deg; } 80% { rotate: 8deg; } }
+@keyframes marca-simbolo-dir { 0%, 100% { rotate: 0deg; } 40% { rotate: 14deg; } 80% { rotate: -8deg; } }
+@keyframes marca-simbolo-sobe { 0%, 100% { translate: 0 0; } 40% { translate: 0 -6%; } 80% { translate: 0 3%; } }
+@keyframes marca-simbolo-voo {
+  0% { opacity: 0; transform: translateY(90px) scale(.55); }
+  12% { opacity: 1; }
+  50% { transform: translateY(-6px) scale(1); }
+  75%, 100% { opacity: 1; transform: translateY(-34px) scale(1.12); }
+}
+@keyframes marca-calor { from { opacity: .55; } to { opacity: 1; } }
+@keyframes marca-chama-a { from { transform: translateY(0) scaleY(1); } to { transform: translateY(-16px) scaleY(1.08); } }
+@keyframes marca-chama-b { from { transform: scaleX(-1) translate(-10px, 0) scaleY(1.04); } to { transform: scaleX(-1) translate(10px, -12px) scaleY(.95); } }
+@keyframes marca-tremula { 0% { opacity: .95; } 18% { opacity: .8; } 32% { opacity: 1; } 54% { opacity: .86; } 76% { opacity: .98; } 100% { opacity: .95; } }
+@keyframes marca-brasa {
+  0% { opacity: 0; transform: translate(0, 0); }
+  15% { opacity: 1; }
+  70% { opacity: .7; }
+  100% { opacity: 0; transform: translate(var(--desvio, 0px), calc(var(--sobe, 480px) * -1)); }
+}
+@keyframes marca-logo-entra {
+  from { opacity: 0; transform: translateY(12px) scale(.9); filter: brightness(.3); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: brightness(1); }
+}
+@keyframes marca-logo-sobe {
+  0% { transform: translateY(0); filter: brightness(1.35); }
+  17% { transform: translateY(-5px); filter: brightness(1.1); }
+  37% { transform: translateY(2px); }
+  57% { transform: translateY(-4px); }
+  77% { transform: translateY(1px); filter: brightness(1); }
+  100% { transform: translateY(0); filter: brightness(1); }
+}
+/* 0 → −10° (900 ms) → +6° (1 260 ms) → −9° (1 620 ms) → +4° (1 980 ms) → 0 (2 400 ms) */
+@keyframes marca-bate-esq { 0% { rotate: 0deg; } 17% { rotate: -10deg; } 37% { rotate: 6deg; } 57% { rotate: -9deg; } 77% { rotate: 4deg; } 100% { rotate: 0deg; } }
+@keyframes marca-bate-dir { 0% { rotate: 0deg; } 17% { rotate: 10deg; } 37% { rotate: -6deg; } 57% { rotate: 9deg; } 77% { rotate: -4deg; } 100% { rotate: 0deg; } }
+@keyframes marca-respira-esq { 0%, 100% { rotate: 0deg; } 50% { rotate: -2deg; } }
+@keyframes marca-respira-dir { 0%, 100% { rotate: 0deg; } 50% { rotate: 2deg; } }
+@keyframes marca-brilho { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.15); } }
+@keyframes marca-frase { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes marca-barra { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ---------- Acessibilidade e bateria ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .marca-abertura *, .marca-entrada *, .marca-simbolo, .marca-simbolo * { animation: none !important; }
+  .marca-brasa { display: none; }
+}
+/* O app põe data-pausado no palco quando document.hidden ou no modo economia */
+[data-pausado] * { animation-play-state: paused !important; }

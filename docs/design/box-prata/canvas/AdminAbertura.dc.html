@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Marca · Abertura e transições</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./theme/tokens.css">
+<link rel="stylesheet" href="./theme/boxprata.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&amp;family=Barlow+Condensed:wght@600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#E6444B}a:hover{color:#FF6B70}
+input:focus-visible,button:focus-visible{outline:2px solid #E6444B;outline-offset:2px}
+.bp-chama{position:absolute;left:-12%;width:124%;object-fit:cover;object-position:50% 72%;mix-blend-mode:screen;transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,#000 0%,#000 28%,rgba(0,0,0,.55) 55%,transparent 100%);mask-image:linear-gradient(to top,#000 0%,#000 28%,rgba(0,0,0,.55) 55%,transparent 100%)}
+.bp-chama.bp-faixa{-webkit-mask-image:linear-gradient(to top,transparent 0%,#000 18%,#000 38%,rgba(0,0,0,.5) 62%,transparent 100%);mask-image:linear-gradient(to top,transparent 0%,#000 18%,#000 38%,rgba(0,0,0,.5) 62%,transparent 100%)}
+.bp-chamaB{opacity:.7;transform:scaleX(-1)}
+[data-mov="sim"] .bp-chamaA{animation:bpChamaA 2.6s cubic-bezier(.45,0,.55,1) infinite alternate,bpTremula 1.7s linear infinite}
+[data-mov="sim"] .bp-chamaB{animation:bpChamaB 3.4s cubic-bezier(.45,0,.55,1) -1.2s infinite alternate}
+@keyframes bpChamaA{from{transform:translateY(0) scaleY(1)}to{transform:translateY(-12px) scaleY(1.07)}}
+@keyframes bpChamaB{from{transform:scaleX(-1) translate(-8px,0) scaleY(1.04)}to{transform:scaleX(-1) translate(8px,-9px) scaleY(.95)}}
+@keyframes bpTremula{0%{opacity:.95}18%{opacity:.8}32%{opacity:1}54%{opacity:.86}76%{opacity:.98}100%{opacity:.95}}
+.bp-asa,.bp-corpo{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bp-asaL{transform-origin:43.58% 44.98%}.bp-asaR{transform-origin:55.95% 44.98%}
+[data-anim="bater-asas"] .bp-logo,[data-anim="acender"] .bp-logo{animation:bpLogo 6s cubic-bezier(.2,.7,.2,1) infinite}
+[data-anim="bater-asas"] .bp-asaL{animation:bpAsaL 6s cubic-bezier(.45,0,.25,1) infinite}
+[data-anim="bater-asas"] .bp-asaR{animation:bpAsaR 6s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes bpLogo{0%{opacity:0;transform:translateY(10px) scale(.9);filter:brightness(.3)}10%{opacity:1;transform:translateY(0) scale(1);filter:brightness(1.35)}15%{transform:translateY(-4px) scale(1);filter:brightness(1.1)}21%{transform:translateY(2px) scale(1)}27%{transform:translateY(-3px) scale(1)}33%{transform:translateY(1px) scale(1);filter:brightness(1)}40%{transform:translateY(0) scale(1)}90%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(0) scale(1.03);filter:brightness(1)}}
+@keyframes bpAsaL{0%,10%{transform:rotate(0)}15%{transform:rotate(-10deg)}21%{transform:rotate(6deg)}27%{transform:rotate(-9deg)}33%{transform:rotate(4deg)}40%{transform:rotate(0)}55%{transform:rotate(-2deg)}70%{transform:rotate(0)}85%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+@keyframes bpAsaR{0%,10%{transform:rotate(0)}15%{transform:rotate(10deg)}21%{transform:rotate(-6deg)}27%{transform:rotate(9deg)}33%{transform:rotate(-4deg)}40%{transform:rotate(0)}55%{transform:rotate(2deg)}70%{transform:rotate(0)}85%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion: reduce){.bp-chama,.bp-logo,.bp-asa{animation:none !important}}
+.bp-sym{position:relative;aspect-ratio:1400/600}
+.bp-sym>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bp-sym-l{transform-origin:43.43% 74.67%}.bp-sym-r{transform-origin:56.57% 74.67%}
+.bp-sym-batida{animation:bpSymBob 1.1s cubic-bezier(.45,0,.25,1) infinite}
+.bp-sym-batida .bp-sym-l{animation:bpSymL 1.1s cubic-bezier(.45,0,.25,1) infinite}
+.bp-sym-batida .bp-sym-r{animation:bpSymR 1.1s cubic-bezier(.45,0,.25,1) infinite}
+.bp-sym-voo{animation:bpSymVoo 2.6s cubic-bezier(.2,.8,.2,1) infinite}
+.bp-sym-voo .bp-sym-l{animation:bpSymL .55s cubic-bezier(.45,0,.25,1) infinite}
+.bp-sym-voo .bp-sym-r{animation:bpSymR .55s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes bpSymL{0%,100%{rotate:0deg}40%{rotate:-14deg}80%{rotate:8deg}}
+@keyframes bpSymR{0%,100%{rotate:0deg}40%{rotate:14deg}80%{rotate:-8deg}}
+@keyframes bpSymBob{0%,100%{translate:0 0}40%{translate:0 -6%}80%{translate:0 3%}}
+@keyframes bpSymVoo{0%{transform:translateY(90px) scale(.55);opacity:0}12%{opacity:1}50%{transform:translateY(-6px) scale(1)}82%{transform:translateY(-34px) scale(1.12);opacity:1}100%{transform:translateY(90px) scale(.55);opacity:0}}
+@media (prefers-reduced-motion: reduce){.bp-sym,.bp-sym>img{animation:none !important}}
+</style>
+</helmet>
+<div data-theme="escuro" data-corners="suaves" style="min-height: 100vh; box-sizing: border-box; background: var(--bg); color: var(--text); font-family: Barlow, system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: stretch">
+
+<nav aria-label="Painel" style="flex: 1 1 220px; max-width: 260px; box-sizing: border-box; padding: 24px 16px; border-right: 1px solid var(--border); background: #0F100E; display: flex; flex-direction: column; gap: 24px">
+<img src="../../../marcas/box-prata/assets/logos/horizontal-oficial-900.webp" alt="Box Prata" style="width: 200px; height: auto; display: block">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="height: 40px; padding: 0 12px; display: flex; align-items: center; border-radius: 8px; font-size: 15px; color: var(--text-muted)">Painel</span>
+<span style="height: 40px; padding: 0 12px; display: flex; align-items: center; border-radius: 8px; font-size: 15px; color: var(--text-muted)">Agenda</span>
+<span style="height: 40px; padding: 0 12px; display: flex; align-items: center; border-radius: 8px; font-size: 15px; color: var(--text-muted)">Alunos</span>
+<span style="height: 40px; padding: 0 12px; display: flex; align-items: center; border-radius: 8px; font-size: 15px; color: var(--text-muted)">Financeiro</span>
+<span style="height: 40px; padding: 0 12px; display: flex; align-items: center; border-radius: 8px; font-size: 15px; color: var(--text-muted)">Avisos</span>
+<span style="height: 40px; padding: 0 12px; display: flex; align-items: center; border-radius: 8px; font-size: 15px; color: var(--text-muted)">Regras</span>
+<span aria-current="page" style="height: 40px; padding: 0 12px; display: flex; align-items: center; border-radius: 8px; font-size: 15px; font-weight: 700; color: var(--text); background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent)">Marca</span>
+<span style="height: 40px; padding: 0 12px; display: flex; align-items: center; border-radius: 8px; font-size: 15px; color: var(--text-muted)">Equipe</span>
+</div>
+<span style="margin-top: auto; font-size: 13px; line-height: 1.4; color: var(--text-muted)">Yasmin Prata · dona</span>
+</nav>
+
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 1px; color: var(--text-muted)">MARCA</span>
+<h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 40px; line-height: 1">ABERTURA E TRANSIÇÕES</h1>
+</div>
+<div style="display: flex; align-items: center; gap: 12px">
+<sc-if value="{{saved}}" hint-placeholder-val="{{false}}"><span role="status" style="font-size: 14px; font-weight: 600; color: var(--success)">Salvo. O aluno vê na próxima vez que abrir o app.</span></sc-if>
+<button type="button" onClick="{{descartar}}" style="height: 44px; padding: 0 16px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: transparent; color: var(--text); font-family: Barlow, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer">Descartar</button>
+<button type="button" onClick="{{salvar}}" style="height: 44px; padding: 0 20px; border: 0; border-radius: var(--r-ctl); background: var(--accent); color: var(--on-accent); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 1px; cursor: pointer">SALVAR</button>
+</div>
+</div>
+
+<div role="tablist" aria-label="Seções da marca" style="display: flex; gap: 4px; border-bottom: 1px solid var(--border)">
+<span role="tab" aria-selected="false" style="height: 44px; padding: 0 14px; display: flex; align-items: center; font-size: 15px; color: var(--text-muted)">Cores e logos</span>
+<span role="tab" aria-selected="true" style="height: 44px; padding: 0 14px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: var(--text); box-shadow: inset 0 -3px 0 var(--accent)">Abertura e transições</span>
+<span role="tab" aria-selected="false" style="height: 44px; padding: 0 14px; display: flex; align-items: center; font-size: 15px; color: var(--text-muted)">Ícone do app</span>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<div style="flex: 999 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<section style="border: 1px solid var(--border); border-radius: var(--r-card); background: var(--surface); padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">LOGOS</h2>
+<div style="display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--border)"><span style="width: 56px; height: 56px; flex: none; border-radius: 8px; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="../../../marcas/box-prata/assets/logos/logo-oficial-transparente-800.webp" alt="" style="width: 54px; height: auto; display: block"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">Logo oficial</strong><span style="font-size: 13px; line-height: 1.4; color: var(--text-muted)">logo-oficial.png · PNG transparente, mínimo 1200 px de largura. Abertura, tela de entrada e redes.</span></span><button type="button" style="height: 40px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: transparent; color: var(--text); font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Trocar</button></div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--border)"><span style="width: 56px; height: 56px; flex: none; border-radius: 8px; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden"><span style="position: relative; width: 54px; height: 36px; display: block"><img src="../../../marcas/box-prata/assets/animacao/fenix-oficial-asa-esquerda-800.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%"><img src="../../../marcas/box-prata/assets/animacao/fenix-oficial-asa-direita-800.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.45"></span></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">Camadas para bater asas</strong><span style="font-size: 13px; line-height: 1.4; color: var(--text-muted)">asa esquerda, asa direita e corpo, cortadas da logo oficial. Sem elas, a abertura usa “Acender”.</span></span><button type="button" style="height: 40px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: transparent; color: var(--text); font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Trocar</button></div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--border)"><span style="width: 56px; height: 56px; flex: none; border-radius: 8px; background: #0B0B0D; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="../../../marcas/box-prata/assets/logos/simbolo-oficial-600.webp" alt="" style="width: 54px; height: auto; display: block"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">Símbolo e horizontal</strong><span style="font-size: 13px; line-height: 1.4; color: var(--text-muted)">Tirados da logo oficial. Topo do app, carregando, transição e favicon.</span></span><button type="button" style="height: 40px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: transparent; color: var(--text); font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Trocar</button></div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 10px 0"><span style="width: 56px; height: 56px; flex: none; border-radius: 8px; border: 1px dashed var(--border-strong); display: flex; align-items: center; justify-content: center; color: var(--text-muted)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">Animação própria <span style="font-weight: 400; color: var(--text-muted)">(opcional)</span></strong><span style="font-size: 13px; line-height: 1.4; color: var(--text-muted)">Arquivo Lottie (.json). Sem ele, o app usa as animações abaixo.</span></span><button type="button" style="height: 40px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: transparent; color: var(--text); font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">Enviar</button></div>
+</section>
+
+<section style="border: 1px solid var(--border); border-radius: var(--r-card); background: var(--surface); padding: 20px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">ABERTURA DO APP</h2><span style="font-size: 14px; color: var(--text-muted)">Aparece enquanto o app abre. No máximo 3 segundos.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600">Fundo</span>
+<div role="group" aria-label="Fundo da abertura" style="display: flex; flex-wrap: wrap; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); overflow: hidden; align-self: flex-start"><sc-for list="{{fundos}}" as="o" hint-placeholder-count="4"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 40px; padding: 0 16px; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">{{o.l}}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600">Animação do logo</span>
+<div role="group" aria-label="Animação do logo" style="display: flex; flex-wrap: wrap; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); overflow: hidden; align-self: flex-start"><sc-for list="{{anims}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 40px; padding: 0 16px; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">{{o.l}}</button></sc-for></div></div>
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">Fogo subindo</span><span style="font-size: 13px; color: var(--text-muted)">Duas camadas de chama na base da tela, uma espelhada.</span></span><input type="checkbox" checked="{{fogo}}" onChange="{{toggleFogo}}" style="width: 22px; height: 22px; accent-color: #E01B24; flex: none"></label>
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">Brasas subindo</span><span style="font-size: 13px; color: var(--text-muted)">Fagulhas sobem do pé da tela.</span></span><input type="checkbox" checked="{{brasas}}" onChange="{{toggleBrasas}}" style="width: 22px; height: 22px; accent-color: #E01B24; flex: none"></label>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="txt" style="font-size: 14px; font-weight: 600">Frase embaixo do logo</label><input id="txt" type="text" value="{{texto}}" onChange="{{setTexto}}" maxlength="32" style="height: 48px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: var(--bg); color: var(--text); font-family: Barlow, sans-serif; font-size: 16px; box-sizing: border-box"><span style="font-size: 13px; color: var(--text-muted)">Até 32 letras. Deixe vazio para não mostrar.</span></div>
+</section>
+
+<section style="border: 1px solid var(--border); border-radius: var(--r-card); background: var(--surface); padding: 20px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">TELA DE ENTRADA</h2><span style="font-size: 14px; color: var(--text-muted)">Boas-vindas e login. O aluno vê antes de entrar na conta.</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600">Fundo</span>
+<div role="group" aria-label="Fundo da tela de entrada" style="display: flex; flex-wrap: wrap; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); overflow: hidden; align-self: flex-start"><sc-for list="{{entradas}}" as="o" hint-placeholder-count="4"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 40px; padding: 0 16px; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">{{o.l}}</button></sc-for></div></div>
+<label style="display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">Fogo em movimento</span><span style="font-size: 13px; color: var(--text-muted)">Desligado, a chama fica parada. Com “reduzir movimento” ela sempre fica parada.</span></span><input type="checkbox" checked="{{entradaMov}}" onChange="{{toggleEntradaMov}}" style="width: 22px; height: 22px; accent-color: #E01B24; flex: none"></label>
+<div style="display: flex; flex-direction: column; gap: 10px"><span style="font-size: 14px; font-weight: 600">Texturas da marca</span>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><figure style="margin: 0; width: 120px; display: flex; flex-direction: column; gap: 6px"><img src="../../../marcas/box-prata/assets/texturas/fogo.webp" alt="" style="width: 120px; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); display: block"><figcaption style="font-size: 13px; color: var(--text-muted)">Fogo · padrão</figcaption></figure><figure style="margin: 0; width: 120px; display: flex; flex-direction: column; gap: 6px"><img src="../../../marcas/box-prata/assets/texturas/pedra-vulcanica.webp" alt="" style="width: 120px; height: 80px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); display: block"><figcaption style="font-size: 13px; color: var(--text-muted)">Pedra vulcânica · padrão</figcaption></figure><figure style="margin: 0; width: 120px; display: flex; flex-direction: column; gap: 6px"><button type="button" style="width: 120px; height: 80px; border-radius: 8px; border: 1px dashed var(--border-strong); background: transparent; color: var(--text-muted); font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>Enviar</button><figcaption style="font-size: 13px; color: var(--text-muted)">Textura própria</figcaption></figure></div>
+<span style="font-size: 13px; line-height: 1.4; color: var(--text-muted)">JPG ou WebP, 1600 px de largura, até 400 KB. A textura enviada aparece como opção no fundo da abertura e da entrada.</span></div>
+</section>
+
+<section style="border: 1px solid var(--border); border-radius: var(--r-card); background: var(--surface); padding: 20px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">TRANSIÇÃO</h2><span style="font-size: 14px; color: var(--text-muted)">Uma comemoração curta, de 1,2 s. Um toque pula.</span></div>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px"><legend style="padding: 0 0 8px; font-size: 14px; font-weight: 600">Quando aparece</legend>
+<sc-for list="{{momentos}}" as="m" hint-placeholder-count="3"><label style="display: flex; align-items: center; gap: 10px; font-size: 15px; cursor: pointer"><input type="checkbox" checked="{{m.on}}" onChange="{{m.toggle}}" style="width: 20px; height: 20px; accent-color: #E01B24">{{m.l}}</label></sc-for>
+</fieldset>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600">Estilo</span>
+<div role="group" aria-label="Estilo da transição" style="display: flex; flex-wrap: wrap; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); overflow: hidden; align-self: flex-start"><sc-for list="{{estilos}}" as="o" hint-placeholder-count="3"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 40px; padding: 0 16px; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">{{o.l}}</button></sc-for></div></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 14px; font-weight: 600">Foto do box</span>
+<div data-picture-slot style="width: 100%; max-width: 420px; aspect-ratio: 16 / 9; border: 1px dashed var(--border-strong); border-radius: var(--r-card); background: #1A1B1F; color: #8A8F97; display: flex; align-items: center; justify-content: center; font-size: 14px">Foto do box</div>
+<span style="font-size: 13px; line-height: 1.4; color: var(--text-muted)">JPG ou PNG, foto em pé, mínimo 1080 px de altura. Escurecemos a foto para o texto aparecer.</span></div>
+</section>
+
+<section style="border: 1px solid var(--border); border-radius: var(--r-card); background: var(--surface); padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">CARREGANDO</h2><span style="font-size: 14px; color: var(--text-muted)">Quando uma tela demora mais de meio segundo.</span></div>
+<div role="group" aria-label="Ícone de carregamento" style="display: flex; flex-wrap: wrap; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); overflow: hidden; align-self: flex-start"><sc-for list="{{cargas}}" as="o" hint-placeholder-count="2"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 40px; padding: 0 16px; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">{{o.l}}</button></sc-for></div>
+</section>
+
+<div style="display: flex; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: var(--r-card); background: var(--info-soft); border: 1px solid #1F3A57"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4DA3FF" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 1px"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span style="font-size: 14px; line-height: 1.45">Quem ativou "reduzir movimento" no celular vê o logo parado e o texto, sem animação.</span></div>
+</div>
+
+<aside aria-label="Prévia no celular" style="flex: 1 1 340px; max-width: 400px; display: flex; flex-direction: column; gap: 14px; align-items: center">
+<div role="group" aria-label="O que mostrar na prévia" style="display: flex; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); overflow: hidden"><sc-for list="{{abas}}" as="o" hint-placeholder-count="4"><button type="button" aria-pressed="{{o.on}}" onClick="{{o.pick}}" style="height: 40px; padding: 0 14px; border: 0; background: {{o.bg}}; color: {{o.fg}}; font-family: Barlow, sans-serif; font-size: 14px; font-weight: 600; cursor: pointer">{{o.l}}</button></sc-for></div>
+<div style="position: relative; width: 300px; height: 650px; border-radius: 40px; border: 8px solid #2A2B30; overflow: hidden; background: {{pvBg}}; box-sizing: border-box">
+<sc-if value="{{show}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{pvAbertura}}" hint-placeholder-val="{{true}}">
+<div data-anim="{{pvAnim}}" data-mov="sim" style="position: absolute; inset: 0">
+<img src="../../../marcas/box-prata/assets/texturas/pedra-vulcanica.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: {{abPedraOp}}">
+<sc-if value="{{abFoto}}" hint-placeholder-val="{{false}}"><div data-picture-slot style="position: absolute; inset: 0; background: #1A1B1F; color: #6F747C; display: flex; align-items: center; justify-content: center; font-size: 13px">Foto do box</div></sc-if>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 11, 13, 0.55) 0%, rgba(11, 11, 13, 0.2) 50%, rgba(11, 11, 13, 0.1) 100%)"></div>
+<sc-if value="{{fogo}}" hint-placeholder-val="{{true}}"><div aria-hidden="true"><div style="position: absolute; left: -20%; right: -20%; bottom: -30%; height: 70%; background: radial-gradient(ellipse at 50% 100%, rgba(224, 27, 36, 0.55) 0%, rgba(122, 11, 18, 0.25) 45%, rgba(11, 11, 13, 0) 70%)"></div><img class="bp-chama bp-chamaB" src="../../../marcas/box-prata/assets/texturas/fogo.webp" alt="" style="bottom: -3%; height: {{abChamaB}}"><img class="bp-chama bp-chamaA" src="../../../marcas/box-prata/assets/texturas/fogo.webp" alt="" style="bottom: -3%; height: {{abChamaA}}"></div></sc-if>
+<div aria-hidden="true" style="position: absolute; left: -10%; right: -10%; top: 120px; height: 280px; background: radial-gradient(ellipse at 50% 50%, rgba(11, 11, 13, 0.88) 0%, rgba(11, 11, 13, 0.55) 40%, rgba(11, 11, 13, 0) 70%)"></div>
+<sc-if value="{{brasas}}" hint-placeholder-val="{{true}}"><svg width="284" height="634" viewBox="0 0 284 634" aria-hidden="true" style="position: absolute; inset: 0"><circle cx="60" cy="660" r="1.8" fill="#FF7A3D"><animate attributeName="cy" values="660;220" dur="5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="5s" repeatCount="indefinite"/></circle><circle cx="140" cy="660" r="2.2" fill="#FF3B3B"><animate attributeName="cy" values="660;260" dur="6.2s" begin="-2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="6.2s" begin="-2s" repeatCount="indefinite"/></circle><circle cx="214" cy="660" r="1.6" fill="#FF7A3D"><animate attributeName="cy" values="660;240" dur="4.6s" begin="-1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="4.6s" begin="-1s" repeatCount="indefinite"/></circle><circle cx="96" cy="660" r="1.4" fill="#FF7A3D"><animate attributeName="cy" values="660;300" dur="5.6s" begin="-3.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="5.6s" begin="-3.4s" repeatCount="indefinite"/></circle></svg></sc-if>
+<div class="bp-logo" role="img" aria-label="Box Prata" style="position: absolute; left: 22px; top: 172px; width: 240px; height: 161px"><img class="bp-asa bp-asaL" src="../../../marcas/box-prata/assets/animacao/fenix-oficial-asa-esquerda-800.webp" alt=""><img class="bp-asa bp-asaR" src="../../../marcas/box-prata/assets/animacao/fenix-oficial-asa-direita-800.webp" alt=""><img class="bp-corpo" src="../../../marcas/box-prata/assets/animacao/fenix-oficial-corpo-800.webp" alt=""></div>
+<span style="position: absolute; left: 0; right: 0; top: 352px; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 4px; color: #F2F2EF">{{texto}}</span>
+</div>
+</sc-if>
+<sc-if value="{{pvEntrada}}" hint-placeholder-val="{{false}}">
+<div data-mov="{{entradaMovAttr}}" style="position: absolute; inset: 0">
+<img src="../../../marcas/box-prata/assets/texturas/pedra-vulcanica.webp" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 420px; object-fit: cover; opacity: {{enPedraOp}}">
+<sc-if value="{{enFoto}}" hint-placeholder-val="{{false}}"><div data-picture-slot style="position: absolute; left: 0; right: 0; top: 0; height: 420px; background: #1A1B1F; color: #6F747C; display: flex; align-items: center; justify-content: center; font-size: 13px">Foto do box</div></sc-if>
+<sc-if value="{{enFogo}}" hint-placeholder-val="{{true}}"><div aria-hidden="true"><div style="position: absolute; left: -20%; right: -20%; top: 220px; height: 230px; background: radial-gradient(ellipse at 50% 70%, rgba(224, 27, 36, 0.45) 0%, rgba(122, 11, 18, 0.2) 45%, rgba(11, 11, 13, 0) 70%)"></div><img class="bp-chama bp-chamaB bp-faixa" src="../../../marcas/box-prata/assets/texturas/fogo.webp" alt="" style="top: 150px; height: 300px"><img class="bp-chama bp-chamaA bp-faixa" src="../../../marcas/box-prata/assets/texturas/fogo.webp" alt="" style="top: 150px; height: 300px"></div></sc-if>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 450px; background: linear-gradient(180deg, rgba(11, 11, 13, 0.35) 0%, rgba(11, 11, 13, 0.15) 55%, rgba(11, 11, 13, 0.6) 82%, #0B0B0D 100%)"></div>
+<div aria-hidden="true" style="position: absolute; left: -10%; right: -10%; top: 30px; height: 240px; background: radial-gradient(ellipse at 50% 50%, rgba(11, 11, 13, 0.85) 0%, rgba(11, 11, 13, 0.5) 42%, rgba(11, 11, 13, 0) 70%)"></div>
+<img src="../../../marcas/box-prata/assets/logos/logo-oficial-transparente-800.webp" alt="Box Prata" style="position: absolute; left: 27px; top: 66px; width: 230px; height: auto; display: block">
+<div style="position: absolute; left: 16px; right: 16px; bottom: 26px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 29px; line-height: 0.95; color: #F2F2EF">CROSSFIT EM JERÔNIMO MONTEIRO</span>
+<span style="height: 44px; border-radius: 8px; background: #E01B24; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 1px">ENTRAR</span>
+<span style="height: 42px; border-radius: 8px; border: 1px solid #6F747C; color: #F2F2EF; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600">Tenho um convite</span>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{pvTransicao}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 0 20px; text-align: center">
+<sc-if value="{{trFenix}}" hint-placeholder-val="{{true}}"><div class="bp-sym bp-sym-voo" role="img" aria-label="Box Prata" style="width: 220px"><img class="bp-sym-l" src="../../../marcas/box-prata/assets/animacao/simbolo-asa-esquerda-600.webp" alt=""><img class="bp-sym-r" src="../../../marcas/box-prata/assets/animacao/simbolo-asa-direita-600.webp" alt=""><img class="bp-sym-c" src="../../../marcas/box-prata/assets/animacao/simbolo-corpo-600.webp" alt=""></div></sc-if>
+<span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 38px; line-height: 0.95; color: #F2F2EF">CHECK-IN FEITO</span>
+<span style="font-size: 14px; color: #C7CCD3">Hoje, 18:00 · Coach Yasmin</span>
+</div>
+</sc-if>
+<sc-if value="{{pvCarregando}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; padding: 40px 16px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px">
+<sc-if value="{{cargaFenix}}" hint-placeholder-val="{{true}}"><div class="bp-sym bp-sym-batida" role="img" aria-label="Box Prata" style="width: 96px"><img class="bp-sym-l" src="../../../marcas/box-prata/assets/animacao/simbolo-asa-esquerda-600.webp" alt=""><img class="bp-sym-r" src="../../../marcas/box-prata/assets/animacao/simbolo-asa-direita-600.webp" alt=""><img class="bp-sym-c" src="../../../marcas/box-prata/assets/animacao/simbolo-corpo-600.webp" alt=""></div></sc-if>
+<span style="font-size: 12px; color: var(--text-muted)">Atualizando a agenda</span>
+<span style="width: 100%; height: 70px; border-radius: 8px; background: #1E211C"></span><span style="width: 100%; height: 70px; border-radius: 8px; background: #1E211C"></span><span style="width: 100%; height: 70px; border-radius: 8px; background: #1E211C"></span>
+</div>
+</sc-if>
+</sc-if>
+</div>
+<button type="button" onClick="{{ver}}" style="height: 44px; padding: 0 18px; border: 1px solid var(--border-strong); border-radius: var(--r-ctl); background: transparent; color: var(--text); font-family: Barlow, sans-serif; font-size: 15px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg>Ver de novo</button>
+</aside>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1880}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = this.inicial();
+    this.state.aba = 0; this.state.saved = false; this.state.show = true;
+  }
+  inicial() {
+    return { fundo: 0, anim: 0, fogo: true, brasas: true, texto: 'SUPERE SEUS LIMITES', entrada: 0, entradaMov: true, momentos: [true, true, false], estilo: 0, carga: 0 };
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const st = this.state;
+    const seg = (labels, key) => labels.map((l, i) => ({ l, on: st[key] === i, bg: st[key] === i ? '#F2F4EE' : 'transparent', fg: st[key] === i ? '#0B0C0A' : '#A3AB9C', pick: () => this.setState({ [key]: i, saved: false }) }));
+    const animKeys = ['bater-asas', 'acender', 'sem-movimento'];
+    const fundoKeys = ['pedra', 'fogo', 'noite', 'foto'];
+    const entradaKeys = ['fogo', 'pedra', 'foto', 'liso'];
+    const fk = fundoKeys[st.fundo];
+    const ek = entradaKeys[st.entrada];
+    const tog = (key) => () => this.setState({ [key]: !st[key], saved: false });
+    return {
+      fundos: seg(['Pedra vulcânica', 'Fogo', 'Noite', 'Foto do box'], 'fundo'),
+      anims: seg(['Bater asas', 'Acender', 'Sem movimento'], 'anim'),
+      entradas: seg(['Fogo', 'Pedra vulcânica', 'Foto do box', 'Liso'], 'entrada'),
+      estilos: seg(['Fênix voando', 'Foto do box', 'Só o texto'], 'estilo'),
+      cargas: seg(['Fênix batendo asas', 'Padrão do app'], 'carga'),
+      abas: seg(['Abertura', 'Entrada', 'Transição', 'Carregando'], 'aba'),
+      momentos: ['Depois de entrar', 'Depois do check-in', 'Ao salvar um resultado'].map((l, i) => ({ l, on: st.momentos[i], toggle: () => { const m = st.momentos.slice(); m[i] = !m[i]; this.setState({ momentos: m, saved: false }); } })),
+      fogo: st.fogo, toggleFogo: tog('fogo'),
+      brasas: st.brasas, toggleBrasas: tog('brasas'),
+      entradaMov: st.entradaMov, toggleEntradaMov: tog('entradaMov'),
+      entradaMovAttr: st.entradaMov ? 'sim' : 'nao',
+      texto: st.texto,
+      setTexto: (e) => this.setState({ texto: ((e && e.target && e.target.value) || '').slice(0, 32), saved: false }),
+      pvAbertura: st.aba === 0, pvEntrada: st.aba === 1, pvTransicao: st.aba === 2, pvCarregando: st.aba === 3,
+      pvAnim: animKeys[st.anim],
+      abPedraOp: fk === 'pedra' ? 0.6 : 0,
+      abFoto: fk === 'foto',
+      abChamaA: fk === 'fogo' ? '82%' : '56%',
+      abChamaB: fk === 'fogo' ? '74%' : '48%',
+      enPedraOp: ek === 'fogo' || ek === 'pedra' ? 0.55 : 0,
+      enFoto: ek === 'foto',
+      enFogo: ek === 'fogo',
+      pvBg: st.aba === 2 && st.estilo === 1 ? 'linear-gradient(180deg, rgba(11,11,13,.55), rgba(11,11,13,.9)), #3A3B40' : (st.aba === 3 ? '#0B0C0A' : '#0B0B0D'),
+      trFenix: st.estilo === 0,
+      cargaFenix: st.carga === 0,
+      show: st.show,
+      ver: () => { clearTimeout(this._t); this.setState({ show: false }); this._t = setTimeout(() => this.setState({ show: true }), 80); },
+      saved: st.saved,
+      salvar: () => this.setState({ saved: true }),
+      descartar: () => this.setState(Object.assign(this.inicial(), { saved: false }))
+    };
+  }
+}
+</script>
+</body>
+</html>

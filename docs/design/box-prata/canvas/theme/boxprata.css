@@ -1,0 +1,19 @@
+/* Box Prata · marca da academia sobre o tema escuro da plataforma Burpay Gym.
+   accent, on-accent, accent-ink e accent-soft saem de calcularMarca(#E01B24, escuro). */
+:root, [data-theme="escuro"] {
+  --accent: #E01B24;
+  --on-accent: #FFFFFF;
+  --accent-ink: #E6444B;
+  --accent-soft: #290E0E;
+  --secondary: #C7CCD3;
+  --notice-class: #E01B24;
+  /* paleta da marca (só em telas de marca: abertura, transição, materiais) */
+  --bp-brasa: #E01B24;
+  --bp-neon: #FF3B3B;
+  --bp-brasa-profunda: #7A0B12;
+  --bp-prata: #C7CCD3;
+  --bp-prata-escura: #7D848E;
+  --bp-noite: #0B0B0D;
+  --bp-fagulha: #FF7A3D;
+  --bp-giz: #F2F2EF;
+}

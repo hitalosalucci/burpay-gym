@@ -1,0 +1,18 @@
+{
+  "recorte_da_logo": [
+    40,
+    0,
+    1440,
+    600
+  ],
+  "largura": 1400,
+  "altura": 600,
+  "pivoAsaEsquerda": [
+    "43.43%",
+    "74.67%"
+  ],
+  "pivoAsaDireita": [
+    "56.57%",
+    "74.67%"
+  ]
+}

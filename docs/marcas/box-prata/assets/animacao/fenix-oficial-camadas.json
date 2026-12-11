@@ -1,0 +1,31 @@
+{
+  "largura": 1487,
+  "altura": 996,
+  "eixo_x": 740,
+  "pivo_asa_esquerda": [
+    648,
+    448
+  ],
+  "pivo_asa_direita": [
+    832,
+    448
+  ],
+  "asa-esquerda_bbox": [
+    0,
+    0,
+    679,
+    631
+  ],
+  "asa-direita_bbox": [
+    804,
+    0,
+    1487,
+    621
+  ],
+  "corpo_bbox": [
+    101,
+    239,
+    1370,
+    996
+  ]
+}
