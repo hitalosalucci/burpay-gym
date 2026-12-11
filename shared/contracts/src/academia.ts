@@ -2,12 +2,20 @@ import { z } from 'zod';
 import { Centavos, DataISO, HoraMinuto, Id, Slug } from './comum';
 import { Liberacoes } from './permissoes';
 
-/** Slugs que nunca podem ser academia (ADR 0003). */
+/** Slugs que nunca podem ser academia (ADR 0003). Os antigos ficam (ADR 0020). */
 export const SLUGS_RESERVADOS = [
   'admin',
   'api',
   'c',
   'entrar',
+  'sign-in',
+  'sign-up',
+  'welcome',
+  'invite',
+  'install',
+  'help',
+  'terms',
+  'privacy',
   '_next',
   'sw.js',
   'serwist',
