@@ -16,6 +16,12 @@ const TEXTOS: Partial<Record<CodigoErro, string>> = {
   SESSAO_EXPIRADA: 'Sua sessão acabou. Entre de novo.',
   SEM_PERMISSAO: 'Você não tem acesso a isso. Fale com o box.',
   NAO_ENCONTRADO: 'Não achamos o que você procurou. Volte e tente de novo.',
+  SEM_CHECKIN_NA_AULA: 'Faça check-in na aula para registrar o resultado.',
+  AULA_NAO_COMECOU: 'Registre o resultado depois que a aula começar.',
+  INSCRICAO_ENCERRADA: 'As inscrições deste evento já fecharam.',
+  VAGAS_ESGOTADAS: 'As vagas acabaram. Escolha outra categoria.',
+  JA_INSCRITO: 'Você já está inscrito neste evento.',
+  TROCA_INVALIDA: 'Essa troca não está disponível agora. Fale com a recepção.',
 };
 
 export function textoDoErro(e: unknown, padrao = 'Algo deu errado. Tente de novo.'): string {

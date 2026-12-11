@@ -36,7 +36,7 @@ import { corDaConta, iniciaisDe, lerContaNova } from '../mock/conta-nova.mock';
 import { treinoDaAulaMock } from '../treinos/treinos.mock';
 import type { AgendaService } from './agenda.service';
 
-function eu(ctx: ContextoDoAluno) {
+export function eu(ctx: ContextoDoAluno) {
   const p = pessoas.find((x) => x.id === ctx.contaId);
   if (p) return { nome: p.nome, iniciais: p.iniciais, corAvatar: p.corAvatar };
   const nova = lerContaNova(ctx.contaId);
@@ -77,6 +77,7 @@ export function checarPlano(ctx: ContextoDoAluno, estado: EstadoDoAluno, inicioD
     limite: planoDe(ctx, estado)?.limite ?? null,
     usadasNaSemana: usadasNaSemanaDe(estado, inicioDaAula),
     regras: ctx.academia.regras,
+    diaDaAula: diaISO(inicioDaAula),
   });
   if (r.ok) return;
   const b = r.bloqueio;

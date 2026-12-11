@@ -7,6 +7,8 @@ import {
   mascaraCpf,
   mascaraData,
   mascaraValidade,
+  lerNumero,
+  mascaraTempo,
 } from './mascaras';
 
 describe('máscaras', () => {
@@ -22,5 +24,13 @@ describe('máscaras', () => {
     expect(mascaraCelular('1134567890')).toBe('(11) 3456-7890');
     expect(mascaraCartao('5502091233441234')).toBe('5502 0912 3344 1234');
     expect(mascaraValidade('0829')).toBe('08/29');
+  });
+  it('tempo e número', () => {
+    expect(mascaraTempo('742')).toBe('7:42');
+    expect(mascaraTempo('07:42')).toBe('07:42');
+    expect(mascaraTempo('12')).toBe('12');
+    expect(lerNumero('57,5')).toBe(57.5);
+    expect(lerNumero('')).toBeNull();
+    expect(lerNumero('abc')).toBeNull();
   });
 });

@@ -48,3 +48,16 @@ export function mascaraValidade(s: string): string {
   const d = digitos(s).slice(0, 4);
   return d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
 }
+
+/** "742" → "7:42"; "0742" → "07:42" (tempo de WOD, minutos e segundos). */
+export function mascaraTempo(s: string): string {
+  const d = s.replace(/\D/g, '').slice(0, 4);
+  if (d.length <= 2) return d;
+  return `${d.slice(0, -2)}:${d.slice(-2)}`;
+}
+
+/** "57,5" ou "57.5" → 57.5; vazio ou inválido → null. */
+export function lerNumero(s: string): number | null {
+  const n = Number(s.replace(',', '.').trim());
+  return s.trim() && Number.isFinite(n) ? n : null;
+}

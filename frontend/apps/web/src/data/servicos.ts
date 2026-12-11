@@ -1,4 +1,13 @@
 import { fonte } from './config';
+import { contaHttp } from './conta/conta.http';
+import { contaMock } from './conta/conta.mock';
+import { eventosHttp } from './eventos/eventos.http';
+import { eventosMock } from './eventos/eventos.mock';
+import { evolucaoHttp } from './evolucao/evolucao.http';
+import { evolucaoMock } from './evolucao/evolucao.mock';
+import type { ContaService } from './conta/conta.service';
+import type { EventosService } from './eventos/eventos.service';
+import type { EvolucaoService } from './evolucao/evolucao.service';
 import { academiasHttp } from './academias/academias.http';
 import { academiasMock } from './academias/academias.mock';
 import { agendaHttp } from './agenda/agenda.http';
@@ -34,6 +43,9 @@ export const servicos: {
   cadastro: CadastroService;
   treinos: TreinosService;
   avisos: AvisosService;
+  evolucao: EvolucaoService;
+  eventos: EventosService;
+  conta: ContaService;
 } = {
   academias: fonte.academias === 'http' ? academiasHttp : academiasMock,
   sessao: fonte.sessao === 'http' ? sessaoHttp : sessaoMock,
@@ -43,4 +55,7 @@ export const servicos: {
   cadastro: fonte.cadastro === 'http' ? cadastroHttp : cadastroMock,
   treinos: fonte.treinos === 'http' ? treinosHttp : treinosMock,
   avisos: fonte.avisos === 'http' ? avisosHttp : avisosMock,
+  evolucao: fonte.evolucao === 'http' ? evolucaoHttp : evolucaoMock,
+  eventos: fonte.eventos === 'http' ? eventosHttp : eventosMock,
+  conta: fonte.conta === 'http' ? contaHttp : contaMock,
 };

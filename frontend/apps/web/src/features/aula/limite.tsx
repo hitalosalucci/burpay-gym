@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import type { AulaParaAluno, MeuPlano, Plano } from '@burpay/contracts';
-import { podeFazerCheckin } from '@burpay/contracts/regras';
+import { diaISO, podeFazerCheckin } from '@burpay/contracts/regras';
 import {
   Banner,
   Button,
@@ -109,6 +109,7 @@ function Opcoes({ aula, meu, vitrine }: { aula: AulaParaAluno; meu: MeuPlano; vi
     limite: meu.plano?.limite ?? null,
     usadasNaSemana: meu.usadasNaSemana,
     regras: academia.regras,
+    diaDaAula: diaISO(aula.inicio),
   });
   const avulsa = academia.regras.avulsaPix && aula.estado === 'aberta';
   const acima = planoAcima(meu.plano, vitrine);
