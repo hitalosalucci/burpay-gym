@@ -36,6 +36,7 @@ A visão geral, que junta tudo num desenho só, está em [`docs/frontend/ARQUITE
 | [0019](0019-navegadores-acessibilidade-desempenho.md) | Navegadores, acessibilidade, desempenho e idioma | Proposto | frontend |
 | [0020](0020-rotas-em-ingles.md) | Rotas do app em inglês | Aceito | frontend e compartilhado |
 | [0021](0021-testes-por-escopo.md) | Testes por escopo no dia a dia, suíte completa nos marcos | Aceito | frontend e compartilhado |
+| [0022](0022-abertura-e-tema-do-aluno.md) | Abertura configurável, boas-vindas e tema escolhido pelo aluno | Proposto | frontend e compartilhado |
 
 ## Decisões que ficam para a fase do backend
 
