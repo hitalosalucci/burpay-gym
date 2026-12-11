@@ -48,8 +48,22 @@ test.describe('abertura e boas-vindas', () => {
     await page.goto(url.usina('/sign-in'));
     await entrarComo(page, 'us-rafa');
     await page.evaluate(() => sessionStorage.clear());
+    // A abertura dura meio segundo com movimento reduzido: anota a animação assim que ela entra.
+    await page.addInitScript(() => {
+      const vistas: string[] = [];
+      (window as unknown as { animacoesVistas: string[] }).animacoesVistas = vistas;
+      new MutationObserver(() => {
+        document
+          .querySelectorAll('[data-abertura] [data-animacao]')
+          .forEach((el) => vistas.push(el.getAttribute('data-animacao') ?? ''));
+      }).observe(document, { childList: true, subtree: true });
+    });
     await page.goto(url.usina('/'));
-    await expect(page.locator('[data-abertura] [data-animacao="pulso"]')).toBeAttached();
+    await expect
+      .poll(() =>
+        page.evaluate(() => (window as unknown as { animacoesVistas: string[] }).animacoesVistas),
+      )
+      .toContain('pulso');
     await expect(page.locator('[data-abertura]')).toHaveCount(0);
     await expect(page.getByText(/, Rafa$/)).toBeVisible();
   });
