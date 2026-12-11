@@ -32,6 +32,22 @@ export async function GET(
   const t = TAMANHOS[tipo];
   const academia = await academiaDoServidor(slug);
   if (!t || !academia) return new Response('Não encontrado', { status: 404 });
+  // Ícones prontos da academia (ADR 0023): servidos como vieram, sem recorte.
+  const prontos = academia.marca.icones;
+  if (prontos) {
+    const arquivo = {
+      '192': prontos.png192,
+      '512': prontos.png512,
+      maskable: prontos.maskable512,
+      apple: prontos.apple180,
+    }[tipo];
+    if (arquivo?.startsWith('/')) {
+      const bytes = await readFile(join(process.cwd(), 'public', arquivo.replace(/^\/+/, '')));
+      return new Response(new Uint8Array(bytes), {
+        headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=604800' },
+      });
+    }
+  }
   const { cores } = calcularMarca(academia.marca);
   const fonte = Math.round(
     t.lado * (1 - t.margem * 2) * (academia.marca.sigla.length > 2 ? 0.4 : 0.52),

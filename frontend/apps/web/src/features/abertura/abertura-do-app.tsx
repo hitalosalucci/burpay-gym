@@ -1,7 +1,9 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
-import { TelaDeAbertura } from '@burpay/ui';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { aberturaDaMarca, animacaoDoLogo } from '@burpay/contracts';
+import { ABERTURA_SAIDA_MS, AberturaDaAcademia, TelaDeAbertura, fimDaAbertura } from '@burpay/ui';
+import { useNadaCarregando } from '@/data/carga/carga.hooks';
 import { useSessao } from '@/data/sessao/sessao.hooks';
 import { useAcademiaAtual } from '@/lib/academia/contexto';
 import { useDoNavegador, useSemMovimento } from '@/lib/movimento';
@@ -10,7 +12,7 @@ import { BoasVindas } from './boas-vindas';
 
 type Fase = 'abrindo' | 'boas-vindas' | 'saindo' | 'fim';
 
-const SAIDA_MS = 360;
+const SAIDA_MS = ABERTURA_SAIDA_MS + 60;
 
 /**
  * Abertura do app (ADR 0022): a marca da academia com a animação escolhida no painel,
@@ -23,7 +25,27 @@ export function AberturaDoApp() {
   const slug = academia.endereco.slug;
   const pendente = Boolean(sessao?.boasVindasPendente);
   const [estado, setFase] = useState<Fase>('abrindo');
-  const props = propsDaAbertura(academia.marca, useSemMovimento());
+  const semMovimento = useSemMovimento();
+  const props = propsDaAbertura(academia.marca, semMovimento);
+  // Logo oficial (ADR 0023): sai quando a sessão e a primeira consulta ficam prontas, no fim da
+  // batida em curso, nunca depois de 3 s.
+  const marcaPropria =
+    aberturaDaMarca(academia.marca).logo.tipo === 'oficial' && Boolean(academia.marca.logos);
+  const nadaCarregando = useNadaCarregando();
+  const pronto = Boolean(sessao) && nadaCarregando;
+  const inicio = useRef<number | null>(null);
+  const [prontoEm, setProntoEm] = useState<number | null>(null);
+  useEffect(() => {
+    inicio.current ??= performance.now();
+  }, []);
+  useEffect(() => {
+    if (pronto && prontoEm === null && inicio.current !== null)
+      setProntoEm(performance.now() - inicio.current);
+  }, [pronto, prontoEm]);
+  const duracaoMs =
+    marcaPropria && !semMovimento
+      ? fimDaAbertura(prontoEm, animacaoDoLogo(academia.marca))
+      : props.duracaoMs;
   // Já vista nesta aba: sem boas-vindas pendentes, nem aparece; com elas, vai direto ao formulário.
   const vista = useDoNavegador(() => {
     try {
@@ -46,9 +68,13 @@ export function AberturaDoApp() {
   // Fim da animação: segue para as boas-vindas ou some.
   useEffect(() => {
     if (fase !== 'abrindo') return;
-    const t = setTimeout(() => (pendente ? setFase('boas-vindas') : sair()), props.duracaoMs);
+    const passou = inicio.current === null ? 0 : performance.now() - inicio.current;
+    const t = setTimeout(
+      () => (pendente ? setFase('boas-vindas') : sair()),
+      Math.max(0, duracaoMs - passou),
+    );
     return () => clearTimeout(t);
-  }, [fase, pendente, props.duracaoMs, sair]);
+  }, [fase, pendente, duracaoMs, sair]);
 
   useEffect(() => {
     if (fase !== 'saindo') return;
@@ -95,9 +121,15 @@ export function AberturaDoApp() {
             />
           </>
         ) : null}
-        <TelaDeAbertura {...props} assentada={boasVindas} className="flex-1">
-          {boasVindas && sessao ? <BoasVindas sessao={sessao} aoConcluir={sair} /> : null}
-        </TelaDeAbertura>
+        {marcaPropria ? (
+          <AberturaDaAcademia marca={academia.marca} assentada={boasVindas} className="flex-1">
+            {boasVindas && sessao ? <BoasVindas sessao={sessao} aoConcluir={sair} /> : null}
+          </AberturaDaAcademia>
+        ) : (
+          <TelaDeAbertura {...props} assentada={boasVindas} className="flex-1">
+            {boasVindas && sessao ? <BoasVindas sessao={sessao} aoConcluir={sair} /> : null}
+          </TelaDeAbertura>
+        )}
       </div>
     </>
   );

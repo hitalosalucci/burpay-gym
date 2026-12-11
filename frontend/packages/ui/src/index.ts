@@ -21,6 +21,7 @@ export * from './day-picker';
 export * from './empty-state';
 export * from './field';
 export * from './list-row';
+export * from './marca';
 export * from './meter';
 export * from './modal';
 export * from './month-calendar';

@@ -158,3 +158,46 @@ describe('rotas públicas', () => {
     }
   });
 });
+
+describe('academia padrão no domínio principal', () => {
+  const VERCEL: Dominio = { raiz: 'burpay-gym.vercel.app', protocolo: 'https', padrao: 'usinabox' };
+  const r = (host: string, caminho: string, busca = '') =>
+    resolverRequisicao({ host, caminho, busca }, ENDERECOS, VERCEL);
+
+  it('a raiz e as rotas soltas abrem a academia padrão com rewrite', () => {
+    expect(r('burpay-gym.vercel.app', '/')).toEqual({
+      tipo: 'academia',
+      endereco: usina,
+      rota: '/',
+      reescrever: true,
+    });
+    expect(r('burpay-gym.vercel.app', '/sign-in')).toMatchObject({
+      tipo: 'academia',
+      endereco: usina,
+      rota: '/sign-in',
+    });
+  });
+
+  it('o host de prévia também abre a academia padrão', () => {
+    expect(r('burpay-gym-git-x.vercel.app', '/schedule')).toMatchObject({
+      tipo: 'academia',
+      endereco: usina,
+      rota: '/schedule',
+    });
+  });
+
+  it('as outras academias e o admin seguem a tabela', () => {
+    expect(r('burpay-gym.vercel.app', '/mare/schedule')).toMatchObject({
+      tipo: 'academia',
+      endereco: mare,
+      rota: '/schedule',
+      reescrever: false,
+    });
+    expect(r('burpay-gym.vercel.app', '/admin')).toMatchObject({ tipo: 'redirecionar' });
+  });
+
+  it('sem padrão, nada muda', () => {
+    expect(resolver('burpay.app', '/')).toEqual({ tipo: 'plataforma' });
+    expect(urlDaAcademia(usina, '/', PROD)).toBe('https://usinabox.burpay.app/');
+  });
+});

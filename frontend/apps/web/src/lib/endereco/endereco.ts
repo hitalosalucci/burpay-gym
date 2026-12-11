@@ -5,6 +5,11 @@ export interface Dominio {
   /** "localhost:3000" em dev, "burpay.app" em produção. */
   raiz: string;
   protocolo: 'http' | 'https';
+  /**
+   * Academia aberta direto no domínio principal, como se fosse o subdomínio dela
+   * (`burpay-gym.vercel.app/` abre a Box Prata). Sem ela, o domínio principal mostra a busca.
+   */
+  padrao?: string | null;
 }
 
 /**
@@ -21,9 +26,20 @@ export function protocoloDoDominio(raiz: string): Dominio['protocolo'] {
   return local ? 'http' : 'https';
 }
 
+/**
+ * Domínio do ambiente. Sem NEXT_PUBLIC_DOMINIO_RAIZ, usa o domínio de produção que a Vercel
+ * expõe no build e, fora dela, o localhost.
+ */
 export function dominioAtual(): Dominio {
-  const raiz = process.env.NEXT_PUBLIC_DOMINIO_RAIZ || 'localhost:3000';
-  return { raiz, protocolo: protocoloDoDominio(raiz) };
+  const raiz =
+    process.env.NEXT_PUBLIC_DOMINIO_RAIZ ||
+    process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL ||
+    'localhost:3000';
+  return {
+    raiz,
+    protocolo: protocoloDoDominio(raiz),
+    padrao: process.env.NEXT_PUBLIC_ACADEMIA_PADRAO || null,
+  };
 }
 
 /** Garante que o caminho comece com uma barra só. */
@@ -115,8 +131,16 @@ export function resolverRequisicao(
     return { tipo: 'academia', endereco, rota: caminho, reescrever: true };
   }
 
-  // burpay.app/
   const primeiro = trechos[0];
+  // Academia padrão: o domínio principal serve como o subdomínio dela (menos /c, /admin e as
+  // outras academias).
+  const padrao = dominio.padrao ? enderecos.find((e) => e.slug === dominio.padrao) : undefined;
+  if (padrao && primeiro !== 'c' && primeiro !== 'admin') {
+    const outra = primeiro ? enderecos.find((e) => e.slug === primeiro) : undefined;
+    if (!outra) return { tipo: 'academia', endereco: padrao, rota: caminho, reescrever: true };
+  }
+
+  // burpay.app/
   if (!primeiro) return { tipo: 'plataforma' };
 
   // burpay.app/c/USINA → endereço da academia do código

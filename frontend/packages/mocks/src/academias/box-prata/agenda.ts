@@ -14,8 +14,8 @@ export const fixtures: FixturesDaAcademia = {
   academiaId: 'ac-boxprata',
   prefixo: P,
   coaches: [
-    { id: 'bp-yasmin', nome: 'Yasmin Prata', apelido: 'Coach Yasmin' },
-    { id: 'bp-caio', nome: 'Caio Rezende', apelido: 'Coach Caio' },
+    { id: 'bp-yasmin', nome: 'Yasmin Prata', apelido: 'Yasmin' },
+    { id: 'bp-caio', nome: 'Caio Rezende', apelido: 'Caio' },
   ],
   grade: [
     {

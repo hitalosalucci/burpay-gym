@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import '@burpay/tokens/tokens.css';
 @import '@burpay/tokens/tema.css';
+@import '@burpay/ui/marca.css';
 
 @source '../../../../packages/ui/src';
 

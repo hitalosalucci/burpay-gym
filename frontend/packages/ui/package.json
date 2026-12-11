@@ -8,7 +8,8 @@
     ".": "./src/index.ts",
     "./cn": "./src/cn.ts",
     "./icones": "./src/icones/index.tsx",
-    "./formatos": "./src/formatos/index.ts"
+    "./formatos": "./src/formatos/index.ts",
+    "./marca.css": "./src/marca/marca.css"
   },
   "scripts": {
     "typecheck": "tsc",

@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { Academia, Sessao, Tema } from '@burpay/contracts';
 import { calcularMarca, MARCA_PLATAFORMA } from '@burpay/tokens';
-import { ToastProvider } from '@burpay/ui';
+import { ProvedorDaMarca, ToastProvider } from '@burpay/ui';
 import { BarraDevSobDemanda } from '@/dev/barra-dev-sob-demanda';
 import { GestoDeVoltar } from '@/lib/gesto-de-voltar';
 import { ProvedorPwa } from '@/lib/pwa/atualizacao';
@@ -39,14 +39,16 @@ export function DocumentoBase({
   const conteudo = (
     <ProvedorSessao academia={academia?.endereco.slug ?? null} sessao={sessao}>
       <Provedores escopo={academia?.endereco.slug ?? escopo}>
-        <ToastProvider>
-          <ProvedorPwa>
-            {academia ? <AcademiaViva /> : null}
-            {children}
-            <GestoDeVoltar />
-            {process.env.NEXT_PUBLIC_BARRA_DEV === '1' ? <BarraDevSobDemanda /> : null}
-          </ProvedorPwa>
-        </ToastProvider>
+        <ProvedorDaMarca marca={academia?.marca ?? null}>
+          <ToastProvider>
+            <ProvedorPwa>
+              {academia ? <AcademiaViva /> : null}
+              {children}
+              <GestoDeVoltar />
+              {process.env.NEXT_PUBLIC_BARRA_DEV === '1' ? <BarraDevSobDemanda /> : null}
+            </ProvedorPwa>
+          </ToastProvider>
+        </ProvedorDaMarca>
       </Provedores>
     </ProvedorSessao>
   );

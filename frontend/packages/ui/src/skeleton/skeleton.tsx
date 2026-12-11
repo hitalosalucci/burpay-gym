@@ -1,5 +1,9 @@
+'use client';
+
 import type { ReactNode } from 'react';
 import { cn } from '../cn';
+import { CarregandoDaMarca } from '../marca/carregando-da-marca';
+import { useSimboloDoCarregando } from '../marca/contexto';
 
 /** Bloco de esqueleto: a forma do conteúdo que vai chegar. Nunca spinner solto. */
 export function Skeleton({ className }: { className?: string }) {
@@ -24,6 +28,16 @@ export function Carregando({
   children: ReactNode;
   className?: string;
 }) {
+  // Academia com carregando da marca (ADR 0023): o símbolo bate asas acima do esqueleto.
+  const marca = useSimboloDoCarregando();
+  if (marca)
+    return (
+      <div aria-busy="true" className={className}>
+        <CarregandoDaMarca marca={marca} texto={rotulo}>
+          <div className="flex flex-col gap-2.5">{children}</div>
+        </CarregandoDaMarca>
+      </div>
+    );
   return (
     <div role="status" aria-busy="true" className={cn('flex flex-col gap-2.5', className)}>
       <span className="sr-only">{rotulo}</span>

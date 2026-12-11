@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { preload } from 'react-dom';
 import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
+import { aberturaDaMarca, texturaDaMarca, TEXTURA_FOGO, type Marca } from '@burpay/contracts';
 import { calcularMarca } from '@burpay/tokens';
 import { academiaDoServidor } from '@/data/academias/academias.servidor';
 import { sessaoDoServidor } from '@/data/sessao/sessao.servidor';
@@ -19,10 +21,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: academia.marca.frase,
     applicationName: academia.marca.nomeCurto,
     manifest: rotaDaAcademia(academia.endereco, '/manifest.webmanifest'),
-    icons: {
-      icon: rotaDaAcademia(academia.endereco, '/icons/192'),
-      apple: rotaDaAcademia(academia.endereco, '/icons/apple'),
-    },
+    icons: academia.marca.icones
+      ? {
+          // Ícones prontos da academia (ADR 0023), sem recorte nem redimensionamento.
+          icon: [
+            { url: academia.marca.icones.favicon32, sizes: '32x32', type: 'image/png' },
+            { url: academia.marca.icones.favicon, sizes: 'any' },
+          ],
+          apple: rotaDaAcademia(academia.endereco, '/icons/apple'),
+        }
+      : {
+          icon: rotaDaAcademia(academia.endereco, '/icons/192'),
+          apple: rotaDaAcademia(academia.endereco, '/icons/apple'),
+        },
     appleWebApp: {
       capable: true,
       title: academia.marca.nomeCurto,
@@ -54,9 +65,27 @@ export default async function LayoutAcademia({
   if (!academia) notFound();
   const sessao = await sessaoDoServidor(academia.id);
   const tema = lerTemaEscolhido(cookiesDoPedido.get(NOME_COOKIE_TEMA)?.value);
+  preloadDaAbertura(academia.marca);
   return (
     <DocumentoBase academia={academia} sessao={sessao} temaEscolhido={tema}>
       {children}
     </DocumentoBase>
   );
+}
+
+/**
+ * Imagens da abertura com a logo oficial (ADR 0023): o navegador já busca enquanto o app monta,
+ * para a fênix e o fogo não chegarem depois da animação.
+ */
+function preloadDaAbertura(marca: Marca) {
+  const a = aberturaDaMarca(marca);
+  if (a.logo.tipo !== 'oficial' || !marca.logos) return;
+  const urls = [
+    ...(marca.camadasAsas
+      ? [marca.camadasAsas.asaEsquerda, marca.camadasAsas.asaDireita, marca.camadasAsas.corpo]
+      : [marca.logos.oficial]),
+    a.fundo.tipo === 'textura' ? texturaDaMarca(marca, a.fundo.textura)?.url : undefined,
+    a.fogo && a.fogo !== 'desligado' ? texturaDaMarca(marca, TEXTURA_FOGO)?.url : undefined,
+  ];
+  for (const url of urls) if (url) preload(url, { as: 'image', fetchPriority: 'high' });
 }

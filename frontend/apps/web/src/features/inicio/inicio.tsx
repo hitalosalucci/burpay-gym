@@ -78,12 +78,21 @@ function Cabecalho() {
   const m = academia.marca;
   return (
     <header className="flex items-center gap-3">
-      <BrandMark sigla={m.sigla} />
+      {m.logos ? null : <BrandMark sigla={m.sigla} />}
       <div className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-[12px] font-semibold tracking-[1px] text-text-muted uppercase">
-          {m.nome}
-          {m.unidade ? ` · ${m.unidade}` : ''}
-        </span>
+        {m.logos ? (
+          // Logo horizontal da academia no topo (ADR 0023): no mínimo 140 px de largura.
+          <img
+            src={m.logos.horizontal}
+            alt={m.nome}
+            className="mb-1 h-8 w-auto max-w-[220px] min-w-[140px] self-start object-contain object-left"
+          />
+        ) : (
+          <span className="truncate text-[12px] font-semibold tracking-[1px] text-text-muted uppercase">
+            {m.nome}
+            {m.unidade ? ` · ${m.unidade}` : ''}
+          </span>
+        )}
         <h1 className="m-0 text-[20px] font-semibold">
           {saudacao(agora)}
           {sessao ? `, ${sessao.apelido}` : ''}
