@@ -33,6 +33,8 @@ export const academia: Academia = {
     bloqueioAtrasoDias: 3,
     metaMinimaSemanal: 3,
     prazoChamadaHoras: 2,
+    diasVisiveis: 7,
+    aulasPorDia: 1,
   },
   modalidades: [
     { id: 'barbell', nome: 'Barbell', cor: 'accent' },

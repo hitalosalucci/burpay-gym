@@ -322,6 +322,24 @@ export const fixtures: FixturesDaAcademia = {
     },
   },
   equipe,
+  gestao: {
+    contaFinal: '8841',
+    horario: 'Seg a sex 06–21h · sáb 08–11h',
+    outrasUnidades: [
+      {
+        id: 'un-usina-campinas',
+        nome: 'Campinas',
+        endereco: 'Av. Norte-Sul, 455 · Campinas',
+        horario: 'Seg a sex 06–21h',
+        codigo: 'USINA2',
+        alunos: 50,
+        aulasPorSemana: 22,
+        ocupacaoPct: 58,
+        equipe: 2,
+      },
+    ],
+    rede: { planoNaRede: true, rankingUnico: false, contaUnica: true },
+  },
   ajustes: {
     '2026-12-09 18:00': { ocupadas: 10 },
     '2026-12-10 07:00': { ocupadas: 13 },

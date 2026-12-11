@@ -212,5 +212,11 @@ export const fixtures: FixturesDaAcademia = {
   eventos,
   avisos: { naoLidos: 1, destaque: null },
   equipe,
+  gestao: {
+    contaFinal: '5130',
+    horario: 'Seg a sex 06–21h · sáb 09–12h',
+    outrasUnidades: [],
+    rede: { planoNaRede: false, rankingUnico: false, contaUnica: true },
+  },
   ajustes: {},
 };

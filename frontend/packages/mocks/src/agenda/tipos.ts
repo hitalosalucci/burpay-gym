@@ -77,6 +77,8 @@ export interface InfoDaEquipe {
   /** Dias até a próxima cobrança. */
   venceEmDias?: number;
   recordes?: Recorde[];
+  /** Cancelou o plano; treina até esta data (yyyy-MM-dd). */
+  cancelouAte?: string;
 }
 
 /** Mensalidade em aberto de alguém da turma que não é conta de exemplo. */
@@ -101,6 +103,27 @@ export interface DadosDaEquipe {
   pessoas: Record<string, InfoDaEquipe>;
   devedores: Devedor[];
   fichas: Record<string, FichasDeExemplo>;
+}
+
+/** Outra unidade da rede (a principal é a própria academia). */
+export interface UnidadeDeExemplo {
+  id: string;
+  nome: string;
+  endereco: string;
+  horario: string;
+  codigo: string;
+  alunos: number;
+  aulasPorSemana: number;
+  ocupacaoPct: number;
+  equipe: number;
+}
+
+/** O que só o dono vê: conta de recebimento, unidades e regras da rede. */
+export interface DadosDaGestao {
+  contaFinal: string;
+  horario: string;
+  outrasUnidades: UnidadeDeExemplo[];
+  rede: { planoNaRede: boolean; rankingUnico: boolean; contaUnica: boolean };
 }
 
 export interface FixturesDaAcademia {
@@ -131,6 +154,7 @@ export interface FixturesDaAcademia {
   avisos: ResumoDeAvisos;
   /** Saúde, notas, frequência e cobranças que a equipe vê. */
   equipe: DadosDaEquipe;
+  gestao: DadosDaGestao;
   /** Ajustes de lotação por aula: "2026-12-09 18:00". */
   ajustes: Record<string, { ocupadas?: number; naFila?: number }>;
 }

@@ -216,5 +216,11 @@ export const fixtures: FixturesDaAcademia = {
   eventos,
   avisos: { naoLidos: 0, destaque: null },
   equipe,
+  gestao: {
+    contaFinal: '2207',
+    horario: 'Seg a sex 06–22h · sáb 08–14h',
+    outrasUnidades: [],
+    rede: { planoNaRede: false, rankingUnico: false, contaUnica: true },
+  },
   ajustes: { '2026-12-09 19:30': { ocupadas: 12 } },
 };

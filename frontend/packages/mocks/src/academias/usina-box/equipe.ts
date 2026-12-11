@@ -50,6 +50,7 @@ export const equipe: DadosDaEquipe = {
       diasDeAtraso: 6,
       semanas: [3, 2, 2, 1],
     },
+    'tu-vitor': { cancelouAte: '2027-01-04', plano: 'Livre' },
     'tu-diego': {
       idade: 41,
       desde: '2025-02-03',

@@ -2,6 +2,7 @@ import type { DadosDaEquipe } from '../../agenda/tipos';
 
 export const equipe: DadosDaEquipe = {
   pessoas: {
+    'tf-nuno': { cancelouAte: '2026-12-31', plano: 'Barbell 3x' },
     'tf-hugo': {
       idade: 45,
       saude: 'Lombar: sem deadlift pesado',
