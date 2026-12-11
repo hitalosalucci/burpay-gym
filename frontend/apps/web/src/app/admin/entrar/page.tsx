@@ -1,6 +1,5 @@
-import { PaginaDeTeste } from '@/componentes/pagina-de-teste';
+import { EntrarNaPlataforma } from '@/features/admin/entrar';
 
-/** Entrada do super-admin. O login real chega na Fase 7; até lá, use a barra de desenvolvimento. */
 export default function EntrarAdmin() {
-  return <PaginaDeTeste grupo="super-admin · entrar" academia={null} sessao={null} />;
+  return <EntrarNaPlataforma />;
 }

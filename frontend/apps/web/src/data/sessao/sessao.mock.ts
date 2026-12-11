@@ -21,6 +21,12 @@ export function contaPorCelular(academiaId: string, login: string): Usuario | un
   return pessoas.find((p) => p.academiaId === academiaId && p.celular === digitos);
 }
 
+/** Conta da equipe da plataforma pelo e-mail (login do super-admin). */
+export function superadminPorEmail(login: string) {
+  const email = login.trim().toLowerCase();
+  return superadmins.find((s) => s.email.toLowerCase() === email);
+}
+
 export function contaPorId(academiaId: string | null, contaId: string) {
   if (academiaId === null) return superadmins.find((s) => s.id === contaId);
   return pessoas.find((p) => p.academiaId === academiaId && p.id === contaId);

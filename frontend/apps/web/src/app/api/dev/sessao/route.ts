@@ -10,6 +10,7 @@ import {
   contaPorCelular,
   contaPorId,
   montarSessaoMock,
+  superadminPorEmail,
 } from '@/data/sessao/sessao.mock';
 import {
   assinarSessao,
@@ -103,10 +104,11 @@ export async function POST(req: NextRequest) {
   if (contaId) {
     conta = contaPorId(ctx.academiaId, contaId);
   } else {
-    if (codigo !== CODIGO_LOGIN_MOCK || !celular || ctx.academiaId === null) {
-      return erro('CODIGO_INVALIDO', 400);
-    }
-    conta = contaPorCelular(ctx.academiaId, celular);
+    if (codigo !== CODIGO_LOGIN_MOCK || !celular) return erro('CODIGO_INVALIDO', 400);
+    conta =
+      ctx.academiaId === null
+        ? superadminPorEmail(celular)
+        : contaPorCelular(ctx.academiaId, celular);
   }
   if (!conta) return erro('CODIGO_INVALIDO', 400);
   const perfilAtivo =
