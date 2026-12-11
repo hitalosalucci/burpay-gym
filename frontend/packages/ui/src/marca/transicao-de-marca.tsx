@@ -56,7 +56,6 @@ export function TransicaoDeMarca({
     <button
       type="button"
       onClick={aoTerminar}
-      aria-label={`${titulo}${detalhe ? `. ${detalhe}` : ''}. Toque para continuar.`}
       className={cn(
         'marca-palco @container z-[80] flex cursor-pointer flex-col items-center justify-center gap-6 border-0 p-6 text-center',
         modo === 'tela' ? 'fixed inset-0' : 'absolute inset-0',
@@ -95,6 +94,7 @@ export function TransicaoDeMarca({
           {titulo}
         </span>
         {detalhe ? <span className="text-[15px] opacity-80">{detalhe}</span> : null}
+        <span className="sr-only">Toque para continuar.</span>
       </span>
     </button>
   );

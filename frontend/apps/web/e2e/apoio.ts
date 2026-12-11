@@ -6,6 +6,7 @@ export const url = {
   plataforma: (c = '/') => `http://${RAIZ}${c}`,
   usina: (c = '/') => `http://usinabox.${RAIZ}${c}`,
   forja: (c = '/') => `http://forja.${RAIZ}${c}`,
+  boxprata: (c = '/') => `http://boxprata.${RAIZ}${c}`,
   mare: (c = '') => `http://${RAIZ}/mare${c}`,
   admin: (c = '/') => `http://admin.${RAIZ}${c}`,
 };
