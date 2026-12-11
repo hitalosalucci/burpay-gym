@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { useState } from 'react';
 import { Stepper } from './index';
 
-function Meta_({ inicial = 3 }: { inicial?: number }) {
+function Meta_({ inicial = 3, compacto = false }: { inicial?: number; compacto?: boolean }) {
   const [v, setV] = useState(inicial);
   return (
     <Stepper
@@ -13,6 +13,7 @@ function Meta_({ inicial = 3 }: { inicial?: number }) {
       unidade="dias por semana"
       rotuloMenos="Menos um dia"
       rotuloMais="Mais um dia"
+      compacto={compacto}
     />
   );
 }
@@ -25,3 +26,4 @@ export const Meio: Historia = {};
 export const NoMinimo: Historia = { args: { inicial: 2 } };
 export const NoMaximo: Historia = { args: { inicial: 6 } };
 export const NasTresAcademias: Historia = { parameters: { tresAcademias: true } };
+export const Compacto: Historia = { args: { compacto: true } };

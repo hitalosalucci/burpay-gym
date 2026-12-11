@@ -29,4 +29,21 @@ describe('Stepper', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Menos um dia' }));
     expect(screen.getByRole('status')).toHaveTextContent('5dias');
   });
+
+  it('compacto mantém a unidade para o leitor de tela', async () => {
+    render(
+      <Stepper
+        compacto
+        valor={3}
+        min={1}
+        max={3}
+        aoMudar={() => {}}
+        unidade="séries"
+        rotuloMenos="Menos séries"
+        rotuloMais="Mais séries"
+      />,
+    );
+    expect(screen.getByRole('status')).toHaveTextContent('3 séries');
+    expect(screen.getByRole('button', { name: 'Mais séries' })).toBeDisabled();
+  });
 });
