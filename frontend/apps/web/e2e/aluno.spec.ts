@@ -11,8 +11,8 @@ async function abrirAula(page: Page, hora: string) {
 test.describe('aluno', () => {
   test('1 · entra por código no subdomínio (Usina) e no caminho (Maré)', async ({ page }) => {
     for (const [inicio, celular, fim] of [
-      [url.usina('/entrar'), '11987654321', url.usina('/')],
-      [url.mare('/entrar'), '11987654321', url.mare()],
+      [url.usina('/sign-in'), '11987654321', url.usina('/')],
+      [url.mare('/sign-in'), '11987654321', url.mare()],
     ] as const) {
       await page.goto(inicio);
       await page.getByRole('textbox', { name: 'Celular ou e-mail' }).fill(celular);
@@ -25,11 +25,11 @@ test.describe('aluno', () => {
   });
 
   test('2 · agenda: escolhe o dia, faz check-in, cancela e desfaz', async ({ page }) => {
-    await page.goto(url.usina('/entrar'));
+    await page.goto(url.usina('/sign-in'));
     await entrarComo(page, 'us-rafa');
-    await page.goto(url.usina('/agenda'));
+    await page.goto(url.usina('/schedule'));
     await page.getByRole('button', { name: /^SEX 11/ }).click();
-    await expect(page).toHaveURL(/dia=2026-12-11/);
+    await expect(page).toHaveURL(/day=2026-12-11/);
     await page.getByRole('button', { name: /^HOJE 9/ }).click();
 
     const folha = await abrirAula(page, '18:00');
@@ -43,9 +43,9 @@ test.describe('aluno', () => {
   });
 
   test('3 · aula lotada: entra na fila e sai', async ({ page }) => {
-    await page.goto(url.usina('/entrar'));
+    await page.goto(url.usina('/sign-in'));
     await entrarComo(page, 'us-rafa');
-    await page.goto(url.usina('/agenda'));
+    await page.goto(url.usina('/schedule'));
     const folha = await abrirAula(page, '19:00');
     await folha.getByRole('button', { name: 'ENTRAR NA FILA' }).click();
     await expect(folha.getByText(/Você é o \d+º da fila/)).toBeVisible();
@@ -54,9 +54,9 @@ test.describe('aluno', () => {
   });
 
   test('4 · check-in que ainda não abriu: me avise quando abrir', async ({ page }) => {
-    await page.goto(url.mare('/entrar'));
+    await page.goto(url.mare('/sign-in'));
     await entrarComo(page, 'am-rafa');
-    await page.goto(url.mare('/agenda'));
+    await page.goto(url.mare('/schedule'));
     const folha = await abrirAula(page, '19:30');
     await expect(folha.getByText(/O check-in desta aula abre hoje às 17:30/)).toBeVisible();
     await folha.getByRole('button', { name: 'Me avise quando abrir' }).click();
@@ -67,12 +67,12 @@ test.describe('aluno', () => {
 
   test('5 · plano no limite: aula avulsa paga no Pix', async ({ page }) => {
     test.setTimeout(60_000);
-    await page.goto(url.usina('/entrar'));
+    await page.goto(url.usina('/sign-in'));
     await entrarComo(page, 'us-gabi');
-    await page.goto(url.usina('/agenda'));
+    await page.goto(url.usina('/schedule'));
     const folha = await abrirAula(page, '18:00');
     await folha.getByRole('button', { name: 'FAZER CHECK-IN' }).click();
-    await expect(page).toHaveURL(/\/aulas\/.+\/limite$/);
+    await expect(page).toHaveURL(/\/classes\/.+\/limit$/);
     await expect(page.getByRole('heading', { name: /SEMANA JÁ FORAM/i })).toBeVisible();
     await page.getByRole('button', { name: /NO PIX/ }).click();
     await expect(page.getByRole('img', { name: /QR Code do Pix/i })).toBeVisible();
@@ -82,9 +82,9 @@ test.describe('aluno', () => {
   });
 
   test('9 · check-in sem internet vai quando a conexão volta', async ({ page, context }) => {
-    await page.goto(url.usina('/entrar'));
+    await page.goto(url.usina('/sign-in'));
     await entrarComo(page, 'us-rafa');
-    await page.goto(url.usina('/agenda'));
+    await page.goto(url.usina('/schedule'));
     await expect(page.getByRole('button', { name: /^18:00,/ })).toBeVisible();
 
     await context.setOffline(true);

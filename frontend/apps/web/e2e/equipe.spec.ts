@@ -14,20 +14,20 @@ async function avancarHoras(page: Page, horas: number) {
 
 test.describe('equipe', () => {
   test('fluxo 7 · chamada do coach na academia de chamada (Forja)', async ({ page }) => {
-    await page.goto(url.forja('/entrar'));
+    await page.goto(url.forja('/sign-in'));
     await entrarComo(page, 'fb-vitor');
-    await page.goto(url.forja('/professor'));
+    await page.goto(url.forja('/coach'));
     await expect(page.getByRole('heading', { name: 'HOJE' })).toBeVisible();
 
     // Antes da aula a chamada não abre.
     await page.getByRole('link', { name: /^18:30, Barbell/ }).click();
-    await expect(page).toHaveURL(/\/professor\/aulas\/[^/]+$/);
+    await expect(page).toHaveURL(/\/coach\/classes\/[^/]+$/);
     await expect(page.getByText('A chamada abre às 18:30, quando a aula começa.')).toBeVisible();
 
     // Aula em andamento: a chamada abre. Marca todos, desmarca quem faltou e fecha.
     await avancarHoras(page, 2);
     await page.getByRole('link', { name: 'FAZER A CHAMADA' }).click();
-    await expect(page).toHaveURL(/\/chamada$/);
+    await expect(page).toHaveURL(/\/attendance$/);
     await page.getByRole('button', { name: 'Marcar todos' }).click();
     await page.getByLabel('Diego Santos presente').click();
     await expect(page.getByLabel('Diego Santos presente')).not.toBeChecked();
@@ -38,9 +38,9 @@ test.describe('equipe', () => {
   });
 
   test('encaixe em aula lotada pede confirmação (Usina)', async ({ page }) => {
-    await page.goto(url.usina('/entrar'));
+    await page.goto(url.usina('/sign-in'));
     await entrarComo(page, 'us-bia');
-    await page.goto(url.usina('/professor'));
+    await page.goto(url.usina('/coach'));
     await page.getByRole('link', { name: /^19:00, CrossFit/ }).click();
     await page.getByRole('button', { name: /ENCAIXAR ALUNO/ }).click();
     await page.getByLabel('Buscar aluno').fill('Carla');
@@ -54,16 +54,16 @@ test.describe('equipe', () => {
   });
 
   test('recepção dá baixa e libera o check-in (Usina)', async ({ page }) => {
-    await page.goto(url.usina('/entrar'));
+    await page.goto(url.usina('/sign-in'));
     await entrarComo(page, 'us-ju');
-    await page.goto(url.usina('/recepcao'));
+    await page.goto(url.usina('/front-desk'));
     await expect(page.getByRole('heading', { name: /Oi, Ju/i })).toBeVisible();
     await page
       .getByRole('region', { name: /Chegando para as/ })
       .getByRole('link', { name: 'Receber' })
       .first()
       .click();
-    await expect(page).toHaveURL(/\/recepcao\/baixa\?aluno=/);
+    await expect(page).toHaveURL(/\/front-desk\/payment\?student=/);
 
     // Sem forma de pagamento não dá baixa.
     await page.getByRole('button', { name: /DAR BAIXA/ }).click();
@@ -79,9 +79,9 @@ test.describe('equipe', () => {
   });
 
   test('cadastro no balcão gera convite que abre no celular do aluno (Maré)', async ({ page }) => {
-    await page.goto(url.mare('/entrar'));
+    await page.goto(url.mare('/sign-in'));
     await entrarComo(page, 'am-tati');
-    await page.goto(url.mare('/recepcao/cadastro'));
+    await page.goto(url.mare('/front-desk/sign-up'));
     await page.getByLabel('Nome').fill('Paulo Mendes');
     await page.getByLabel('Celular').fill('21991234567');
     await page.getByRole('button', { name: 'CRIAR CONVITE' }).click();
@@ -89,7 +89,7 @@ test.describe('equipe', () => {
     const link = (
       await page.getByLabel('Link do convite').locator('.font-mono').innerText()
     ).trim();
-    expect(link).toMatch(/\/mare\/convite\/[A-Z0-9]+$/);
+    expect(link).toMatch(/\/mare\/invite\/[A-Z0-9]+$/);
 
     // O mock guarda no navegador: o "celular do aluno" é outra aba do mesmo navegador.
     const aluno = await page.context().newPage();

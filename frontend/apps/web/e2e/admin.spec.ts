@@ -5,12 +5,12 @@ import { entrarComo, expect, url } from './apoio';
 
 test.describe('super-admin', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto(url.admin('/entrar'));
+    await page.goto(url.admin('/sign-in'));
     await entrarComo(page, 'pl-lia');
   });
 
   test('cadastra uma academia em 5 etapas e ela entra em implantação', async ({ page }) => {
-    await page.goto(url.admin('/academias/nova'));
+    await page.goto(url.admin('/gyms/new'));
     await page.getByLabel('Razão social').fill('Ferro e Fogo Treinamento LTDA');
     await page.getByLabel('CNPJ').fill('11222333000180');
     await page.getByLabel('Nome no app').fill('Ferro e Fogo');
@@ -21,7 +21,7 @@ test.describe('super-admin', () => {
     await page.getByLabel('CNPJ').fill('11222333000181');
     await page.getByRole('button', { name: 'CONTINUAR' }).click();
 
-    await expect(page).toHaveURL(/etapa=2/);
+    await expect(page).toHaveURL(/step=2/);
     await expect(page.getByLabel('Endereço', { exact: true })).toHaveValue('ferroefogo');
     await expect(page.getByLabel('Código do box')).toHaveValue('FERRO');
     await page.getByLabel('Primeira unidade').fill('Centro');
@@ -33,7 +33,7 @@ test.describe('super-admin', () => {
     await page.getByRole('button', { name: 'CONTINUAR' }).click();
     await page.getByRole('button', { name: 'CONTINUAR' }).click();
     await page.getByRole('button', { name: 'CONTINUAR' }).click();
-    await expect(page).toHaveURL(/etapa=5/);
+    await expect(page).toHaveURL(/step=5/);
     await page.getByRole('button', { name: 'MANDAR CONVITE' }).click();
     await expect(page.getByRole('heading', { name: /convite enviado/i })).toBeVisible();
 
@@ -44,7 +44,7 @@ test.describe('super-admin', () => {
   });
 
   test('suspende uma academia e troca o endereço com aviso de reinstalação', async ({ page }) => {
-    await page.goto(url.admin('/?academia=kettle-9'));
+    await page.goto(url.admin('/?gym=kettle-9'));
     const detalhe = page.getByRole('dialog');
     await detalhe.getByRole('button', { name: 'Usar caminho no domínio da Burpay' }).click();
     await expect(detalhe.getByText(/precisar instalar de novo/)).toBeVisible();
@@ -56,11 +56,11 @@ test.describe('super-admin', () => {
   });
 
   test('cobra a fatura atrasada e pede acesso assistido', async ({ page }) => {
-    await page.goto(url.admin('/cobranca?filtro=atrasada'));
+    await page.goto(url.admin('/billing?filter=overdue'));
     await page.getByRole('button', { name: 'Cobrar' }).click();
     await expect(page.getByText('Cobrança reenviada para Kettle 9.')).toBeVisible();
 
-    await page.goto(url.admin('/saude'));
+    await page.goto(url.admin('/health'));
     await page.getByRole('button', { name: 'Pedir acesso' }).first().click();
     await expect(page.getByText(/esperando o dono/)).toBeVisible();
   });
@@ -68,7 +68,7 @@ test.describe('super-admin', () => {
 
 test('super-admin entra por e-mail e código', async ({ page }) => {
   await page.goto(url.admin('/'));
-  await expect(page).toHaveURL(url.admin('/entrar'));
+  await expect(page).toHaveURL(url.admin('/sign-in'));
   await page.getByLabel('E-mail').fill('lia@burpay.app');
   await page.getByRole('button', { name: 'RECEBER CÓDIGO' }).click();
   await page.getByLabel('Código').first().waitFor();
