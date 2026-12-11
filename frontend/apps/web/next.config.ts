@@ -9,6 +9,11 @@ const config: NextConfig = {
   experimental: { agentUpgrade: false },
   // Abrir pelo IP da rede com subdomínio (ex.: forja.192.168.1.13.nip.io:3000, no celular).
   allowedDevOrigins: ['**.nip.io', '**.sslip.io'],
+  // A rota de ícones lê do disco os ícones prontos das marcas (ADR 0023). Sem isso, na Vercel
+  // eles ficam fora da função e o manifest perde os ícones (o app não instala).
+  outputFileTracingIncludes: {
+    '/**/icons/*': ['./public/marcas/*/icones/**/*'],
+  },
   // Um service worker por origem, em /sw.js com escopo / (ADR 0005).
   async rewrites() {
     return { beforeFiles: [{ source: '/sw.js', destination: '/serwist/sw.js' }] };

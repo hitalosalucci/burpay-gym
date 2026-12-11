@@ -68,3 +68,13 @@ export function useAppInstalado(): boolean {
     () => false,
   );
 }
+
+/**
+ * Guarda no aparelho os arquivos do app instalado (manifest e ícones), pela regra de cache do
+ * service worker (mensagem CACHE_URLS do Serwist). O resto do build já vem no pré-cache.
+ */
+export async function guardarArquivosDoApp(urls: string[]): Promise<void> {
+  if (!('serviceWorker' in navigator)) return;
+  const registro = await navigator.serviceWorker.ready;
+  registro.active?.postMessage({ type: 'CACHE_URLS', payload: { urlsToCache: urls } });
+}
