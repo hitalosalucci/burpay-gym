@@ -35,11 +35,9 @@ export function dominioAtual(): Dominio {
     process.env.NEXT_PUBLIC_DOMINIO_RAIZ ||
     process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL ||
     'localhost:3000';
-  return {
-    raiz,
-    protocolo: protocoloDoDominio(raiz),
-    padrao: process.env.NEXT_PUBLIC_ACADEMIA_PADRAO || null,
-  };
+  // A Box Prata abre direto no domínio principal. Para voltar à busca do box, deixe vazia.
+  const padrao = process.env.NEXT_PUBLIC_ACADEMIA_PADRAO ?? 'boxprata';
+  return { raiz, protocolo: protocoloDoDominio(raiz), padrao: padrao || null };
 }
 
 /** Garante que o caminho comece com uma barra só. */

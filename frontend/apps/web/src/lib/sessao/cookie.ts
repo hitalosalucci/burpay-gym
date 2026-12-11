@@ -27,7 +27,10 @@ async function chave(segredo: string): Promise<CryptoKey> {
 }
 
 export function segredoDaSessao(): string {
-  const segredo = process.env.SESSAO_SEGREDO_DEV;
+  // Prévia publicada na Vercel sem a variável: a sessão é só simulada (fase 1).
+  const segredo =
+    process.env.SESSAO_SEGREDO_DEV ||
+    (process.env.VERCEL === '1' ? `burpay-previa-${process.env.VERCEL_PROJECT_ID ?? ''}` : '');
   if (!segredo) throw new Error('Defina SESSAO_SEGREDO_DEV para a sessão simulada.');
   return segredo;
 }

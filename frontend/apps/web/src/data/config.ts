@@ -23,5 +23,10 @@ export const fonte = {
 
 /** Mocks só rodam em desenvolvimento, testes ou prévias liberadas. */
 export function mockPermitido(): boolean {
-  return process.env.NODE_ENV !== 'production' || process.env.PERMITIR_MOCK_EM_PRODUCAO === '1';
+  return (
+    process.env.NODE_ENV !== 'production' ||
+    process.env.PERMITIR_MOCK_EM_PRODUCAO === '1' ||
+    // Prévia publicada na Vercel: ainda só com dados simulados (fase 1).
+    process.env.VERCEL === '1'
+  );
 }

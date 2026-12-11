@@ -59,7 +59,7 @@ const PUXAR_PARA_ABRIR = 32;
  * Barra de desenvolvimento (ADR 0014): só com NEXT_PUBLIC_BARRA_DEV=1, nunca em produção.
  * Estados alternativos de tela ficam aqui ou no Storybook, nunca em botões da tela.
  *
- * Fica escondida numa alça fina na borda esquerda: arraste para dentro (ou toque) para abrir,
+ * Fica numa aba SIMULADOR na borda esquerda: arraste para dentro (ou toque) para abrir,
  * arraste para cima ou para baixo para tirar do caminho.
  *
  * @remover-antes-do-lancamento Apague `src/dev/` e o `<BarraDev />` do documento-base quando
@@ -281,14 +281,17 @@ export function BarraDev() {
         <button
           type="button"
           aria-label="Abrir barra de desenvolvimento"
-          title="Desenvolvimento: arraste para dentro"
+          title="Simulador: toque ou arraste para dentro"
           {...alca.eventos}
-          className="group flex h-14 w-6 cursor-grab touch-none items-center justify-start border-0 bg-transparent p-0 active:cursor-grabbing"
+          className="group flex h-24 w-11 cursor-grab touch-none items-center justify-start border-0 bg-transparent p-0 active:cursor-grabbing"
         >
+          {/* Aba visível no celular, com área de toque de 44 px. */}
           <span
             aria-hidden
-            className="h-10 w-1.5 rounded-r-full bg-text-muted opacity-40 transition-[width,opacity] duration-150 group-hover:w-2.5 group-hover:opacity-80 group-focus-visible:w-2.5 group-focus-visible:opacity-100"
-          />
+            className="flex h-full w-7 items-center justify-center rounded-r-ctl border border-l-0 border-solid border-border-strong bg-surface text-[11px] font-semibold tracking-[1px] text-text shadow-sheet [writing-mode:vertical-rl] group-hover:w-8 group-focus-visible:w-8"
+          >
+            SIMULADOR
+          </span>
         </button>
       )}
     </div>

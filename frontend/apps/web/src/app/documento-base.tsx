@@ -12,6 +12,12 @@ import { barlow, barlowCondensed } from './fontes';
 import { Provedores } from './provedores';
 import '@/styles/global.css';
 
+/** Barra de desenvolvimento: com NEXT_PUBLIC_BARRA_DEV=1 e, sem a variável, na prévia da Vercel. */
+function barraDevLigada(): boolean {
+  const v = process.env.NEXT_PUBLIC_BARRA_DEV;
+  return v === '1' || (v === undefined && !!process.env.NEXT_PUBLIC_VERCEL_ENV);
+}
+
 interface Props {
   /** Academia do endereço; sem academia = marca neutra da plataforma. */
   academia?: Academia | null;
@@ -47,7 +53,7 @@ export function DocumentoBase({
               {academia ? <BannerDeInstalacao /> : null}
               {children}
               <GestoDeVoltar />
-              {process.env.NEXT_PUBLIC_BARRA_DEV === '1' ? <BarraDevSobDemanda /> : null}
+              {barraDevLigada() ? <BarraDevSobDemanda /> : null}
             </ProvedorPwa>
           </ToastProvider>
         </ProvedorDaMarca>
