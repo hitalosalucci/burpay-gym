@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
+import { cookies } from 'next/headers';
 import { notFound } from 'next/navigation';
 import { calcularMarca } from '@burpay/tokens';
 import { academiaDoServidor } from '@/data/academias/academias.servidor';
 import { sessaoDoServidor } from '@/data/sessao/sessao.servidor';
+import { lerTemaEscolhido, NOME_COOKIE_TEMA } from '@/lib/academia/tema';
 import { rotaDaAcademia } from '@/lib/endereco/endereco';
 import { DocumentoBase } from '../documento-base';
 
@@ -47,8 +49,9 @@ export default async function LayoutAcademia({
   const academia = await academiaDoServidor((await params).academia);
   if (!academia) notFound();
   const sessao = await sessaoDoServidor(academia.id);
+  const tema = lerTemaEscolhido((await cookies()).get(NOME_COOKIE_TEMA)?.value);
   return (
-    <DocumentoBase academia={academia} sessao={sessao}>
+    <DocumentoBase academia={academia} sessao={sessao} temaEscolhido={tema}>
       {children}
     </DocumentoBase>
   );

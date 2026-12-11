@@ -67,3 +67,12 @@ export function useSair() {
     onSuccess: () => cliente.clear(),
   });
 }
+
+export function useConcluirBoasVindas() {
+  const { academia } = useSessaoInicial();
+  const cliente = useQueryClient();
+  return useMutation({
+    mutationFn: (apelido: string) => servicos.sessao.concluirBoasVindas(academia ?? '', apelido),
+    onSuccess: (sessao) => cliente.setQueryData(chaves.sessao.atual(academia), sessao),
+  });
+}

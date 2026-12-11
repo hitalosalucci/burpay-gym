@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
-import { Perfil, type CookieSessao, type ErroApi } from '@burpay/contracts';
+import { Apelido, Perfil, type CookieSessao, type ErroApi } from '@burpay/contracts';
 import { fonte, mockPermitido } from '@/data/config';
 import { servicos } from '@/data/servicos';
 import { NOME_COOKIE_AJUSTES, sessaoComAjustes } from '@/lib/academia/ajustes';
@@ -12,6 +12,13 @@ import {
   montarSessaoMock,
   superadminPorEmail,
 } from '@/data/sessao/sessao.mock';
+import {
+  codificarPreferenciasDasContas,
+  lerPreferenciasDasContas,
+  NOME_COOKIE_CONTAS,
+  opcoesDoCookieDasContas,
+  sessaoComPreferencias,
+} from '@/data/sessao/preferencias.mock';
 import {
   assinarSessao,
   lerSessao,
@@ -32,6 +39,9 @@ const Pedido = z.object({
   perfilAtivo: Perfil.optional(),
   /** Criar conta no cadastro (passos 1 e 2). */
   cadastro: z.object({ nome: z.string(), celular: z.string(), email: z.string() }).optional(),
+  /** Boas-vindas do aluno: como quer ser chamado, ou voltar a pedir (barra de desenvolvimento). */
+  apelido: Apelido.optional(),
+  boasVindas: z.enum(['pendente', 'feita']).optional(),
 });
 
 const erro = (codigo: ErroApi['codigo'], status: number) =>
@@ -49,9 +59,16 @@ async function contexto(slug: string | null) {
 
 const seguro = (req: NextRequest) => req.nextUrl.protocol === 'https:';
 
+/** Sessão com o que vive nos cookies de desenvolvimento: liberações e preferências da conta. */
+const completar = (req: NextRequest, sessao: ReturnType<typeof montarSessaoMock>) =>
+  sessaoComPreferencias(
+    sessaoComAjustes(sessao, req.cookies.get(NOME_COOKIE_AJUSTES)?.value),
+    req.cookies.get(NOME_COOKIE_CONTAS)?.value,
+  );
+
 async function gravar(req: NextRequest, slug: string | null, dados: CookieSessao) {
   const ctx = await contexto(slug);
-  const sessao = montarSessaoMock(dados);
+  const sessao = completar(req, montarSessaoMock(dados));
   if (!ctx || !sessao) return erro('SESSAO_EXPIRADA', 401);
   const resposta = NextResponse.json(sessao);
   resposta.cookies.set(
@@ -75,11 +92,39 @@ const slugDaBusca = (req: NextRequest) => req.nextUrl.searchParams.get('academia
 export async function GET(req: NextRequest) {
   if (!disponivel()) return erro('NAO_ENCONTRADO', 404);
   const cookie = await atual(req, slugDaBusca(req));
-  return NextResponse.json(
-    cookie
-      ? sessaoComAjustes(montarSessaoMock(cookie), req.cookies.get(NOME_COOKIE_AJUSTES)?.value)
-      : null,
+  return NextResponse.json(cookie ? completar(req, montarSessaoMock(cookie)) : null);
+}
+
+/** Boas-vindas: grava como o aluno quer ser chamado (ou volta a pedir, na barra de dev). */
+export async function PUT(req: NextRequest) {
+  if (!disponivel()) return erro('NAO_ENCONTRADO', 404);
+  const pedido = Pedido.safeParse(await req.json().catch(() => null));
+  if (!pedido.success || !pedido.data.boasVindas) return erro('DADOS_INVALIDOS', 400);
+  const ctx = await contexto(pedido.data.academia);
+  const cookie = await atual(req, pedido.data.academia);
+  if (!ctx?.academia || !cookie) return erro('SESSAO_EXPIRADA', 401);
+  const contas = lerPreferenciasDasContas(
+    req.cookies.get(NOME_COOKIE_CONTAS)?.value,
+    ctx.academia.id,
   );
+  const antes = contas[cookie.contaId];
+  contas[cookie.contaId] = {
+    boasVindas: pedido.data.boasVindas,
+    apelido: pedido.data.apelido ?? antes?.apelido,
+  };
+  const valor = codificarPreferenciasDasContas(ctx.academia.id, contas);
+  const sessao = sessaoComPreferencias(
+    sessaoComAjustes(montarSessaoMock(cookie), req.cookies.get(NOME_COOKIE_AJUSTES)?.value),
+    valor,
+  );
+  if (!sessao) return erro('SESSAO_EXPIRADA', 401);
+  const resposta = NextResponse.json(sessao);
+  resposta.cookies.set(
+    NOME_COOKIE_CONTAS,
+    valor,
+    opcoesDoCookieDasContas(ctx.academia.endereco, seguro(req)),
+  );
+  return resposta;
 }
 
 /** Entrar: por celular + código (tela Entrar) ou direto por conta (barra de desenvolvimento). */

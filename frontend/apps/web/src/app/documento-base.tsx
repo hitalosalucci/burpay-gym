@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import type { Academia, Sessao } from '@burpay/contracts';
+import type { Academia, Sessao, Tema } from '@burpay/contracts';
 import { calcularMarca, MARCA_PLATAFORMA } from '@burpay/tokens';
 import { ToastProvider } from '@burpay/ui';
 import { BarraDev } from '@/dev/barra-dev';
@@ -14,6 +14,8 @@ interface Props {
   /** Academia do endereço; sem academia = marca neutra da plataforma. */
   academia?: Academia | null;
   sessao: Sessao | null;
+  /** Tema que o aluno escolheu neste aparelho; sem escolha, o da academia (ADR 0022). */
+  temaEscolhido?: Tema | null;
   /** Escopo do cache persistido: "plataforma" ou "admin" fora das academias. */
   escopo?: string;
   children: ReactNode;
@@ -23,8 +25,16 @@ interface Props {
  * <html> de cada root layout (ADR 0003): fontes, estilos globais, marca e tema já no HTML do
  * servidor (ADR 0006), provedores de dados e a barra de desenvolvimento.
  */
-export function DocumentoBase({ academia, sessao, escopo = 'plataforma', children }: Props) {
-  const m = calcularMarca(academia ? academia.marca : MARCA_PLATAFORMA);
+export function DocumentoBase({
+  academia,
+  sessao,
+  temaEscolhido,
+  escopo = 'plataforma',
+  children,
+}: Props) {
+  const m = calcularMarca(
+    academia ? { ...academia.marca, tema: temaEscolhido ?? academia.marca.tema } : MARCA_PLATAFORMA,
+  );
   const conteudo = (
     <ProvedorSessao academia={academia?.endereco.slug ?? null} sessao={sessao}>
       <Provedores escopo={academia?.endereco.slug ?? escopo}>

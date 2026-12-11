@@ -11,5 +11,7 @@ export const sessaoHttp: SessaoService = {
   atual: naoImplementado,
   trocarPerfil: naoImplementado,
   sair: naoImplementado,
+  concluirBoasVindas: naoImplementado,
+  reverBoasVindas: naoImplementado,
   montar: naoImplementado,
 };

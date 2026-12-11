@@ -1,4 +1,11 @@
-import { FalhaApi, Sessao, type CookieSessao, type Perfil, type Usuario } from '@burpay/contracts';
+import {
+  Apelido,
+  FalhaApi,
+  Sessao,
+  type CookieSessao,
+  type Perfil,
+  type Usuario,
+} from '@burpay/contracts';
 import { academias, pessoas, superadmins, CODIGO_LOGIN_MOCK } from '@burpay/mocks';
 import { chamarRotaDeSessaoDev } from '../http/dev';
 import { atrasoSimulado } from '../mock/infra.mock';
@@ -128,6 +135,23 @@ export const sessaoMock: SessaoService = {
   async trocarPerfil(academia, perfil: Perfil) {
     await atrasoSimulado();
     const resposta = await chamarRotaDeSessaoDev('PATCH', { academia, perfilAtivo: perfil });
+    if (!resposta) throw new FalhaApi('SESSAO_EXPIRADA');
+    return resposta;
+  },
+  async concluirBoasVindas(academia, apelido) {
+    await atrasoSimulado();
+    const r = Apelido.safeParse(apelido);
+    if (!r.success) throw new FalhaApi('DADOS_INVALIDOS', r.error.issues[0]?.message);
+    const resposta = await chamarRotaDeSessaoDev('PUT', {
+      academia,
+      apelido: r.data,
+      boasVindas: 'feita',
+    });
+    if (!resposta) throw new FalhaApi('SESSAO_EXPIRADA');
+    return resposta;
+  },
+  async reverBoasVindas(academia) {
+    const resposta = await chamarRotaDeSessaoDev('PUT', { academia, boasVindas: 'pendente' });
     if (!resposta) throw new FalhaApi('SESSAO_EXPIRADA');
     return resposta;
   },

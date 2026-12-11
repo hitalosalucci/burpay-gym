@@ -17,6 +17,7 @@ import { useRecordes } from '@/data/treinos/treinos.hooks';
 import { useAcademiaAtual } from '@/lib/academia/contexto';
 import { LinkAcademia, useRotaDaAcademia } from '@/lib/endereco/link-academia';
 import { textoDoErro } from '@/lib/erros';
+import { EscolhaDeTema } from '../abertura/escolha-de-tema';
 import { CascaDoAluno } from '../aluno/casca';
 import { ROTULO_DO_PERIODO, meioDia } from '../plano/apresentacao';
 import { NOME_DO_PERFIL } from '@/lib/acesso';
@@ -102,6 +103,8 @@ export function Conta() {
           <Avancar tamanho={18} className="text-text-muted" />
         </button>
       </nav>
+
+      <EscolhaDeTema />
 
       <Button
         variante="fantasma"

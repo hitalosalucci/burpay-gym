@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { useQueryState, parseAsString } from 'nuqs';
 import { Banner, Button, Field, OtpField, useToast } from '@burpay/ui';
+import { chaveDaAbertura } from '@/features/abertura/apresentacao';
 import { SemSinal } from '@burpay/ui/icones';
 import { useAcademiaAtual } from '@/lib/academia/contexto';
 import { useConfirmarCodigo, usePedirCodigo } from '@/data/sessao/sessao.hooks';
@@ -74,6 +75,12 @@ export function Entrar() {
     if (valor.length < 6 || confirmar.isPending) return;
     try {
       await confirmar.mutateAsync({ celular: login.trim(), codigo: valor });
+      // A abertura da academia faz a transição para dentro do app (ADR 0022).
+      try {
+        sessionStorage.removeItem(chaveDaAbertura(academia.endereco.slug));
+      } catch {
+        // Sem sessionStorage: a abertura aparece do mesmo jeito.
+      }
       // Recarrega para o servidor ler o cookie novo e abrir a área do perfil.
       window.location.assign(rota(destinoSeguro(volta)));
     } catch {

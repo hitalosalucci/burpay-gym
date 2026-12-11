@@ -10,6 +10,10 @@ export interface SessaoService {
   atual(academia: string | null): Promise<Sessao | null>;
   trocarPerfil(academia: string | null, perfil: Perfil): Promise<Sessao>;
   sair(academia: string | null): Promise<void>;
+  /** Boas-vindas do aluno: como quer ser chamado no app. */
+  concluirBoasVindas(academia: string, apelido: string): Promise<Sessao>;
+  /** Volta a mostrar as boas-vindas (barra de desenvolvimento). */
+  reverBoasVindas(academia: string): Promise<Sessao>;
   /** No servidor: monta a sessão a partir do cookie já verificado. */
   montar(cookie: CookieSessao): Promise<Sessao | null>;
 }
