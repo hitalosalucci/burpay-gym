@@ -324,6 +324,12 @@ html[data-abertura-vista] [data-abertura]:not([data-boas-vindas]) {
     /* Toque responde na hora: sem a espera do toque duplo para zoom. */
     touch-action: manipulation;
   }
+  /* Campo focado rola para o meio da folga: não fica sob o topo nem colado no teclado. */
+  input,
+  textarea,
+  select {
+    scroll-margin-block: 96px;
+  }
   /* Controles não selecionam texto nem abrem o menu do sistema num toque longo. */
   button,
   [role='tab'],

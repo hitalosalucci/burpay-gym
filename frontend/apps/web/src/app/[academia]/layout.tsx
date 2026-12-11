@@ -37,6 +37,8 @@ export async function generateViewport({ params }: Props): Promise<Viewport> {
     width: 'device-width',
     initialScale: 1,
     viewportFit: 'cover',
+    // Android: a tela encolhe com o teclado, e o botão fixo embaixo fica acima dele.
+    interactiveWidget: 'resizes-content',
     themeColor: academia ? calcularMarca(academia.marca).cores.accent : undefined,
   };
 }
