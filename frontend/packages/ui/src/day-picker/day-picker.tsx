@@ -21,7 +21,7 @@ export interface DiaDoSeletor {
   detalhe: string;
 }
 
-const MARCAS: Record<MarcaDoDia, { icone: Icone; cor: string }> = {
+export const MARCAS_DO_DIA: Record<MarcaDoDia, { icone: Icone; cor: string }> = {
   treinou: { icone: Chama, cor: 'text-streak' },
   check: { icone: CheckCirculo, cor: 'text-accent-ink' },
   aula: { icone: TemAula, cor: 'text-text-muted' },
@@ -65,13 +65,13 @@ export function DayPicker({ dias, selecionado, aoEscolher, className }: DayPicke
       role="group"
       aria-label="Escolha o dia"
       className={cn(
-        '-mx-4 flex snap-x snap-mandatory gap-1.5 overflow-x-auto px-4 pt-0.5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        'relative -mx-4 flex snap-x snap-mandatory gap-1.5 overflow-x-auto px-4 pt-0.5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         className,
       )}
     >
       {dias.map((d) => {
         const escolhido = d.data === selecionado;
-        const m = MARCAS[d.marca];
+        const m = MARCAS_DO_DIA[d.marca];
         return (
           <button
             key={d.data}

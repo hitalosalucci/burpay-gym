@@ -213,7 +213,7 @@ function BotaoCheckin({ aoClicar, hora }: { aoClicar: () => void; hora: string }
       type="button"
       onClick={aoClicar}
       aria-label={`Fazer check-in às ${hora}`}
-      className="relative z-1 flex h-11 w-[58px] cursor-pointer items-center justify-center rounded-ctl border-0 bg-accent font-display text-[14px] font-bold tracking-[.3px] text-on-accent"
+      className="relative z-1 flex h-11 w-[58px] cursor-pointer items-center justify-center rounded-ctl border-0 bg-accent p-0 font-display text-[14px] font-bold tracking-[.3px] whitespace-nowrap text-on-accent"
     >
       CHECK-IN
     </button>

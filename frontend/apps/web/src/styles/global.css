@@ -50,6 +50,8 @@
   --color-avatar-6: var(--avatar-6);
   --color-on-avatar: var(--on-avatar);
   --color-on-notice: var(--on-notice);
+  --color-qr-ink: var(--qr-ink);
+  --color-qr-paper: var(--qr-paper);
   --color-scrim: var(--scrim);
   --color-platform-graphite: var(--platform-graphite);
   --color-platform-chalk: var(--platform-chalk);

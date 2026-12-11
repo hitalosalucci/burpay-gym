@@ -1,2 +1,2 @@
-export { Field, entrada, rotuloDeCampo } from './field';
-export type { FieldProps } from './field';
+export { Field, TextAreaField, entrada, rotuloDeCampo } from './field';
+export type { FieldProps, TextAreaFieldProps } from './field';

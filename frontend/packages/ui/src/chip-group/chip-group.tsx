@@ -43,7 +43,7 @@ export function ChipGroup<V extends string>({
         if (novo) aoMudar(novo);
       }}
       className={cn(
-        '-mx-4 flex gap-1.5 overflow-x-auto px-4 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+        'relative -mx-4 flex gap-1.5 overflow-x-auto px-4 py-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
         className,
       )}
     >

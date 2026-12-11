@@ -7,6 +7,7 @@ import {
   formatarDuracao,
   formatarHora,
   formatarMesAno,
+  formatarPreco,
   formatarReais,
   iniciais,
   nomeCurto,
@@ -52,6 +53,8 @@ describe('números e textos', () => {
     expect(formatarReais(18990)).toBe('R$ 189,90');
     expect(formatarReais(0)).toBe('R$ 0,00');
     expect(formatarReais(123456)).toBe('R$ 1.234,56');
+    expect(formatarPreco(28900)).toBe('R$ 289');
+    expect(formatarPreco(18990)).toBe('R$ 189,90');
   });
 
   it('formata celular com 11 e 10 dígitos', () => {

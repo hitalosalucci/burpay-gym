@@ -26,3 +26,11 @@ describe('Field', () => {
     expect(aoMudar).toHaveBeenCalledTimes(4);
   });
 });
+
+describe('TextAreaField', () => {
+  it('rótulo dá o nome ao texto longo', async () => {
+    const { TextAreaField } = await import('./index');
+    render(<TextAreaField rotulo="Alguma lesão?" defaultValue="Ombro" />);
+    expect(screen.getByRole('textbox', { name: 'Alguma lesão?' })).toHaveValue('Ombro');
+  });
+});

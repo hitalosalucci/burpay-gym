@@ -15,3 +15,4 @@ export const Comeco: Historia = { args: { atual: 1 } };
 export const Fim: Historia = { args: { atual: 7 } };
 export const CincoPassos: Historia = { args: { atual: 2, total: 5 } };
 export const NasTresAcademias: Historia = { parameters: { tresAcademias: true } };
+export const ComNome: Historia = { args: { atual: 3, nome: 'Seus dados' } };

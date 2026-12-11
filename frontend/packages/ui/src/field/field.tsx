@@ -38,3 +38,34 @@ export function Field({ rotulo, ajuda, erro, className, ...entradaProps }: Field
     </BaseField.Root>
   );
 }
+
+export interface TextAreaFieldProps extends Omit<ComponentProps<'textarea'>, 'className'> {
+  rotulo: ReactNode;
+  ajuda?: ReactNode;
+  erro?: string;
+  className?: string;
+}
+
+/** Texto longo: mesmo rótulo e borda do Field, altura pelas linhas. */
+export function TextAreaField({ rotulo, ajuda, erro, className, ...props }: TextAreaFieldProps) {
+  return (
+    <BaseField.Root invalid={Boolean(erro)} className={cn('flex flex-col gap-1.5', className)}>
+      <BaseField.Label className="text-[15px] leading-[1.35] font-semibold text-text">
+        {rotulo}
+      </BaseField.Label>
+      <BaseField.Control
+        render={<textarea rows={3} {...props} />}
+        className={cn(entrada, 'h-auto min-h-[88px] resize-y py-3 leading-[1.45]')}
+      />
+      {erro ? (
+        <BaseField.Error match className="text-caption font-semibold text-danger">
+          {erro}
+        </BaseField.Error>
+      ) : ajuda ? (
+        <BaseField.Description className="text-caption text-text-muted">
+          {ajuda}
+        </BaseField.Description>
+      ) : null}
+    </BaseField.Root>
+  );
+}

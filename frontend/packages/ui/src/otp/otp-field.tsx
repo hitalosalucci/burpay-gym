@@ -17,7 +17,8 @@ export interface OtpFieldProps {
   /** Erro que diz o que fazer ("Código errado. Confira o SMS."). */
   erro?: string;
   disabled?: boolean;
-  autoFocus?: boolean;
+  /** Foca o primeiro dígito ao abrir (tela do código, logo depois de pedir o SMS). */
+  focoInicial?: boolean;
   className?: string;
 }
 
@@ -28,7 +29,7 @@ export function OtpField({
   erro,
   aoCompletar,
   onValueChange,
-  autoFocus,
+  focoInicial,
   className,
   ...resto
 }: OtpFieldProps) {
@@ -57,7 +58,7 @@ export function OtpField({
             key={i}
             // Só na tela do código, logo depois de a pessoa pedir o SMS: o próximo passo é digitar.
             // eslint-disable-next-line jsx-a11y/no-autofocus
-            autoFocus={autoFocus && i === 0}
+            autoFocus={focoInicial && i === 0}
             aria-label={i === 0 ? undefined : `Dígito ${i + 1} de ${tamanho}`}
             aria-invalid={erro ? true : undefined}
             className={cn(

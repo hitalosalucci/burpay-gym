@@ -74,6 +74,13 @@ export function formatarReais(centavos: number): string {
   return REAIS.format(centavos / 100);
 }
 
+/** Preço de vitrine: sem centavos quando é redondo ("R$ 289", "R$ 189,90"). */
+export function formatarPreco(centavos: number): string {
+  return centavos % 100 === 0
+    ? REAIS.format(centavos / 100).replace(/,00$/, '')
+    : formatarReais(centavos);
+}
+
 /** "11987654321" → "(11) 98765-4321". Devolve o texto como veio se não tiver 10 ou 11 dígitos. */
 export function formatarCelular(digitos: string): string {
   const d = digitos.replace(/\D/g, '');
