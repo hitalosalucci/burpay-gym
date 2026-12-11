@@ -57,6 +57,7 @@ Código de login simulado: `123456`. Use a barra de desenvolvimento (canto da te
 
 **Endereço e acesso**
 - Links internos de academia sempre com `<LinkAcademia>` ou `rotaDaAcademia()`, nunca `href="/..."` à mão. A mesma tela roda em subdomínio e em caminho (ADR 0004).
+- Rotas e parâmetros de busca em inglês (`/schedule?day=`), textos e código em português. Parâmetro novo entra em `lib/url/parametros.ts` (ADR 0020).
 - A conta é **da academia**. Não existe troca de box dentro do app; existe troca de perfil quando a conta tem mais de um.
 - Permissão sempre por `pode(sessao, 'recurso:acao')`. Nunca compare o nome do perfil (ADR 0014).
 

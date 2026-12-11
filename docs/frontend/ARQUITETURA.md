@@ -147,7 +147,7 @@ flowchart LR
   HT --> API
 ```
 
-- Estado de tela (dia, filtro, folha aberta) fica na URL via `nuqs`. O gesto de voltar fecha a folha.
+- Estado de tela (dia, filtro, folha aberta) fica na URL via `nuqs`, com o nome do parâmetro em inglês (`lib/url/parametros.ts`, ADR 0020). O gesto de voltar fecha a folha.
 - Mutações (check-in, cancelar, fila) são otimistas e voltam atrás se o servidor recusar.
 - Offline: cache persistido em IndexedDB; mutações pausadas são enviadas quando a conexão volta.
 
@@ -155,23 +155,23 @@ flowchart LR
 
 ## 6. Mapa de rotas
 
-Rotas internas de `app/[academia]`. O endereço visível ganha o prefixo `/<slug>` no modo caminho. A coluna "Protótipo" aponta a tela do canvas do Claude Design.
+Rotas internas de `app/[academia]`, em inglês ([ADR 0020](../adr/0020-rotas-em-ingles.md)); os endereços antigos, em português, redirecionam com 308. O endereço visível ganha o prefixo `/<slug>` no modo caminho. A coluna "Protótipo" aponta a tela do canvas do Claude Design.
 
 ### Público (sem sessão)
 
 | Rota | Tela | Protótipo |
 |---|---|---|
-| `/boas-vindas` | Abertura do box (sem sessão, `/` redireciona para cá) | `aluno/acesso/Abertura` |
-| `/entrar` | Entrar com código | `aluno/acesso/Entrar` |
-| `/convite/[codigo]` | Convite com dados preenchidos | `aluno/acesso/Convite` |
-| `/cadastro/conta` | Criar conta e confirmar celular | `aluno/acesso/Conta` |
-| `/cadastro/dados` | Dados e perguntas da academia | `aluno/acesso/Dados` |
-| `/cadastro/saude` | Saúde e termos | `aluno/acesso/Saude` |
-| `/cadastro/meta` | Meta semanal | `aluno/Meta` |
-| `/cadastro/plano` | Escolher plano | `aluno/acesso/Planos` |
-| `/cadastro/pagamento` | Pagamento do plano | `aluno/acesso/Pagamento` |
-| `/cadastro/notificacoes` | Pedir permissão de notificações | `aluno/acesso/Notificacoes` |
-| `/instalar` | Instalar na tela de início | `aluno/acesso/Instalar` |
+| `/welcome` | Abertura do box (sem sessão, `/` redireciona para cá) | `aluno/acesso/Abertura` |
+| `/sign-in` | Entrar com código | `aluno/acesso/Entrar` |
+| `/invite/[code]` | Convite com dados preenchidos | `aluno/acesso/Convite` |
+| `/sign-up/account` | Criar conta e confirmar celular | `aluno/acesso/Conta` |
+| `/sign-up/details` | Dados e perguntas da academia | `aluno/acesso/Dados` |
+| `/sign-up/health` | Saúde e termos | `aluno/acesso/Saude` |
+| `/sign-up/goal` | Meta semanal | `aluno/Meta` |
+| `/sign-up/plan` | Escolher plano | `aluno/acesso/Planos` |
+| `/sign-up/payment` | Pagamento do plano | `aluno/acesso/Pagamento` |
+| `/sign-up/notifications` | Pedir permissão de notificações | `aluno/acesso/Notificacoes` |
+| `/install` | Instalar na tela de início | `aluno/acesso/Instalar` |
 
 No domínio principal, `(plataforma)/page.tsx` é a busca do box (`aluno/Encontre`).
 
@@ -180,25 +180,25 @@ No domínio principal, `(plataforma)/page.tsx` é a busca do box (`aluno/Encontr
 | Rota | Tela | Protótipo |
 |---|---|---|
 | `/` | Início (WOD ou ficha, conforme o tipo de academia) | `aluno/Home`, `aluno/HomeMare` |
-| `/agenda?dia&modalidade&aula&folha` | Agenda com faixa de dias, cards, folha da aula e quem vai | `aluno/Agenda` |
-| `/aulas/[id]` | Detalhe da aula (link direto; mesmo conteúdo da folha) | `aluno/aula/Aula` |
-| `/aulas/[id]/confirmar` | Confirmação obrigatória na véspera | `aluno/aula/Lembrete` |
-| `/aulas/[id]/limite` | Limite do plano e aula avulsa | `aluno/aula/Limite` |
-| `/treino` | Treino do dia | `aluno/Treino` |
-| `/treino/ficha` | Ficha em execução | `aluno/treino/Ficha` |
-| `/treino/resultado/[aulaId]` | Registrar resultado | `aluno/treino/Resultado` |
-| `/evolucao` | Evolução | `aluno/Evolucao` |
-| `/evolucao/recordes` | Recordes pessoais | `aluno/treino/Recordes` |
-| `/evolucao/conquistas/[id]` | Conquista | `aluno/treino/Conquista` |
-| `/plano` | Meu plano e pagamentos | `aluno/Plano` |
-| `/plano/trocar` | Subir de plano | `aluno/conta/Upgrade` |
-| `/plano/cancelar` | Cancelar recorrência | `aluno/conta/Cancelar` |
-| `/avisos` | Central de avisos | `aluno/avisos/Central` |
-| `/avisos/[id]` | Aviso obrigatório | `aluno/avisos/Modal` |
-| `/eventos` · `/eventos/[id]` | Eventos e inscrição | `aluno/avisos/Eventos`, `Evento` |
-| `/conta` | Conta | `aluno/conta/Conta` |
-| `/conta/preferencias` | Notificações | `aluno/conta/Preferencias` |
-| `/conta/perfil` | Trocar de perfil (só com mais de um perfil) | `aluno/conta/Trocar` (a revisar) |
+| `/schedule?day&modality&class&sheet` | Agenda com faixa de dias, cards, folha da aula e quem vai | `aluno/Agenda` |
+| `/classes/[id]` | Detalhe da aula (link direto; mesmo conteúdo da folha) | `aluno/aula/Aula` |
+| `/classes/[id]/confirm` | Confirmação obrigatória na véspera | `aluno/aula/Lembrete` |
+| `/classes/[id]/limit` | Limite do plano e aula avulsa | `aluno/aula/Limite` |
+| `/workout` | Treino do dia | `aluno/Treino` |
+| `/workout/program` | Ficha em execução | `aluno/treino/Ficha` |
+| `/workout/result/[classId]` | Registrar resultado | `aluno/treino/Resultado` |
+| `/progress` | Evolução | `aluno/Evolucao` |
+| `/progress/records` | Recordes pessoais | `aluno/treino/Recordes` |
+| `/progress/achievements/[id]` | Conquista | `aluno/treino/Conquista` |
+| `/plan` | Meu plano e pagamentos | `aluno/Plano` |
+| `/plan/change` | Subir de plano | `aluno/conta/Upgrade` |
+| `/plan/cancel` | Cancelar recorrência | `aluno/conta/Cancelar` |
+| `/notices` | Central de avisos | `aluno/avisos/Central` |
+| `/notices/[id]` | Aviso obrigatório | `aluno/avisos/Modal` |
+| `/events` · `/events/[id]` | Eventos e inscrição | `aluno/avisos/Eventos`, `Evento` |
+| `/account` | Conta | `aluno/conta/Conta` |
+| `/account/preferences` | Notificações | `aluno/conta/Preferencias` |
+| `/account/profile` | Trocar de perfil (só com mais de um perfil) | `aluno/conta/Trocar` (a revisar) |
 
 O antigo `aluno/Checkin` ("Check-in feito") passa a ser o estado de sucesso da folha da aula. Os estados de sistema (`aluno/conta/Estados`: sem internet, dia vazio, sem acesso) são componentes, não rotas.
 
@@ -206,42 +206,42 @@ O antigo `aluno/Checkin` ("Check-in feito") passa a ser o estado de sucesso da f
 
 | Rota | Permissão | Tela | Protótipo |
 |---|---|---|---|
-| `/professor` | `chamada:marcar` | Hoje do professor | `professor/Hoje` |
-| `/professor/agenda` | `chamada:marcar` | Agenda do professor e aula extra | `professor/Extra` |
-| `/professor/aulas/[id]` | `chamada:marcar` | Lista da aula com encaixe | `professor/Lista` |
-| `/professor/aulas/[id]/chamada` | `chamada:marcar` | Chamada (modo presença por chamada) | `professor/Chamada` |
-| `/professor/wod` | `wod:editar` | Montar WOD | `professor/Wod` |
-| `/professor/alunos` · `/[id]` | `alunos:ver` | Alunos e perfil do aluno | `professor/Alunos`, `Aluno` |
-| `/professor/alunos/[id]/ficha` | `wod:editar` | Editor de ficha | `professor/Ficha` |
-| `/recepcao` | `checkin:encaixar` | Hoje no balcão | `recepcao/Hoje` |
-| `/recepcao/cadastro` | `alunos:editar` | Cadastro rápido e convite | `recepcao/Cadastro` |
-| `/recepcao/baixa` | `pagamentos:baixar` | Baixa manual de pagamento | `recepcao/Baixa` |
+| `/coach` | `chamada:marcar` | Hoje do professor | `professor/Hoje` |
+| `/coach/schedule` | `chamada:marcar` | Agenda do professor e aula extra | `professor/Extra` |
+| `/coach/classes/[id]` | `chamada:marcar` | Lista da aula com encaixe | `professor/Lista` |
+| `/coach/classes/[id]/attendance` | `chamada:marcar` | Chamada (modo presença por chamada) | `professor/Chamada` |
+| `/coach/wod` | `wod:editar` | Montar WOD | `professor/Wod` |
+| `/coach/students` · `/[id]` | `alunos:ver` | Alunos e perfil do aluno | `professor/Alunos`, `Aluno` |
+| `/coach/students/[id]/program` | `wod:editar` | Editor de ficha | `professor/Ficha` |
+| `/front-desk` | `checkin:encaixar` | Hoje no balcão | `recepcao/Hoje` |
+| `/front-desk/sign-up` | `alunos:editar` | Cadastro rápido e convite | `recepcao/Cadastro` |
+| `/front-desk/payment` | `pagamentos:baixar` | Baixa manual de pagamento | `recepcao/Baixa` |
 
 ### Gestão · `(gestao)` · dono, responsivo
 
 | Rota | Permissão | Tela | Protótipo |
 |---|---|---|---|
-| `/painel` | `financeiro:ver` | Painel (celular e desktop) | `dono/Painel`, `desktop/Painel` |
-| `/painel/agenda` | `regras:editar` | Agenda e exceções | `desktop/Agenda` |
-| `/painel/alunos` | `alunos:ver` | Alunos | `desktop/Alunos` |
-| `/painel/avisos` · `/novo` | `avisos:publicar` | Avisos e métricas; novo aviso | `desktop/Avisos`, `dono/Aviso` |
-| `/painel/eventos` | `eventos:gerenciar` | Eventos | `desktop/Eventos` |
-| `/painel/financeiro` | `financeiro:ver` | Financeiro | `desktop/Financeiro` |
-| `/painel/planos` | `regras:editar` | Planos | `desktop/Planos` |
-| `/painel/regras` | `regras:editar` | Regras (check-in abre, quem vai, fila…) | `desktop/Regras` |
-| `/painel/formulario` | `regras:editar` | Formulário de cadastro | `desktop/Formulario` |
-| `/painel/equipe` | `equipe:gerenciar` | Equipe e permissões | `desktop/Equipe` |
-| `/painel/marca` | `marca:editar` | Editor de marca com prévia | `desktop/Marca` |
-| `/painel/unidades` | `equipe:gerenciar` | Unidades | `desktop/Unidades` |
+| `/dashboard` | `financeiro:ver` | Painel (celular e desktop) | `dono/Painel`, `desktop/Painel` |
+| `/dashboard/schedule` | `regras:editar` | Agenda e exceções | `desktop/Agenda` |
+| `/dashboard/students` | `alunos:ver` | Alunos | `desktop/Alunos` |
+| `/dashboard/notices` · `/novo` | `avisos:publicar` | Avisos e métricas; novo aviso | `desktop/Avisos`, `dono/Aviso` |
+| `/dashboard/events` | `eventos:gerenciar` | Eventos | `desktop/Eventos` |
+| `/dashboard/finance` | `financeiro:ver` | Financeiro | `desktop/Financeiro` |
+| `/dashboard/plans` | `regras:editar` | Planos | `desktop/Planos` |
+| `/dashboard/rules` | `regras:editar` | Regras (check-in abre, quem vai, fila…) | `desktop/Regras` |
+| `/dashboard/sign-up-form` | `regras:editar` | Formulário de cadastro | `desktop/Formulario` |
+| `/dashboard/team` | `equipe:gerenciar` | Equipe e permissões | `desktop/Equipe` |
+| `/dashboard/brand` | `marca:editar` | Editor de marca com prévia | `desktop/Marca` |
+| `/dashboard/locations` | `equipe:gerenciar` | Unidades | `desktop/Unidades` |
 
 ### Super-admin · `app/admin` · `academias:gerenciar`
 
 | Rota | Tela | Protótipo |
 |---|---|---|
 | `/admin` | Academias | `admin/Academias` |
-| `/admin/academias/nova` | Nova academia (inclui modo de endereço e código) | `admin/Nova` |
-| `/admin/cobranca` | Cobrança SaaS | `admin/Cobranca` |
-| `/admin/saude` | Suporte e saúde | `admin/Saude` |
+| `/admin/gyms/new` | Nova academia (inclui modo de endereço e código) | `admin/Nova` |
+| `/admin/billing` | Cobrança SaaS | `admin/Cobranca` |
+| `/admin/health` | Suporte e saúde | `admin/Saude` |
 
 ---
 

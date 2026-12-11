@@ -73,13 +73,13 @@ Telas que **não** são produto: `Prototipo.dc.html` (hub de navegação), `Main
 | Quadro | Arquivo | Rota no app (ARQUITETURA §6) |
 |---|---|---|
 | 1 · Encontre seu box (só no domínio principal) | `prototipo/aluno/Encontre.dc.html` | `burpay.app/` (plataforma) |
-| 2 · Cadastro: meta semanal | `prototipo/aluno/Meta.dc.html` | `/cadastro/meta` |
+| 2 · Cadastro: meta semanal | `prototipo/aluno/Meta.dc.html` | `/sign-up/goal` |
 | 3 · Início (Usina Box, escuro) | `prototipo/aluno/Home.dc.html` | `/` |
-| 4 · Agenda da semana | `prototipo/aluno/Agenda.dc.html` | `/agenda?dia&modalidade&aula&folha` |
-| 5 · Check-in feito | `prototipo/aluno/Checkin.dc.html` | estado de sucesso da folha da aula em `/agenda` |
-| 6 · Treino do dia (WOD) | `prototipo/aluno/Treino.dc.html` | `/treino` |
-| 7 · Evolução e gamificação | `prototipo/aluno/Evolucao.dc.html` | `/evolucao` |
-| 8 · Meu plano: atraso e Pix | `prototipo/aluno/Plano.dc.html` | `/plano` |
+| 4 · Agenda da semana | `prototipo/aluno/Agenda.dc.html` | `/schedule?dia&modalidade&aula&folha` |
+| 5 · Check-in feito | `prototipo/aluno/Checkin.dc.html` | estado de sucesso da folha da aula em `/schedule` |
+| 6 · Treino do dia (WOD) | `prototipo/aluno/Treino.dc.html` | `/workout` |
+| 7 · Evolução e gamificação | `prototipo/aluno/Evolucao.dc.html` | `/progress` |
+| 8 · Meu plano: atraso e Pix | `prototipo/aluno/Plano.dc.html` | `/plan` |
 | 3b · Início (Academia Maré, claro) | `prototipo/aluno/HomeMare.dc.html` | `/` |
 
 ### Aluno · acesso e cadastro
@@ -93,16 +93,16 @@ Telas que **não** são produto: `Prototipo.dc.html` (hub de navegação), `Main
 
 | Quadro | Arquivo | Rota no app (ARQUITETURA §6) |
 |---|---|---|
-| A · Convite do box (dados prontos) | `prototipo/aluno/acesso/Convite.dc.html` | `/convite/[codigo]` |
-| B · Abertura com a marca da academia | `prototipo/aluno/acesso/Abertura.dc.html` | `/boas-vindas` |
-| C · Entrar com código | `prototipo/aluno/acesso/Entrar.dc.html` | `/entrar` |
-| 1–2 · Criar conta e confirmar celular | `prototipo/aluno/acesso/Conta.dc.html` | `/cadastro/conta` |
-| 3 · Dados e perguntas da academia | `prototipo/aluno/acesso/Dados.dc.html` | `/cadastro/dados` |
-| 5 · Saúde e termos | `prototipo/aluno/acesso/Saude.dc.html` | `/cadastro/saude` |
-| 6 · Escolher plano e período | `prototipo/aluno/acesso/Planos.dc.html` | `/cadastro/plano` |
-| 7 · Pagamento (cartão ou Pix) | `prototipo/aluno/acesso/Pagamento.dc.html` | `/cadastro/pagamento` |
-| Depois · Ativar avisos | `prototipo/aluno/acesso/Notificacoes.dc.html` | `/cadastro/notificacoes` |
-| Depois · Instalar na tela de início | `prototipo/aluno/acesso/Instalar.dc.html` | `/instalar` |
+| A · Convite do box (dados prontos) | `prototipo/aluno/acesso/Convite.dc.html` | `/invite/[code]` |
+| B · Abertura com a marca da academia | `prototipo/aluno/acesso/Abertura.dc.html` | `/welcome` |
+| C · Entrar com código | `prototipo/aluno/acesso/Entrar.dc.html` | `/sign-in` |
+| 1–2 · Criar conta e confirmar celular | `prototipo/aluno/acesso/Conta.dc.html` | `/sign-up/account` |
+| 3 · Dados e perguntas da academia | `prototipo/aluno/acesso/Dados.dc.html` | `/sign-up/details` |
+| 5 · Saúde e termos | `prototipo/aluno/acesso/Saude.dc.html` | `/sign-up/health` |
+| 6 · Escolher plano e período | `prototipo/aluno/acesso/Planos.dc.html` | `/sign-up/plan` |
+| 7 · Pagamento (cartão ou Pix) | `prototipo/aluno/acesso/Pagamento.dc.html` | `/sign-up/payment` |
+| Depois · Ativar avisos | `prototipo/aluno/acesso/Notificacoes.dc.html` | `/sign-up/notifications` |
+| Depois · Instalar na tela de início | `prototipo/aluno/acesso/Instalar.dc.html` | `/install` |
 
 ### Aluno · exceções de aula
 
@@ -113,10 +113,10 @@ Telas que **não** são produto: `Prototipo.dc.html` (hub de navegação), `Main
 
 | Quadro | Arquivo | Rota no app (ARQUITETURA §6) |
 |---|---|---|
-| 1 · Detalhe da aula | `prototipo/aluno/aula/Aula.dc.html` | `/aulas/[id]` |
-| 2 · Lotada: fila e promoção automática | `prototipo/aluno/aula/Fila.dc.html` | estado "lotada / na fila" da folha em `/agenda` |
-| 3 · Limite do plano: avulsa ou upgrade | `prototipo/aluno/aula/Limite.dc.html` | `/aulas/[id]/limite` |
-| 4 · Confirmação obrigatória na véspera | `prototipo/aluno/aula/Lembrete.dc.html` | `/aulas/[id]/confirmar` |
+| 1 · Detalhe da aula | `prototipo/aluno/aula/Aula.dc.html` | `/classes/[id]` |
+| 2 · Lotada: fila e promoção automática | `prototipo/aluno/aula/Fila.dc.html` | estado "lotada / na fila" da folha em `/schedule` |
+| 3 · Limite do plano: avulsa ou upgrade | `prototipo/aluno/aula/Limite.dc.html` | `/classes/[id]/limit` |
+| 4 · Confirmação obrigatória na véspera | `prototipo/aluno/aula/Lembrete.dc.html` | `/classes/[id]/confirm` |
 
 ### Aluno · treino e evolução
 
@@ -127,10 +127,10 @@ Telas que **não** são produto: `Prototipo.dc.html` (hub de navegação), `Main
 
 | Quadro | Arquivo | Rota no app (ARQUITETURA §6) |
 |---|---|---|
-| 1 · Registrar resultado do WOD | `prototipo/aluno/treino/Resultado.dc.html` | `/treino/resultado/[aulaId]` |
-| 2 · Recordes pessoais | `prototipo/aluno/treino/Recordes.dc.html` | `/evolucao/recordes` |
-| 3 · Ficha em execução (Maré, claro) | `prototipo/aluno/treino/Ficha.dc.html` | `/treino/ficha` |
-| 4 · Conquista desbloqueada | `prototipo/aluno/treino/Conquista.dc.html` | `/evolucao/conquistas/[id]` |
+| 1 · Registrar resultado do WOD | `prototipo/aluno/treino/Resultado.dc.html` | `/workout/result/[classId]` |
+| 2 · Recordes pessoais | `prototipo/aluno/treino/Recordes.dc.html` | `/progress/records` |
+| 3 · Ficha em execução (Maré, claro) | `prototipo/aluno/treino/Ficha.dc.html` | `/workout/program` |
+| 4 · Conquista desbloqueada | `prototipo/aluno/treino/Conquista.dc.html` | `/progress/achievements/[id]` |
 
 ### Aluno · avisos e eventos
 
@@ -141,10 +141,10 @@ Telas que **não** são produto: `Prototipo.dc.html` (hub de navegação), `Main
 
 | Quadro | Arquivo | Rota no app (ARQUITETURA §6) |
 |---|---|---|
-| 1 · Central de avisos | `prototipo/aluno/avisos/Central.dc.html` | `/avisos` |
-| 2 · Aviso em modal: li e entendi | `prototipo/aluno/avisos/Modal.dc.html` | `/avisos/[id]` |
-| 3 · Eventos | `prototipo/aluno/avisos/Eventos.dc.html` | `/eventos` |
-| 4 · Inscrição paga em evento | `prototipo/aluno/avisos/Evento.dc.html` | `/eventos` |
+| 1 · Central de avisos | `prototipo/aluno/avisos/Central.dc.html` | `/notices` |
+| 2 · Aviso em modal: li e entendi | `prototipo/aluno/avisos/Modal.dc.html` | `/notices/[id]` |
+| 3 · Eventos | `prototipo/aluno/avisos/Eventos.dc.html` | `/events` |
+| 4 · Inscrição paga em evento | `prototipo/aluno/avisos/Evento.dc.html` | `/events` |
 
 ### Aluno · conta e plano
 
@@ -155,11 +155,11 @@ Telas que **não** são produto: `Prototipo.dc.html` (hub de navegação), `Main
 
 | Quadro | Arquivo | Rota no app (ARQUITETURA §6) |
 |---|---|---|
-| 1 · Conta | `prototipo/aluno/conta/Conta.dc.html` | `/conta` |
-| 2 · Subir de plano (proporcional) | `prototipo/aluno/conta/Upgrade.dc.html` | `/plano/trocar` |
-| 3 · Cancelar recorrência | `prototipo/aluno/conta/Cancelar.dc.html` | `/plano/cancelar` |
-| 4 · Notificações | `prototipo/aluno/conta/Preferencias.dc.html` | `/conta/preferencias` |
-| 5 · Trocar de perfil | `prototipo/aluno/conta/Trocar.dc.html` | `/conta/perfil` |
+| 1 · Conta | `prototipo/aluno/conta/Conta.dc.html` | `/account` |
+| 2 · Subir de plano (proporcional) | `prototipo/aluno/conta/Upgrade.dc.html` | `/plan/change` |
+| 3 · Cancelar recorrência | `prototipo/aluno/conta/Cancelar.dc.html` | `/plan/cancel` |
+| 4 · Notificações | `prototipo/aluno/conta/Preferencias.dc.html` | `/account/preferences` |
+| 5 · Trocar de perfil | `prototipo/aluno/conta/Trocar.dc.html` | `/account/profile` |
 | 6 · Sem internet, dia vazio, sem permissão | `prototipo/aluno/conta/Estados.dc.html` | componentes de estado (sem internet, dia vazio, sem acesso) |
 
 ### App do professor
@@ -173,14 +173,14 @@ Telas que **não** são produto: `Prototipo.dc.html` (hub de navegação), `Main
 
 | Quadro | Arquivo | Rota no app (ARQUITETURA §6) |
 |---|---|---|
-| 1 · Hoje do professor | `prototipo/professor/Hoje.dc.html` | `/professor` |
-| 2 · Chamada (modo confirmação) | `prototipo/professor/Chamada.dc.html` | `/professor/aulas/[id]/chamada` |
-| 3 · Montar e agendar WOD | `prototipo/professor/Wod.dc.html` | `/professor/wod` |
-| 4 · Lista da aula e encaixe (modo padrão) | `prototipo/professor/Lista.dc.html` | `/professor/aulas/[id]` |
-| 5 · Alunos | `prototipo/professor/Alunos.dc.html` | `/professor/alunos` |
-| 6 · Perfil do aluno | `prototipo/professor/Aluno.dc.html` | `/professor/alunos` |
-| 7 · Editor de ficha (Maré, claro) | `prototipo/professor/Ficha.dc.html` | `/professor/alunos/[id]/ficha` |
-| 8 · Agenda e aula extra | `prototipo/professor/Extra.dc.html` | `/professor/agenda` |
+| 1 · Hoje do professor | `prototipo/professor/Hoje.dc.html` | `/coach` |
+| 2 · Chamada (modo confirmação) | `prototipo/professor/Chamada.dc.html` | `/coach/classes/[id]/attendance` |
+| 3 · Montar e agendar WOD | `prototipo/professor/Wod.dc.html` | `/coach/wod` |
+| 4 · Lista da aula e encaixe (modo padrão) | `prototipo/professor/Lista.dc.html` | `/coach/classes/[id]` |
+| 5 · Alunos | `prototipo/professor/Alunos.dc.html` | `/coach/students` |
+| 6 · Perfil do aluno | `prototipo/professor/Aluno.dc.html` | `/coach/students` |
+| 7 · Editor de ficha (Maré, claro) | `prototipo/professor/Ficha.dc.html` | `/coach/students/[id]/program` |
+| 8 · Agenda e aula extra | `prototipo/professor/Extra.dc.html` | `/coach/schedule` |
 
 ### App da recepção
 
@@ -191,17 +191,17 @@ Telas que **não** são produto: `Prototipo.dc.html` (hub de navegação), `Main
 
 | Quadro | Arquivo | Rota no app (ARQUITETURA §6) |
 |---|---|---|
-| 1 · Hoje no balcão | `prototipo/recepcao/Hoje.dc.html` | `/recepcao` |
-| 2 · Cadastro rápido e convite | `prototipo/recepcao/Cadastro.dc.html` | `/recepcao/cadastro` |
-| 3 · Baixa manual de pagamento | `prototipo/recepcao/Baixa.dc.html` | `/recepcao/baixa` |
+| 1 · Hoje no balcão | `prototipo/recepcao/Hoje.dc.html` | `/front-desk` |
+| 2 · Cadastro rápido e convite | `prototipo/recepcao/Cadastro.dc.html` | `/front-desk/sign-up` |
+| 3 · Baixa manual de pagamento | `prototipo/recepcao/Baixa.dc.html` | `/front-desk/payment` |
 
 ### App do dono
 
 
 | Quadro | Arquivo | Rota no app (ARQUITETURA §6) |
 |---|---|---|
-| 1 · Painel no celular | `prototipo/dono/Painel.dc.html` | `/painel` |
-| 2 · Novo aviso com formatos combinados | `prototipo/dono/Aviso.dc.html` | `/painel/avisos` |
+| 1 · Painel no celular | `prototipo/dono/Painel.dc.html` | `/dashboard` |
+| 2 · Novo aviso com formatos combinados | `prototipo/dono/Aviso.dc.html` | `/dashboard/notices` |
 
 ### Desktop do dono
 
@@ -210,8 +210,8 @@ Telas que **não** são produto: `Prototipo.dc.html` (hub de navegação), `Main
 
 | Quadro | Arquivo | Rota no app (ARQUITETURA §6) |
 |---|---|---|
-| 1 · Painel gerencial | `prototipo/desktop/Painel.dc.html` | `/painel` |
-| 2 · Editor de marca com pré-visualização | `prototipo/desktop/Marca.dc.html` | `/painel/marca` |
+| 1 · Painel gerencial | `prototipo/desktop/Painel.dc.html` | `/dashboard` |
+| 2 · Editor de marca com pré-visualização | `prototipo/desktop/Marca.dc.html` | `/dashboard/brand` |
 
 ### Dono no desktop · gestão
 
@@ -220,11 +220,11 @@ Telas que **não** são produto: `Prototipo.dc.html` (hub de navegação), `Main
 
 | Quadro | Arquivo | Rota no app (ARQUITETURA §6) |
 |---|---|---|
-| 1 · Alunos | `prototipo/desktop/Alunos.dc.html` | `/painel/alunos` |
-| 2 · Financeiro e Mercado Pago | `prototipo/desktop/Financeiro.dc.html` | `/painel/financeiro` |
-| 3 · Planos e períodos | `prototipo/desktop/Planos.dc.html` | `/painel/planos` |
-| 4 · Grade semanal e exceções | `prototipo/desktop/Agenda.dc.html` | `/painel/agenda` |
-| 5 · Eventos e inscrições | `prototipo/desktop/Eventos.dc.html` | `/painel/eventos` |
+| 1 · Alunos | `prototipo/desktop/Alunos.dc.html` | `/dashboard/students` |
+| 2 · Financeiro e Mercado Pago | `prototipo/desktop/Financeiro.dc.html` | `/dashboard/finance` |
+| 3 · Planos e períodos | `prototipo/desktop/Planos.dc.html` | `/dashboard/plans` |
+| 4 · Grade semanal e exceções | `prototipo/desktop/Agenda.dc.html` | `/dashboard/schedule` |
+| 5 · Eventos e inscrições | `prototipo/desktop/Eventos.dc.html` | `/dashboard/events` |
 
 ### Dono no desktop · configuração
 
@@ -235,11 +235,11 @@ Telas que **não** são produto: `Prototipo.dc.html` (hub de navegação), `Main
 
 | Quadro | Arquivo | Rota no app (ARQUITETURA §6) |
 |---|---|---|
-| 1 · Avisos e métricas de leitura | `prototipo/desktop/Avisos.dc.html` | `/painel/avisos` |
-| 2 · Equipe e permissões | `prototipo/desktop/Equipe.dc.html` | `/painel/equipe` |
-| 3 · Regras da academia | `prototipo/desktop/Regras.dc.html` | `/painel/regras` |
-| 4 · Formulário de cadastro | `prototipo/desktop/Formulario.dc.html` | `/painel/formulario` |
-| 5 · Unidades da rede | `prototipo/desktop/Unidades.dc.html` | `/painel/unidades` |
+| 1 · Avisos e métricas de leitura | `prototipo/desktop/Avisos.dc.html` | `/dashboard/notices` |
+| 2 · Equipe e permissões | `prototipo/desktop/Equipe.dc.html` | `/dashboard/team` |
+| 3 · Regras da academia | `prototipo/desktop/Regras.dc.html` | `/dashboard/rules` |
+| 4 · Formulário de cadastro | `prototipo/desktop/Formulario.dc.html` | `/dashboard/sign-up-form` |
+| 5 · Unidades da rede | `prototipo/desktop/Unidades.dc.html` | `/dashboard/locations` |
 
 ### Super-admin
 
@@ -249,6 +249,6 @@ Telas que **não** são produto: `Prototipo.dc.html` (hub de navegação), `Main
 | Quadro | Arquivo | Rota no app (ARQUITETURA §6) |
 |---|---|---|
 | 1 · Academias da plataforma | `prototipo/admin/Academias.dc.html` | `/admin` |
-| 2 · Nova academia | `prototipo/admin/Nova.dc.html` | `/admin/academias/nova` |
-| 3 · Cobrança SaaS | `prototipo/admin/Cobranca.dc.html` | `/admin/cobranca` |
-| 4 · Suporte e saúde | `prototipo/admin/Saude.dc.html` | `/admin/saude` |
+| 2 · Nova academia | `prototipo/admin/Nova.dc.html` | `/admin/gyms/new` |
+| 3 · Cobrança SaaS | `prototipo/admin/Cobranca.dc.html` | `/admin/billing` |
+| 4 · Suporte e saúde | `prototipo/admin/Saude.dc.html` | `/admin/health` |
