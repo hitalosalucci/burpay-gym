@@ -7,6 +7,8 @@ const config: NextConfig = {
   poweredByHeader: false,
   agentRules: false,
   experimental: { agentUpgrade: false },
+  // Abrir pelo IP da rede com subdomínio (ex.: forja.192.168.1.13.nip.io:3000, no celular).
+  allowedDevOrigins: ['**.nip.io', '**.sslip.io'],
   // Um service worker por origem, em /sw.js com escopo / (ADR 0005).
   async rewrites() {
     return { beforeFiles: [{ source: '/sw.js', destination: '/serwist/sw.js' }] };

@@ -7,10 +7,23 @@ export interface Dominio {
   protocolo: 'http' | 'https';
 }
 
+/**
+ * Domínios só de desenvolvimento, servidos em http: localhost e os DNS curinga
+ * que apontam para o IP da rede (`192.168.1.13.nip.io:3000`), para abrir no celular.
+ */
+export function protocoloDoDominio(raiz: string): Dominio['protocolo'] {
+  const host = raiz.toLowerCase().split(':')[0] ?? '';
+  const local =
+    host === 'localhost' ||
+    host.endsWith('.localhost') ||
+    host.endsWith('.nip.io') ||
+    host.endsWith('.sslip.io');
+  return local ? 'http' : 'https';
+}
+
 export function dominioAtual(): Dominio {
   const raiz = process.env.NEXT_PUBLIC_DOMINIO_RAIZ || 'localhost:3000';
-  const local = raiz.startsWith('localhost') || raiz.includes('.localhost');
-  return { raiz, protocolo: local ? 'http' : 'https' };
+  return { raiz, protocolo: protocoloDoDominio(raiz) };
 }
 
 /** Garante que o caminho comece com uma barra só. */

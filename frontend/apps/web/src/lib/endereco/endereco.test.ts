@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { SLUGS_RESERVADOS, type EnderecoAcademia } from '@burpay/contracts';
 import {
   ehRotaPublica,
+  protocoloDoDominio,
   resolverRequisicao,
   rotaDaAcademia,
   urlDaAcademia,
@@ -124,6 +125,24 @@ describe('rotaDaAcademia e urlDaAcademia', () => {
   it('url completa para ir de uma origem a outra', () => {
     expect(urlDaAcademia(usina, '/agenda', PROD)).toBe('https://usinabox.burpay.app/agenda');
     expect(urlDaAcademia(mare, '/', DEV)).toBe('http://localhost:3000/mare');
+  });
+});
+
+describe('protocoloDoDominio', () => {
+  it('http só nos domínios de desenvolvimento, inclusive o IP da rede', () => {
+    expect(protocoloDoDominio('localhost:3000')).toBe('http');
+    expect(protocoloDoDominio('192.168.1.13.nip.io:3000')).toBe('http');
+    expect(protocoloDoDominio('192-168-1-13.sslip.io:3000')).toBe('http');
+    expect(protocoloDoDominio('burpay.app')).toBe('https');
+  });
+
+  it('subdomínio pelo IP da rede resolve a academia', () => {
+    const REDE: Dominio = { raiz: '192.168.1.13.nip.io:3000', protocolo: 'http' };
+    expect(resolver('usinabox.192.168.1.13.nip.io:3000', '/agenda', '', REDE)).toMatchObject({
+      tipo: 'academia',
+      rota: '/agenda',
+    });
+    expect(urlDaAcademia(usina, '/', REDE)).toBe('http://usinabox.192.168.1.13.nip.io:3000/');
   });
 });
 
