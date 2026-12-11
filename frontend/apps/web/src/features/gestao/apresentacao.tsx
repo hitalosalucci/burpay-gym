@@ -195,3 +195,14 @@ export function Alternaveis<V extends string>({
     </fieldset>
   );
 }
+
+/** "R$ 289,90" ou "289" → centavos; null sem número. */
+export function lerReais(s: string): number | null {
+  const limpo = s.replace(/[^\d,]/g, '');
+  if (!limpo) return null;
+  const [inteiro, frac = ''] = limpo.split(',');
+  return Number(inteiro || '0') * 100 + Number((frac + '00').slice(0, 2));
+}
+
+/** Centavos → "289,90" para campos de valor. */
+export const reaisNoCampo = (c: number) => (c / 100).toFixed(2).replace('.', ',');
