@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calcularAbertura, CONTRASTE_MINIMO_ABERTURA } from './abertura';
+import { NOITE_DA_ABERTURA, calcularAbertura, CONTRASTE_MINIMO_ABERTURA } from './abertura';
 
 describe('calcularAbertura', () => {
   it('fundo da marca: tinta escura sobre lima, branca sobre azul', () => {
@@ -30,5 +30,17 @@ describe('calcularAbertura', () => {
     const a = calcularAbertura({ tipo: 'cor', cor: '#E0322F' }, '#C8F03C');
     expect(a.variaveis['--abertura-fundo']).toBe('#E0322F');
     expect(a.variaveis['--abertura-tinta']).toBe(a.tinta);
+  });
+
+  it('textura e foto ficam sob o véu escuro: tinta branca sobre a noite', () => {
+    for (const fundo of [
+      { tipo: 'textura', textura: 'pedra-vulcanica' },
+      { tipo: 'foto', url: '/box.webp' },
+    ] as const) {
+      const a = calcularAbertura(fundo, '#E01B24');
+      expect(a.fundo).toBe(NOITE_DA_ABERTURA);
+      expect(a.tinta).toBe('#FFFFFF');
+      expect(a.legivel).toBe(true);
+    }
   });
 });

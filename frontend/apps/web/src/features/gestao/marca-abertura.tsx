@@ -167,7 +167,9 @@ function EscolhaDeFundo({
               ? { tipo }
               : tipo === 'cor'
                 ? { tipo, cor: '#0B0C0A' }
-                : { tipo, de: '#0B0C0A', ate: corPrincipal.toUpperCase(), direcao: 'diagonal' },
+                : tipo === 'gradiente'
+                  ? { tipo, de: '#0B0C0A', ate: corPrincipal.toUpperCase(), direcao: 'diagonal' }
+                  : fundo,
           )
         }
         opcoes={[

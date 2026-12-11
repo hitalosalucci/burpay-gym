@@ -4,7 +4,15 @@ import { hexParaRgb, razaoContraste, type Rgb } from './contraste';
 export type EntradaFundo =
   | { tipo: 'marca' }
   | { tipo: 'cor'; cor: string }
-  | { tipo: 'gradiente'; de: string; ate: string; direcao: 'vertical' | 'diagonal' };
+  | { tipo: 'gradiente'; de: string; ate: string; direcao: 'vertical' | 'diagonal' }
+  | { tipo: 'textura'; textura: string }
+  | { tipo: 'foto'; url: string };
+
+/**
+ * Cor sob a textura ou a foto (ADR 0023). As imagens ficam sempre sob um véu escuro, então a
+ * tinta é calculada sobre ela.
+ */
+export const NOITE_DA_ABERTURA = '#0B0B0D';
 
 export interface Abertura {
   /** Valor de `background` (cor ou linear-gradient). */
@@ -38,7 +46,9 @@ export function calcularAbertura(fundo: EntradaFundo, corPrincipal: string): Abe
       ? [corPrincipal]
       : fundo.tipo === 'cor'
         ? [fundo.cor]
-        : [fundo.de, fundo.ate];
+        : fundo.tipo === 'gradiente'
+          ? [fundo.de, fundo.ate]
+          : [NOITE_DA_ABERTURA];
   const rgbs = paradas.map((h) => hexParaRgb(h) ?? PRETO);
   let melhor = TINTAS[0]!;
   let melhorContraste = 0;
