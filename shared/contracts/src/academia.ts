@@ -51,6 +51,57 @@ export type Cantos = z.infer<typeof Cantos>;
 
 export const Hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
 
+/** Fundo da tela de abertura: a cor da marca, uma cor sólida ou um gradiente de duas cores. */
+export const FundoDaAbertura = z.discriminatedUnion('tipo', [
+  z.object({ tipo: z.literal('marca') }),
+  z.object({ tipo: z.literal('cor'), cor: Hex }),
+  z.object({
+    tipo: z.literal('gradiente'),
+    de: Hex,
+    ate: Hex,
+    direcao: z.enum(['vertical', 'diagonal']),
+  }),
+]);
+export type FundoDaAbertura = z.infer<typeof FundoDaAbertura>;
+
+/** Animação de carregamento da abertura, sempre ligada ao treino. */
+export const ANIMACOES_DA_ABERTURA = [
+  'chama',
+  'anilhas',
+  'pulso',
+  'cronometro',
+  'kettlebell',
+  'nenhuma',
+] as const;
+export const AnimacaoDaAbertura = z.enum(ANIMACOES_DA_ABERTURA);
+export type AnimacaoDaAbertura = z.infer<typeof AnimacaoDaAbertura>;
+
+/** Logo da abertura: o símbolo (sigla) ou uma imagem enviada pela academia. */
+export const LogoDaAbertura = z.discriminatedUnion('tipo', [
+  z.object({ tipo: z.literal('simbolo') }),
+  z.object({ tipo: z.literal('imagem'), url: z.string().regex(/^(\/|https:\/\/)/) }),
+]);
+export type LogoDaAbertura = z.infer<typeof LogoDaAbertura>;
+
+/** Tela de abertura (splash) do app, editada no painel Marca. Opcional: sem ela, vale o padrão. */
+export const AberturaDaMarca = z.object({
+  fundo: FundoDaAbertura,
+  logo: LogoDaAbertura,
+  animacao: AnimacaoDaAbertura,
+  /** Nome da academia embaixo do símbolo. */
+  mostrarNome: z.boolean(),
+  velocidade: z.enum(['rapida', 'normal']),
+});
+export type AberturaDaMarca = z.infer<typeof AberturaDaMarca>;
+
+export const ABERTURA_PADRAO: AberturaDaMarca = {
+  fundo: { tipo: 'marca' },
+  logo: { tipo: 'simbolo' },
+  animacao: 'chama',
+  mostrarNome: true,
+  velocidade: 'normal',
+};
+
 /** Marca da academia: o que o dono escolhe no painel Marca. */
 export const Marca = z.object({
   nome: z.string().min(1),
@@ -65,8 +116,12 @@ export const Marca = z.object({
   corSecundaria: Hex.optional(),
   tema: Tema,
   cantos: Cantos,
+  abertura: AberturaDaMarca.optional(),
 });
 export type Marca = z.infer<typeof Marca>;
+
+export const aberturaDaMarca = (marca: Pick<Marca, 'abertura'>): AberturaDaMarca =>
+  marca.abertura ?? ABERTURA_PADRAO;
 
 /** Regras da agenda e do check-in, editáveis no painel Regras. */
 export const RegrasAgenda = z.object({

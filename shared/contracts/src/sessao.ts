@@ -16,8 +16,19 @@ export const Sessao = z.object({
   perfilAtivo: Perfil,
   liberacoes: Liberacoes.optional(),
   excecoes: Ajuste.optional(),
+  /** Primeira entrada do aluno: falta escolher como ser chamado (onboarding). */
+  boasVindasPendente: z.boolean().optional(),
 });
 export type Sessao = z.infer<typeof Sessao>;
+
+/** Como o aluno quer ser chamado no app: nome ou apelido. */
+export const Apelido = z
+  .string()
+  .trim()
+  .min(2, 'Use pelo menos 2 letras.')
+  .max(16, 'Use até 16 letras.')
+  .regex(/^[\p{L}\p{N}][\p{L}\p{N} .'-]*$/u, 'Use letras, números e espaço.');
+export type Apelido = z.infer<typeof Apelido>;
 
 /** Conteúdo do cookie `burpay_sessao` (assinado). */
 export const CookieSessao = z.object({

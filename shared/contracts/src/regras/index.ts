@@ -17,3 +17,4 @@ export * from './recordes';
 export * from './equipe';
 export * from './gestao';
 export * from './plataforma';
+export * from './boas-vindas';
