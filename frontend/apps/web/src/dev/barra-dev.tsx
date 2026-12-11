@@ -104,6 +104,9 @@ export function BarraDev() {
     const nova = await chamarRotaDeSessaoDev('POST', { academia: slug, contaId, perfilAtivo });
     if (!nova) return;
     cliente.clear();
+    // O cache guardado no aparelho é salvo com atraso: sem apagar, a página nova restaura os
+    // dados da pessoa anterior.
+    await limparIndexedDb();
     const area = areaInicial(nova.perfilAtivo);
     window.location.assign(academia ? rotaDaAcademia(academia.endereco, area) : '/');
   }
@@ -111,6 +114,7 @@ export function BarraDev() {
   async function sair() {
     await chamarRotaDeSessaoDev('DELETE', { academia: slug });
     cliente.clear();
+    await limparIndexedDb();
     window.location.assign(academia ? rotaDaAcademia(academia.endereco, '/welcome') : '/');
   }
 

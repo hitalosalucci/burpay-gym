@@ -27,6 +27,8 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     env: {
       NEXT_PUBLIC_DOMINIO_RAIZ: RAIZ,
+      // Sem academia padrão: os specs cobrem a tabela de endereços do ADR 0004 (busca na raiz).
+      NEXT_PUBLIC_ACADEMIA_PADRAO: '',
       NEXT_PUBLIC_BARRA_DEV: '1',
       PERMITIR_MOCK_EM_PRODUCAO: '1',
       SESSAO_SEGREDO_DEV: 'segredo-do-e2e',

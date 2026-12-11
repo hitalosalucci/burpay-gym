@@ -46,7 +46,7 @@ Academias locais:
 - `forja.localhost:3000`: Forja Barbell Club;
 - `boxprata.localhost:3000`: Box Prata, com abertura, entrada e transições da marca (ADR 0023);
 - `admin.localhost:3000`: super-admin;
-- `localhost:3000`: busca do box.
+- `localhost:3000`: Box Prata, a academia padrão do domínio principal (como o subdomínio dela). A busca do box volta com `NEXT_PUBLIC_ACADEMIA_PADRAO=` vazia no `.env.local`.
 
 Código de login simulado: `123456`. Use a barra de desenvolvimento (canto da tela) para trocar pessoa, academia, relógio e falhas.
 
