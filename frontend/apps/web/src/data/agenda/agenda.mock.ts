@@ -13,6 +13,7 @@ import {
   inicioDaSemana,
   podeCancelar,
   podeConfirmar,
+  aulaVisivel,
   podeFazerCheckin,
   resumoDaSemana,
   sequenciaDeSemanas,
@@ -29,6 +30,7 @@ import {
   meuCheckin,
   montarAula,
   mudarEstado,
+  reservasNoDiaDe,
   usadasNaSemanaDe,
   type ContextoDoAluno,
   type EstadoDoAluno,
@@ -36,6 +38,7 @@ import {
 import { corDaConta, iniciaisDe, lerContaNova } from '../mock/conta-nova.mock';
 import { treinoDaAulaMock } from '../treinos/treinos.mock';
 import type { AgendaService } from './agenda.service';
+import { planosDa } from '../mock/gestao.mock';
 
 export function eu(ctx: ContextoDoAluno) {
   const p = pessoas.find((x) => x.id === ctx.contaId);
@@ -54,8 +57,14 @@ const somarDias = (dia: string, n: number) =>
 
 function diaDaAgenda(ctx: ContextoDoAluno, estado: EstadoDoAluno, dia: string): DiaDaAgenda {
   const motivo = fechamentoDoDia(ctx.academia, dia);
+  const hoje = diaISO(agora());
+  if (!motivo && !aulaVisivel(dia, hoje, ctx.academia.regras)) {
+    // Além dos dias visíveis: o dia aparece na faixa, as aulas só quando a agenda abrir.
+    const abreEm = somarDias(dia, 1 - ctx.academia.regras.diasVisiveis);
+    return { data: dia, fechado: false, motivo: null, abreEm, aulas: [] };
+  }
   const aulas = aulasDoDia(ctx.academia, dia).map((a) => montarAula(ctx, estado, a, eu(ctx)));
-  return { data: dia, fechado: !!motivo || aulas.length === 0, motivo, aulas };
+  return { data: dia, fechado: !!motivo || aulas.length === 0, motivo, abreEm: null, aulas };
 }
 
 function aulaOuErro(ctx: ContextoDoAluno, estado: EstadoDoAluno, aulaId: string): AulaParaAluno {
@@ -66,7 +75,7 @@ function aulaOuErro(ctx: ContextoDoAluno, estado: EstadoDoAluno, aulaId: string)
 
 function planoDe(ctx: ContextoDoAluno, estado: EstadoDoAluno) {
   const id = estado.assinatura?.planoId;
-  return fixturesDa(ctx.academia).planos.find((p) => p.id === id) ?? null;
+  return planosDa(ctx.academia).find((p) => p.id === id) ?? null;
 }
 
 /** Bloqueios do plano antes do check-in (regra pura `podeFazerCheckin`). */
@@ -75,11 +84,15 @@ export function checarPlano(ctx: ContextoDoAluno, estado: EstadoDoAluno, inicioD
     assinatura: estado.assinatura,
     limite: planoDe(ctx, estado)?.limite ?? null,
     usadasNaSemana: usadasNaSemanaDe(estado, inicioDaAula),
+    noDia: reservasNoDiaDe(estado, inicioDaAula),
     regras: ctx.academia.regras,
     diaDaAula: diaISO(inicioDaAula),
   });
   if (r.ok) return;
   const b = r.bloqueio;
+  if (b.motivo === 'limite_diario') {
+    throw new FalhaApi('LIMITE_DIARIO', 'limite', { noDia: b.noDia, limite: b.limite });
+  }
   if (b.motivo === 'limite_semanal') {
     throw new FalhaApi('PLANO_LIMITE_SEMANAL', 'limite', { usadas: b.usadas, limite: b.limite });
   }

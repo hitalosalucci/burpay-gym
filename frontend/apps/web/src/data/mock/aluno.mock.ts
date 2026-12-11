@@ -8,6 +8,7 @@ import {
   type Participante,
 } from '@burpay/contracts';
 import {
+  diaISO,
   emDiaEHora,
   estadoDaAulaParaAluno,
   exigeConfirmacao,
@@ -28,6 +29,7 @@ import { agora } from '../relogio';
 import { aulaPorId } from './aulas.mock';
 import { gravarStore, lerStore } from './infra.mock';
 import { lerContaNova } from './conta-nova.mock';
+import { formularioDa } from './gestao.mock';
 
 /** Quem está usando o app: academia do endereço e a conta logada. */
 export interface ContextoDoAluno {
@@ -74,7 +76,7 @@ export function lerEstado(ctx: ContextoDoAluno): EstadoDoAluno {
       confirmadas: [],
       pagamentos: [],
       assinatura: d?.assinatura ?? null,
-      meta: d?.meta ?? nova?.meta ?? fixturesDa(ctx.academia).formulario.metaSugerida,
+      meta: d?.meta ?? nova?.meta ?? formularioDa(ctx.academia).metaSugerida,
     };
   });
 }
@@ -236,6 +238,13 @@ export function montarAula(
 }
 
 /** Check-ins da semana da aula que contam no limite do plano (avulsas não contam). */
+/** Outras reservas do aluno no dia da aula (regra "aulas por dia" da academia). */
+export function reservasNoDiaDe(estado: EstadoDoAluno, inicioDaAula: string): number {
+  const dia = diaISO(inicioDaAula);
+  return estado.checkins.filter((c) => ATIVO.has(c.status) && lerIdDaAula(c.aulaId)?.dia === dia)
+    .length;
+}
+
 export function usadasNaSemanaDe(estado: EstadoDoAluno, referencia: Date | string): number {
   const seg = inicioDaSemana(referencia).getTime();
   const fim = seg + 7 * 24 * 60 * MINUTO;

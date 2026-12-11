@@ -9,6 +9,10 @@ const TEXTOS: Partial<Record<CodigoErro, string>> = {
   AULA_LOTADA: 'A aula lotou agora. Entre na fila para pegar a próxima vaga.',
   CHECKIN_FORA_DA_JANELA: 'O check-in dessa aula não está aberto agora.',
   PLANO_LIMITE_SEMANAL: 'Suas aulas da semana já foram. Faça uma aula avulsa ou suba de plano.',
+  LIMITE_DIARIO: 'Você já tem aula nesse dia. Cancele a outra para reservar esta.',
+  CONTRASTE_INSUFICIENTE:
+    'Com essa cor, o texto fica difícil de ler. Escolha uma cor mais clara ou mais escura.',
+  DADOS_INVALIDOS: 'Confira os campos marcados e tente de novo.',
   PLANO_BLOQUEADO: 'Check-in bloqueado. Regularize a mensalidade para liberar.',
   SEM_PLANO: 'Você ainda não tem plano. Escolha um para fazer check-in.',
   JA_NA_FILA: 'Você já está na fila dessa aula.',

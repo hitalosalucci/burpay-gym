@@ -21,6 +21,7 @@ import {
 import { AgendaMes, Chama, SemSinal } from '@burpay/ui/icones';
 import {
   formatarDiaCurto,
+  formatarData,
   formatarHora,
   formatarMesAno,
   plural,
@@ -209,6 +210,17 @@ export function Agenda() {
           texto="A agenda mostra esta semana e a próxima."
           acao={
             <Button variante="secundario" onClick={() => void setQ({ dia: null })}>
+              Voltar para hoje
+            </Button>
+          }
+        />
+      ) : doDia.abreEm ? (
+        <EmptyState
+          objeto="kettlebell"
+          titulo="Agenda ainda fechada"
+          texto={`As aulas deste dia aparecem em ${formatarData(`${doDia.abreEm}T12:00:00-03:00`)}.`}
+          acao={
+            <Button variante="fantasma" onClick={() => void setQ({ dia: null })}>
               Voltar para hoje
             </Button>
           }
