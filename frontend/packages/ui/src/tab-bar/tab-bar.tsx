@@ -58,13 +58,22 @@ export function TabBar({
             href={item.href}
             aria-current={item.atual ? 'page' : undefined}
             className={cn(
-              'text-text-muted no-underline aria-[current=page]:text-accent-ink',
+              'group relative text-text-muted no-underline transition-colors duration-150 aria-[current=page]:text-accent-ink',
               lateral
                 ? 'flex h-12 items-center gap-3 rounded-ctl px-3 text-body-strong aria-[current=page]:bg-surface-raised'
-                : 'flex flex-col items-center justify-center gap-1 text-tab font-semibold',
+                : 'flex flex-col items-center justify-center gap-1 text-tab font-semibold active:scale-95',
             )}
           >
-            <Icone tamanho={22} />
+            {lateral ? null : (
+              // Indicador da aba atual: cresce do centro ao chegar na aba.
+              <span
+                aria-hidden
+                className="absolute top-0 hidden h-[3px] w-8 rounded-b-full bg-accent-ink group-aria-[current=page]:block group-aria-[current=page]:animate-indicador motion-reduce:animate-none"
+              />
+            )}
+            <span className="flex group-aria-[current=page]:animate-icone-pop motion-reduce:animate-none">
+              <Icone tamanho={22} />
+            </span>
             {item.rotulo}
           </Link>
         );

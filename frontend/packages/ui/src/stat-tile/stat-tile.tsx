@@ -43,7 +43,9 @@ export function StatTiles({
   className?: string;
 }) {
   return (
+    // Os números entram um depois do outro (CSS global `[data-entrada]`).
     <dl
+      data-entrada
       className={cn(
         'm-0 grid grid-cols-3 border-y border-solid border-border',
         cartao && 'rounded-card border bg-surface px-4',

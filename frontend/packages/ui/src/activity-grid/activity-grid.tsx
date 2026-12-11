@@ -61,12 +61,18 @@ export function ActivityGrid({ dias, hoje, semanas = 26, className }: ActivityGr
               data-estado={
                 futuro ? 'futuro' : treinou.has(d) ? 'treinou' : d === hoje ? 'hoje' : 'vazio'
               }
+              // Dias treinados acendem em onda, da semana mais antiga para hoje.
+              style={
+                treinou.has(d) && !futuro
+                  ? { animationDelay: `${Math.floor(i / 7) * 14}ms` }
+                  : undefined
+              }
               className={cn(
                 'rounded-[2px]',
                 futuro
                   ? 'bg-transparent'
                   : treinou.has(d)
-                    ? 'bg-accent'
+                    ? 'animate-celula bg-accent motion-reduce:animate-none'
                     : d === hoje
                       ? 'bg-text'
                       : fimDeSemana
