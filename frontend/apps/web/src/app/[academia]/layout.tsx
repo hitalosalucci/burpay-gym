@@ -46,10 +46,12 @@ export default async function LayoutAcademia({
   params,
   children,
 }: Props & { children: ReactNode }) {
-  const academia = await academiaDoServidor((await params).academia);
+  const { academia: slug } = await params;
+  // Academia e cookies em paralelo; a sessão depende do id da academia.
+  const [academia, cookiesDoPedido] = await Promise.all([academiaDoServidor(slug), cookies()]);
   if (!academia) notFound();
   const sessao = await sessaoDoServidor(academia.id);
-  const tema = lerTemaEscolhido((await cookies()).get(NOME_COOKIE_TEMA)?.value);
+  const tema = lerTemaEscolhido(cookiesDoPedido.get(NOME_COOKIE_TEMA)?.value);
   return (
     <DocumentoBase academia={academia} sessao={sessao} temaEscolhido={tema}>
       {children}

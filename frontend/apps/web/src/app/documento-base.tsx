@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { Academia, Sessao, Tema } from '@burpay/contracts';
 import { calcularMarca, MARCA_PLATAFORMA } from '@burpay/tokens';
 import { ToastProvider } from '@burpay/ui';
-import { BarraDev } from '@/dev/barra-dev';
+import { BarraDevSobDemanda } from '@/dev/barra-dev-sob-demanda';
 import { ProvedorPwa } from '@/lib/pwa/atualizacao';
 import { ProvedorAcademia, ProvedorSessao } from '@/lib/academia/contexto';
 import { AcademiaViva } from './academia-viva';
@@ -42,7 +42,7 @@ export function DocumentoBase({
           <ProvedorPwa>
             {academia ? <AcademiaViva /> : null}
             {children}
-            {process.env.NEXT_PUBLIC_BARRA_DEV === '1' ? <BarraDev /> : null}
+            {process.env.NEXT_PUBLIC_BARRA_DEV === '1' ? <BarraDevSobDemanda /> : null}
           </ProvedorPwa>
         </ToastProvider>
       </Provedores>
