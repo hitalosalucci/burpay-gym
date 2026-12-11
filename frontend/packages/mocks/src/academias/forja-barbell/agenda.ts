@@ -1,3 +1,5 @@
+import { resumos } from '../../conteudo/wod';
+import { eventos, listaDeAvisos, wods } from './conteudo';
 import type { FixturesDaAcademia } from '../../agenda/tipos';
 import { idDaAula } from '../../agenda/gerar';
 import { precosPorPeriodo } from '../../agenda/precos';
@@ -201,30 +203,12 @@ export const fixtures: FixturesDaAcademia = {
       validoAte: '2026-12-16',
     },
   ],
-  treinos: [
-    {
-      data: '2026-12-08',
-      modalidadeId: 'barbell',
-      formato: 'FORÇA',
-      titulo: '5 × 5',
-      detalhe: 'Back squat a 75% · Pausa de 2 min',
-    },
-    {
-      data: '2026-12-09',
-      modalidadeId: 'barbell',
-      formato: 'FORÇA · 40 MIN',
-      titulo: '5 × 3',
-      detalhe: 'Power snatch a 80% · Puxada alta',
-    },
-    {
-      data: '2026-12-09',
-      modalidadeId: 'crossfit',
-      formato: 'AMRAP 14',
-      titulo: '14 MIN',
-      detalhe: 'Deadlift 100/70 kg · Burpee · Double under',
-    },
-  ],
+  treinos: resumos(wods),
+  wods,
   ficha: null,
+  fichaCompleta: null,
+  listaDeAvisos,
+  eventos,
   avisos: { naoLidos: 1, destaque: null },
   ajustes: {},
 };

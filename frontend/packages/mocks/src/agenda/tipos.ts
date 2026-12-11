@@ -1,5 +1,11 @@
 import type {
   Assinatura,
+  Aviso,
+  Evento,
+  FichaCompleta,
+  Inscricao,
+  Recorde,
+  WodDoDia,
   Checkin,
   Coach,
   Convite,
@@ -43,6 +49,12 @@ export interface DadosDoAluno {
   fila: (LugarNaFila & { aulaId: string })[];
   /** Antes desta semana: dias em que treinou e o resumo das semanas (para a sequência). */
   historico: { diasTreinados: string[]; semanasAnteriores: SemanaFechada[] };
+  /** Desde quando treina na academia (tempo de casa e mapa da evolução). */
+  desde?: string;
+  /** Maior sequência de semanas na meta, contando as antigas. */
+  melhorSequencia?: number;
+  recordes?: Recorde[];
+  inscricoes?: Inscricao[];
 }
 
 export interface FixturesDaAcademia {
@@ -58,8 +70,16 @@ export interface FixturesDaAcademia {
   alunos: DadosDoAluno[];
   formulario: FormularioCadastro;
   convites: Convite[];
-  /** WOD publicado por dia (box). */
+  /** Resumo do WOD por dia (início e folha da aula), derivado de `wods`. */
   treinos: TreinoDoDia[];
+  /** WOD completo por dia e tipo de aula (box). */
+  wods: WodDoDia[];
+  /** Ficha completa do aluno (academia sem WOD). */
+  fichaCompleta: FichaCompleta | null;
+  /** Avisos da central (o estado de lido é por aluno, no mock). */
+  listaDeAvisos: Aviso[];
+  /** Eventos; `minhaInscricao` sai das inscrições de cada aluno. */
+  eventos: Omit<Evento, 'minhaInscricao'>[];
   /** Ficha do aluno (academia sem WOD). */
   ficha: ResumoDaFicha | null;
   avisos: ResumoDeAvisos;

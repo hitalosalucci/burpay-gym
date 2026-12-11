@@ -1,0 +1,118 @@
+import type { Aviso, Evento, FichaCompleta } from '@burpay/contracts';
+
+export const fichaCompleta: FichaCompleta = {
+  id: 'fi-b',
+  nome: 'Ficha B',
+  foco: 'Costas e bíceps',
+  duracaoMin: 50,
+  autoria: 'Prof. Ana atualizou em 01/12 · troca em 4 semanas',
+  itens: [
+    {
+      id: 'ex-puxada',
+      nome: 'Puxada frontal',
+      dica: 'Pegada aberta · puxe até o queixo',
+      series: 4,
+      repeticoes: '10',
+      cargaKg: 45,
+      descansoSeg: 60,
+    },
+    {
+      id: 'ex-remada',
+      nome: 'Remada baixa',
+      dica: 'Peito apoiado, cotovelos rentes',
+      series: 4,
+      repeticoes: '10',
+      cargaKg: 40,
+      descansoSeg: 60,
+    },
+    {
+      id: 'ex-serrote',
+      nome: 'Remada unilateral com halter',
+      dica: 'Joelho e mão no banco',
+      series: 3,
+      repeticoes: '12',
+      cargaKg: 18,
+      descansoSeg: 45,
+    },
+    {
+      id: 'ex-pulldown',
+      nome: 'Pulldown com corda',
+      dica: null,
+      series: 3,
+      repeticoes: '12',
+      cargaKg: 25,
+      descansoSeg: 45,
+    },
+    {
+      id: 'ex-rosca',
+      nome: 'Rosca direta com barra',
+      dica: 'Sem balançar o tronco',
+      series: 3,
+      repeticoes: '10',
+      cargaKg: 20,
+      descansoSeg: 45,
+    },
+    {
+      id: 'ex-martelo',
+      nome: 'Rosca martelo',
+      dica: null,
+      series: 3,
+      repeticoes: 'até a falha',
+      cargaKg: 10,
+      descansoSeg: 45,
+    },
+  ],
+};
+
+export const listaDeAvisos: Aviso[] = [
+  {
+    id: 'av-avaliacao',
+    categoria: 'treino',
+    titulo: 'Avaliação física em dezembro',
+    resumo: 'Agende com a recepção. Leva 30 min.',
+    texto:
+      'Dezembro é mês de **avaliação física**. Agende com a recepção: leva 30 minutos e a sua ficha é revista em seguida.',
+    publicadoEm: '2026-12-01T09:00:00-03:00',
+    prioridade: 'normal',
+    pedeConfirmacao: false,
+    mudancas: [],
+    destino: null,
+    lido: true,
+    confirmadoEm: null,
+  },
+  {
+    id: 'av-spinning',
+    categoria: 'aula',
+    titulo: 'Spinning ganha horário às 19:30',
+    resumo: 'Terças, quartas e quintas, com o Prof. Léo.',
+    texto: 'O spinning ganhou horário às **19:30**, de terça a quinta, com o Prof. Léo.',
+    publicadoEm: '2026-11-30T12:00:00-03:00',
+    prioridade: 'normal',
+    pedeConfirmacao: false,
+    mudancas: [],
+    destino: { tipo: 'agenda', id: null },
+    lido: true,
+    confirmadoEm: null,
+  },
+];
+
+export const eventos: Omit<Evento, 'minhaInscricao'>[] = [
+  {
+    id: 'ev-corrida',
+    titulo: 'Corrida da Maré',
+    resumo: '5 km na orla · camiseta e medalha',
+    descricao:
+      'Corrida de 5 km na orla, aberta a alunos e convidados. Camiseta e medalha para todos.',
+    inicio: '2026-12-20T07:00:00-03:00',
+    fim: '2026-12-20T09:00:00-03:00',
+    responsavel: 'Prof. Léo',
+    precoCentavos: 4000,
+    capacidade: 80,
+    inscritos: 51,
+    inscricaoAte: '2026-12-18',
+    categorias: [],
+    pedeCamiseta: true,
+    chegada: '06:30',
+    observacao: 'O kit sai na recepção a partir de 17/12.',
+  },
+];

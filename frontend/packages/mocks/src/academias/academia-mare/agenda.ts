@@ -1,3 +1,4 @@
+import { eventos, fichaCompleta, listaDeAvisos } from './conteudo';
 import type { FixturesDaAcademia } from '../../agenda/tipos';
 import { idDaAula } from '../../agenda/gerar';
 import { precosPorPeriodo } from '../../agenda/precos';
@@ -200,6 +201,7 @@ export const fixtures: FixturesDaAcademia = {
     },
   ],
   treinos: [],
+  wods: [],
   ficha: {
     id: 'fi-b',
     nome: 'Ficha B',
@@ -208,6 +210,9 @@ export const fixtures: FixturesDaAcademia = {
     duracaoMin: 50,
     autoria: 'Prof. Ana atualizou em 01/12 · troca em 4 semanas',
   },
+  fichaCompleta,
+  listaDeAvisos,
+  eventos,
   avisos: { naoLidos: 0, destaque: null },
   ajustes: { '2026-12-09 19:30': { ocupadas: 12 } },
 };

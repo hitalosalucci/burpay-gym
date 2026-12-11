@@ -1,3 +1,5 @@
+import { resumos } from '../../conteudo/wod';
+import { eventos, listaDeAvisos, recordesDoRafa, wods } from './conteudo';
 import type { FixturesDaAcademia } from '../../agenda/tipos';
 import { idDaAula } from '../../agenda/gerar';
 import { precosPorPeriodo } from '../../agenda/precos';
@@ -194,6 +196,20 @@ export const fixtures: FixturesDaAcademia = {
         ],
         semanasAnteriores: [{ feitos: 1, meta: 3, diasAbertos: 6 }, ok, ok, ok, ok, ok, ok, ok],
       },
+      desde: '2025-10-05',
+      melhorSequencia: 11,
+      recordes: recordesDoRafa,
+      inscricoes: [
+        {
+          id: 'in-aulao-rafa',
+          eventoId: 'ev-aulao',
+          numero: 21,
+          categoriaId: null,
+          camiseta: null,
+          status: 'confirmada',
+          criadaEm: '2026-12-02T10:00:00-03:00',
+        },
+      ],
     },
     {
       contaId: 'us-gabi',
@@ -288,37 +304,12 @@ export const fixtures: FixturesDaAcademia = {
       validoAte: '2026-12-16',
     },
   ],
-  treinos: [
-    {
-      data: '2026-12-07',
-      modalidadeId: 'crossfit',
-      formato: 'AMRAP 15',
-      titulo: '15 MIN',
-      detalhe: 'Wall ball 9/6 kg · Toes-to-bar · Remo 12 cal',
-    },
-    {
-      data: '2026-12-08',
-      modalidadeId: 'crossfit',
-      formato: 'EMOM 12',
-      titulo: '12 MIN',
-      detalhe: 'Power clean 60/40 kg · Burpee over bar',
-    },
-    {
-      data: '2026-12-09',
-      modalidadeId: 'crossfit',
-      formato: 'FOR TIME · CAP 12',
-      titulo: '21 · 15 · 9',
-      detalhe: 'Thruster 43/29 kg · Pull-up',
-    },
-    {
-      data: '2026-12-10',
-      modalidadeId: 'crossfit',
-      formato: 'FOR TIME · CAP 18',
-      titulo: '5 ROUNDS',
-      detalhe: 'Run 400 m · Kettlebell swing 24/16 kg · Box jump',
-    },
-  ],
+  treinos: resumos(wods),
+  wods,
   ficha: null,
+  fichaCompleta: null,
+  listaDeAvisos,
+  eventos,
   avisos: {
     naoLidos: 2,
     destaque: {

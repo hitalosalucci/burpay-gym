@@ -2,6 +2,12 @@ import { describe, expect, it } from 'vitest';
 import {
   Academia,
   Assinatura,
+  Aviso,
+  Evento,
+  FichaCompleta,
+  Inscricao,
+  Recorde,
+  WodDoDia,
   Checkin,
   ContaPlataforma,
   Convite,
@@ -78,6 +84,24 @@ describe('relógio simulado', () => {
       if (fx.ficha) expect(() => ResumoDaFicha.parse(fx.ficha)).not.toThrow();
       expect(() => FormularioCadastro.parse(fx.formulario)).not.toThrow();
       expect(() => ResumoDeAvisos.parse(fx.avisos)).not.toThrow();
+      for (const w of fx.wods) expect(() => WodDoDia.parse(w), w.data).not.toThrow();
+      if (fx.fichaCompleta) expect(() => FichaCompleta.parse(fx.fichaCompleta)).not.toThrow();
+      for (const av of fx.listaDeAvisos) expect(() => Aviso.parse(av), av.id).not.toThrow();
+      for (const e of fx.eventos) {
+        expect(() => Evento.parse({ ...e, minhaInscricao: null }), e.id).not.toThrow();
+      }
+      for (const aluno of fx.alunos) {
+        for (const r of aluno.recordes ?? []) expect(() => Recorde.parse(r), r.id).not.toThrow();
+        for (const i of aluno.inscricoes ?? []) {
+          expect(() => Inscricao.parse(i), i.id).not.toThrow();
+          expect(
+            fx.eventos.some((e) => e.id === i.eventoId),
+            i.id,
+          ).toBe(true);
+        }
+      }
+      // O resumo do início é o mesmo WOD da tela de treino.
+      expect(fx.treinos).toHaveLength(fx.wods.length);
       for (const aluno of fx.alunos) {
         expect(
           pessoas.some((p) => p.id === aluno.contaId && p.academiaId === a.id),
