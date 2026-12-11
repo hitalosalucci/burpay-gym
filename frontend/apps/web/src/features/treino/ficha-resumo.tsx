@@ -7,7 +7,7 @@ import { useAgora } from '@/data/relogio/relogio.hooks';
 import { LinkAcademia } from '@/lib/endereco/link-academia';
 import { ErroDaTela } from '../aluno/estados';
 
-/** /treino na academia sem WOD: a ficha do aluno e o botão para treinar. */
+/** /workout na academia sem WOD: a ficha do aluno e o botão para treinar. */
 export function FichaDaSemana() {
   const agora = useAgora();
   const ficha = useFichaCompleta();
@@ -36,7 +36,7 @@ export function FichaDaSemana() {
           objeto="kettlebell"
           titulo="Sua ficha ainda não saiu"
           texto="O professor monta a ficha depois da avaliação. Fale com a recepção para agendar."
-          acao={<Button render={<LinkAcademia href="/agenda" />}>VER A AGENDA</Button>}
+          acao={<Button render={<LinkAcademia href="/schedule" />}>VER A AGENDA</Button>}
         />
       ) : (
         <>
@@ -78,7 +78,7 @@ export function FichaDaSemana() {
               );
             })}
           </ol>
-          <Button bloco className="mt-auto" render={<LinkAcademia href="/treino/ficha" />}>
+          <Button bloco className="mt-auto" render={<LinkAcademia href="/workout/program" />}>
             {execucao.data?.concluidaEm
               ? 'VER O TREINO DE HOJE'
               : execucao.data

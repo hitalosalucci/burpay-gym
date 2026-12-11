@@ -37,7 +37,7 @@ function haQuantoTempo(desde: string, agora: Date): string {
   return `há ${plural(Math.floor(meses / 12), 'ano', 'anos')}`;
 }
 
-/** /professor/alunos/[id]: frequência, saúde, notas, recordes e ficha (quadro professor/Aluno). */
+/** /coach/students/[id]: frequência, saúde, notas, recordes e ficha (quadro professor/Aluno). */
 export function AlunoParaEquipe({ contaId }: { contaId: string }) {
   const { academia } = useAcademiaAtual();
   const agora = useAgora();
@@ -47,7 +47,7 @@ export function AlunoParaEquipe({ contaId }: { contaId: string }) {
 
   return (
     <TelaInterna>
-      <TopoDaTela voltar="/professor/alunos" rotuloVoltar="Voltar para alunos" titulo="Aluno" />
+      <TopoDaTela voltar="/coach/students" rotuloVoltar="Voltar para alunos" titulo="Aluno" />
       {aluno.isPending ? (
         <Carregando rotulo="Carregando o aluno">
           <Skeleton className="h-16 w-full" />
@@ -65,7 +65,7 @@ export function AlunoParaEquipe({ contaId }: { contaId: string }) {
           objeto="cone"
           titulo="Aluno não encontrado"
           texto="A conta pode ter sido encerrada. Volte para a lista."
-          acao={<Button render={<LinkAcademia href="/professor/alunos" />}>VER ALUNOS</Button>}
+          acao={<Button render={<LinkAcademia href="/coach/students" />}>VER ALUNOS</Button>}
         />
       ) : (
         <>
@@ -154,7 +154,7 @@ export function AlunoParaEquipe({ contaId }: { contaId: string }) {
 
           {montaFicha ? (
             <div className="sticky bottom-0 mt-auto bg-bg pt-2 pb-1">
-              <Button bloco render={<LinkAcademia href={`/professor/alunos/${a.contaId}/ficha`} />}>
+              <Button bloco render={<LinkAcademia href={`/coach/students/${a.contaId}/program`} />}>
                 {a.temFicha ? 'EDITAR FICHA' : 'MONTAR FICHA'}
               </Button>
             </div>

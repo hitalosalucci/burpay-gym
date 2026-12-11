@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { useQueryState, parseAsStringLiteral } from 'nuqs';
+import { useQueryState } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import { MESES_DO_PERIODO, type DadosCartao, type Periodo, type Plano } from '@burpay/contracts';
 import { Banner, Button, Segmented, Skeleton, Carregando } from '@burpay/ui';
 import { Check, Escudo } from '@burpay/ui/icones';
@@ -31,8 +32,8 @@ export function Pagamento() {
   const fluxo = useFluxoDoCadastro();
   const vitrine = useVitrineDePlanos();
   const [etapa, setEtapa] = useQueryState(
-    'etapa',
-    parseAsStringLiteral(['pagar', 'pronto'] as const).withDefault('pagar'),
+    'step',
+    literalNaUrl(['pagar', 'pronto'] as const).withDefault('pagar'),
   );
   if (etapa === 'pronto' || fluxo.rascunho.plano?.tipo === 'recepcao') {
     return <Pronto />;
@@ -43,7 +44,7 @@ export function Pagamento() {
   return (
     <TelaDoPasso
       passo="pagamento"
-      voltar="/cadastro/plano"
+      voltar="/sign-up/plan"
       carregando={!temConta || fluxo.carregando || vitrine.isPending}
     >
       {escolha?.tipo === 'app' && plano ? (
@@ -63,7 +64,7 @@ export function Pagamento() {
             <Button
               variante="secundario"
               tamanho="pequeno"
-              render={<LinkAcademia href="/cadastro/plano" />}
+              render={<LinkAcademia href="/sign-up/plan" />}
             >
               Escolher plano
             </Button>
@@ -109,10 +110,7 @@ function Pagar({
           <h1 className="m-0 font-display text-[22px] font-extrabold uppercase">
             {plano.nome} · {NOME_DO_PERIODO[periodo]}
           </h1>
-          <LinkAcademia
-            href="/cadastro/plano"
-            className="text-[14px] font-semibold text-accent-ink"
-          >
+          <LinkAcademia href="/sign-up/plan" className="text-[14px] font-semibold text-accent-ink">
             Trocar
           </LinkAcademia>
         </div>
@@ -237,7 +235,7 @@ function Pronto() {
       </div>
       <Button
         bloco
-        render={<LinkAcademia href="/cadastro/notificacoes" onClick={() => descartar.mutate()} />}
+        render={<LinkAcademia href="/sign-up/notifications" onClick={() => descartar.mutate()} />}
       >
         CONTINUAR
       </Button>

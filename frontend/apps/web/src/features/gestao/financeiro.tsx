@@ -1,6 +1,7 @@
 'use client';
 
-import { parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs';
+import { parseAsString, useQueryStates } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import type { CobrancaNaGestao, ResumoFinanceiro } from '@burpay/contracts';
 import {
   Banner,
@@ -69,7 +70,7 @@ const vencimento = (c: CobrancaNaGestao) =>
       ? `até ${formatarData(c.vencimento)}`
       : formatarData(c.vencimento);
 
-/** /painel/financeiro: conta de recebimento, números do mês, histórico, formas e cobranças. */
+/** /dashboard/finance: conta de recebimento, números do mês, histórico, formas e cobranças. */
 export function FinanceiroTela() {
   const financeiro = useFinanceiro();
   const reenviar = useReenviarPix();
@@ -161,10 +162,13 @@ function Conteudo({
   enviar: (contaIds: string[] | null) => void;
   enviando: boolean;
 }) {
-  const [{ filtro, aluno }, setFiltros] = useQueryStates({
-    filtro: parseAsStringLiteral(FILTROS).withDefault('todas'),
-    aluno: parseAsString,
-  });
+  const [{ filtro, aluno }, setFiltros] = useQueryStates(
+    {
+      filtro: literalNaUrl(FILTROS).withDefault('todas'),
+      aluno: parseAsString,
+    },
+    { urlKeys: { filtro: 'filter', aluno: 'student' } },
+  );
   const pct = f.previstoCentavos ? Math.round((f.recebidoCentavos / f.previstoCentavos) * 100) : 0;
   const fim = `${ultimoDiaDoMes(f.mes)}T12:00:00-03:00`;
   const daPessoa = aluno ? f.cobrancas.filter((c) => c.contaId === aluno) : null;

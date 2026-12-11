@@ -1,6 +1,7 @@
 'use client';
 
-import { parseAsStringLiteral, useQueryState } from 'nuqs';
+import { useQueryState } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import type { ListaDaAula } from '@burpay/contracts';
 import {
   Button,
@@ -39,17 +40,17 @@ export function useSobreDaAula(l: ListaDaAula | null | undefined, prefixo: strin
   return `${prefixo} · ${nomeDaModalidade(academia, l.aula.modalidadeId)} · ${papel} ${l.aula.coach.apelido}`;
 }
 
-/** /professor/aulas/[id]: quem vem, o que pede atenção e o encaixe (quadro professor/Lista). */
+/** /coach/classes/[id]: quem vem, o que pede atenção e o encaixe (quadro professor/Lista). */
 export function ListaDaAulaTela({ aulaId }: { aulaId: string }) {
   const lista = useListaDaAula(aulaId);
   const agora = useAgora();
   const encaixa = usePode('checkin:encaixar');
-  const [folha, setFolha] = useQueryState('folha', parseAsStringLiteral(FOLHAS));
+  const [folha, setFolha] = useQueryState('sheet', literalNaUrl(FOLHAS));
   const l = lista.data;
   const sobre = useSobreDaAula(l, 'LISTA');
   const encerrada =
     !!l && (l.aula.chamada.situacao === 'fechada' || l.aula.chamada.situacao === 'nao-feita');
-  const voltar = '/professor';
+  const voltar = '/coach';
 
   return (
     <TelaInterna>
@@ -140,7 +141,7 @@ export function ListaDaAulaTela({ aulaId }: { aulaId: string }) {
             {l.modo === 'chamada' && l.aula.chamada.situacao !== 'antes' ? (
               <Button
                 bloco
-                render={<LinkAcademia href={`/professor/aulas/${l.aula.id}/chamada`} />}
+                render={<LinkAcademia href={`/coach/classes/${l.aula.id}/attendance`} />}
               >
                 {l.aula.chamada.situacao === 'aberta' ? 'FAZER A CHAMADA' : 'VER A CHAMADA'}
               </Button>

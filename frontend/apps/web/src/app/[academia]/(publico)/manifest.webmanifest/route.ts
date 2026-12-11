@@ -10,7 +10,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ academia: 
   // "/" no subdomínio, "/mare" no caminho. Sem barra no fim: o Next tira a barra com 308 e o
   // início sairia do escopo.
   const escopo = rotaDaAcademia(academia.endereco, '/');
-  const icone = (tipo: string) => rotaDaAcademia(academia.endereco, `/icones/${tipo}`);
+  const icone = (tipo: string) => rotaDaAcademia(academia.endereco, `/icons/${tipo}`);
   const fundo = coresPorTema[m.tema].bg;
   return Response.json(
     {

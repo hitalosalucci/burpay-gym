@@ -23,7 +23,7 @@ export function Saude() {
   return (
     <TelaDoPasso
       passo="saude"
-      voltar="/cadastro/meta"
+      voltar="/sign-up/goal"
       carregando={!temConta || fluxo.carregando || formulario.isPending}
     >
       <FormularioDeSaude pedirSaude={formulario.data?.pedirSaude ?? true} />

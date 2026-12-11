@@ -52,7 +52,7 @@ export interface DetalheDaAulaProps {
   aoCancelar?: () => void;
 }
 
-/** Conteúdo da aula para o aluno: na folha da agenda e em /aulas/[id]. */
+/** Conteúdo da aula para o aluno: na folha da agenda e em /classes/[id]. */
 export function DetalheDaAula({
   aula,
   detalhe,
@@ -293,18 +293,18 @@ export function DetalheDaAula({
               Cancelar check-in
             </Button>
             {aula.exigeConfirmacao && !aula.confirmada ? (
-              <Button render={<LinkAcademia href={`/aulas/${aula.id}/confirmar`} />}>
+              <Button render={<LinkAcademia href={`/classes/${aula.id}/confirm`} />}>
                 CONFIRMAR
               </Button>
             ) : (
-              <Button render={<LinkAcademia href="/treino" />}>VER O TREINO</Button>
+              <Button render={<LinkAcademia href="/workout" />}>VER O TREINO</Button>
             )}
           </div>
         ) : aula.estado === 'treinou' && academia.tipo === 'box' ? (
           <Button
             bloco
             icone={<Chama tamanho={20} />}
-            render={<LinkAcademia href={`/treino/resultado/${aula.id}`} />}
+            render={<LinkAcademia href={`/workout/result/${aula.id}`} />}
           >
             REGISTRAR RESULTADO
           </Button>

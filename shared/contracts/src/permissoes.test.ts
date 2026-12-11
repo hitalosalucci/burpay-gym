@@ -64,9 +64,9 @@ describe('pode()', () => {
 describe('areaInicial()', () => {
   it('leva cada perfil ao seu shell', () => {
     expect(areaInicial('aluno')).toBe('/');
-    expect(areaInicial('professor')).toBe('/professor');
-    expect(areaInicial('recepcao')).toBe('/recepcao');
-    expect(areaInicial('dono')).toBe('/painel');
+    expect(areaInicial('professor')).toBe('/coach');
+    expect(areaInicial('recepcao')).toBe('/front-desk');
+    expect(areaInicial('dono')).toBe('/dashboard');
     expect(areaInicial('superadmin')).toBe('/admin');
   });
 });

@@ -1,6 +1,7 @@
 'use client';
 
-import { parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs';
+import { parseAsString, useQueryStates } from 'nuqs';
+import { literalNaUrl, chavesNaUrl } from '@/lib/url/parametros';
 import type { BlocoDoTreino, TreinoDeHoje, VersaoDoTreino } from '@burpay/contracts';
 import { cargaPorPorcentagem } from '@burpay/contracts/regras';
 import { Button, Carregando, EmptyState, RankList, Segmented, Skeleton } from '@burpay/ui';
@@ -28,10 +29,10 @@ export const ROTULO_DA_VERSAO: Record<VersaoDoTreino, string> = {
 
 const parametros = {
   tipo: parseAsString,
-  versao: parseAsStringLiteral(VERSOES).withDefault('rx'),
+  versao: literalNaUrl(VERSOES).withDefault('rx'),
 };
 
-/** /treino: WOD do dia (box) ou a ficha (academia). */
+/** /workout: WOD do dia (box) ou a ficha (academia). */
 export function Treino() {
   const { academia } = useAcademiaAtual();
   return (
@@ -56,7 +57,10 @@ function Cabecalho() {
 function WodDoDia() {
   const { academia } = useAcademiaAtual();
   const hoje = useTreinoDeHoje();
-  const [q, setQ] = useQueryStates(parametros, { history: 'replace' });
+  const [q, setQ] = useQueryStates(parametros, {
+    history: 'replace',
+    urlKeys: chavesNaUrl(parametros),
+  });
 
   if (hoje.isPending) {
     return (
@@ -90,7 +94,7 @@ function WodDoDia() {
           objeto="kettlebell"
           titulo="O WOD de hoje ainda não saiu"
           texto="O coach publica na véspera, às 20h. Enquanto isso, garanta sua vaga."
-          acao={<Button render={<LinkAcademia href="/agenda" />}>VER A AGENDA</Button>}
+          acao={<Button render={<LinkAcademia href="/schedule" />}>VER A AGENDA</Button>}
         />
       </>
     );
@@ -151,7 +155,7 @@ function BlocoSimples({ bloco }: { bloco: BlocoDoTreino }) {
           </span>
         ) : (
           <LinkAcademia
-            href="/evolucao/recordes"
+            href="/progress/records"
             className="text-[14px] font-semibold text-accent-ink"
           >
             Registre seu 1RM de {c.movimento.toLowerCase()} para ver a carga
@@ -236,7 +240,7 @@ function Registrar({ treino }: { treino: TreinoDeHoje }) {
         <p className="m-0 text-center text-[14px] text-text-muted">
           Faça check-in numa aula de hoje para registrar o seu resultado.
         </p>
-        <Button bloco variante="secundario" render={<LinkAcademia href="/agenda" />}>
+        <Button bloco variante="secundario" render={<LinkAcademia href="/schedule" />}>
           VER AULAS DE HOJE
         </Button>
       </div>
@@ -253,7 +257,7 @@ function Registrar({ treino }: { treino: TreinoDeHoje }) {
     <Button
       bloco
       className="mt-auto"
-      render={<LinkAcademia href={`/treino/resultado/${minha.aulaId}`} />}
+      render={<LinkAcademia href={`/workout/result/${minha.aulaId}`} />}
     >
       {minha.registrado ? 'VER MEU RESULTADO' : 'REGISTRAR MEU RESULTADO'}
     </Button>

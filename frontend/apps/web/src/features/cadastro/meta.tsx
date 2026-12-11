@@ -40,8 +40,8 @@ export function Meta() {
   return (
     <TelaDoPasso
       passo="meta"
-      voltar="/cadastro/dados"
-      pular={{ href: '/cadastro/saude' }}
+      voltar="/sign-up/details"
+      pular={{ href: '/sign-up/health' }}
       carregando={!temConta || fluxo.carregando}
     >
       <EscolherMeta inicial={fluxo.rascunho.meta} />

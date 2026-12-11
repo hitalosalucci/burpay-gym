@@ -28,7 +28,7 @@ import { lerNumero, mascaraTempo } from '@/lib/mascaras';
 import { ErroDaTela, TelaInterna, TopoDaTela } from '../aluno/estados';
 import { ROTULO_DA_VERSAO } from './treino';
 
-/** /treino/resultado/[aulaId]: registrar o resultado do WOD e ver a turma. */
+/** /workout/result/[aulaId]: registrar o resultado do WOD e ver a turma. */
 export function Resultado({ aulaId }: { aulaId: string }) {
   const r = useResultadosDaAula(aulaId);
   const [editando, setEditando] = useState(false);
@@ -38,7 +38,7 @@ export function Resultado({ aulaId }: { aulaId: string }) {
   return (
     <TelaInterna>
       <TopoDaTela
-        voltar="/treino"
+        voltar="/workout"
         rotuloVoltar="Voltar para o treino"
         sobre={sobre}
         titulo="Seu resultado"
@@ -61,7 +61,7 @@ export function Resultado({ aulaId }: { aulaId: string }) {
           objeto="kettlebell"
           titulo="Esta aula não tem WOD"
           texto="Só dá para registrar resultado em aulas com WOD publicado."
-          acao={<Button render={<LinkAcademia href="/treino" />}>VER O TREINO</Button>}
+          acao={<Button render={<LinkAcademia href="/workout" />}>VER O TREINO</Button>}
         />
       ) : r.data.meu && !editando ? (
         <Salvo dados={r.data} wod={r.data.wod} aoCorrigir={() => setEditando(true)} />
@@ -305,7 +305,7 @@ function Salvo({
         </section>
       ) : null}
       <div className="mt-auto flex flex-col gap-2">
-        <Button bloco render={<LinkAcademia href="/evolucao/recordes" />}>
+        <Button bloco render={<LinkAcademia href="/progress/records" />}>
           VER MEUS RECORDES
         </Button>
         <Button bloco variante="fantasma" onClick={aoCorrigir}>

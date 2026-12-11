@@ -19,7 +19,7 @@ import { useBuscaDeAcademias } from '@/data/academias/academias.hooks';
 import { useSemInternet } from '@/data/rede/rede.hooks';
 import { urlDaAcademia } from '@/lib/endereco/endereco';
 
-const urlDeEntrada = (a: AcademiaPublica) => urlDaAcademia(a.endereco, '/boas-vindas');
+const urlDeEntrada = (a: AcademiaPublica) => urlDaAcademia(a.endereco, '/welcome');
 
 function LinhaDaAcademia({
   academia,
@@ -108,8 +108,8 @@ export interface EncontreProps {
 
 /** Encontre seu box: só no domínio principal, para quem chega sem o link do box. */
 export function Encontre({ naoEncontrado }: EncontreProps) {
-  const [codigo, setCodigo] = useQueryState('codigo', parseAsString.withDefault(''));
-  const [termo, setTermo] = useQueryState('busca', parseAsString.withDefault(''));
+  const [codigo, setCodigo] = useQueryState('code', parseAsString.withDefault(''));
+  const [termo, setTermo] = useQueryState('search', parseAsString.withDefault(''));
   const codigoAdiado = useDeferredValue(codigo);
   const semInternet = useSemInternet();
   const porCodigo = useBuscaDeAcademias(codigoAdiado);

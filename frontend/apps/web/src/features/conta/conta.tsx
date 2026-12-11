@@ -3,7 +3,8 @@
 import type { ReactNode } from 'react';
 import type { CorAvatar, StatusAssinatura } from '@burpay/contracts';
 import { useRouter } from 'next/navigation';
-import { parseAsStringLiteral, useQueryState } from 'nuqs';
+import { useQueryState } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import { Avatar, Button, Carregando, Sheet, Skeleton, StatusChip, useToast } from '@burpay/ui';
 import { Ajuda, Avancar, Chama, Estrela, Halter, Pessoa, Sino, Trocar } from '@burpay/ui/icones';
 import { formatarData, formatarMesPorExtenso, formatarReais } from '@burpay/ui/formatos';
@@ -20,7 +21,7 @@ import { CascaDoAluno } from '../aluno/casca';
 import { ROTULO_DO_PERIODO, meioDia } from '../plano/apresentacao';
 import { NOME_DO_PERFIL } from '@/lib/acesso';
 
-/** /conta: quem você é, seu plano e as opções da conta. */
+/** /account: quem você é, seu plano e as opções da conta. */
 export function Conta() {
   const { academia } = useAcademiaAtual();
   const sessao = useSessao();
@@ -32,7 +33,7 @@ export function Conta() {
   const router = useRouter();
   const rota = useRotaDaAcademia();
   const { mostrar } = useToast();
-  const [folha, setFolha] = useQueryState('folha', parseAsStringLiteral(['ajuda'] as const));
+  const [folha, setFolha] = useQueryState('sheet', literalNaUrl(['ajuda'] as const));
   const s = sessao.data;
   const inscricoes = eventos.data?.filter((e) => e.minhaInscricao).length ?? 0;
 
@@ -59,22 +60,22 @@ export function Conta() {
       <ResumoDoPlano />
 
       <nav aria-label="Opções da conta" className="flex flex-col">
-        <Linha para="/conta/dados" icone={<Pessoa tamanho={20} />} rotulo="Meus dados" />
+        <Linha para="/account/details" icone={<Pessoa tamanho={20} />} rotulo="Meus dados" />
         <Linha
-          para="/conta/meta"
+          para="/account/goal"
           icone={<Chama tamanho={20} />}
           rotulo="Meta semanal"
           valor={semana.data ? `${semana.data.meta} treinos` : undefined}
         />
-        <Linha para="/conta/preferencias" icone={<Sino tamanho={20} />} rotulo="Notificações" />
+        <Linha para="/account/preferences" icone={<Sino tamanho={20} />} rotulo="Notificações" />
         <Linha
-          para="/evolucao/recordes"
+          para="/progress/records"
           icone={<Halter tamanho={20} />}
           rotulo="Recordes"
           valor={recordes.data?.length ? String(recordes.data.length) : undefined}
         />
         <Linha
-          para="/eventos"
+          para="/events"
           icone={<Estrela tamanho={20} />}
           rotulo="Eventos"
           valor={
@@ -83,7 +84,7 @@ export function Conta() {
         />
         {s && s.perfis.length > 1 ? (
           <Linha
-            para="/conta/perfil"
+            para="/account/profile"
             icone={<Trocar tamanho={20} />}
             rotulo="Trocar de perfil"
             valor={NOME_DO_PERFIL[s.perfilAtivo as keyof typeof NOME_DO_PERFIL]}
@@ -109,7 +110,7 @@ export function Conta() {
         carregando={sair.isPending}
         onClick={() =>
           sair.mutate(undefined, {
-            onSuccess: () => router.replace(rota('/entrar')),
+            onSuccess: () => router.replace(rota('/sign-in')),
             onError: (e) => mostrar({ texto: textoDoErro(e), tom: 'erro' }),
           })
         }
@@ -187,7 +188,7 @@ function ResumoDoPlano() {
     return (
       <section className="flex items-center justify-between gap-3 rounded-card border border-solid border-border bg-surface p-4">
         <span className="font-semibold">Você está sem plano</span>
-        <Button tamanho="pequeno" render={<LinkAcademia href="/cadastro/plano" />}>
+        <Button tamanho="pequeno" render={<LinkAcademia href="/sign-up/plan" />}>
           ESCOLHER
         </Button>
       </section>
@@ -230,14 +231,14 @@ function ResumoDoPlano() {
       </span>
       <span className="text-[14px] text-text-muted">{linha}</span>
       <div className="flex gap-2 pt-1.5">
-        <Button tamanho="pequeno" render={<LinkAcademia href="/plano" />}>
+        <Button tamanho="pequeno" render={<LinkAcademia href="/plan" />}>
           {a.status === 'atrasada' || a.status === 'bloqueada' ? 'PAGAR AGORA' : 'VER PLANO'}
         </Button>
         {a.status === 'ativa' ? (
           <Button
             tamanho="pequeno"
             variante="secundario"
-            render={<LinkAcademia href="/plano/trocar" />}
+            render={<LinkAcademia href="/plan/change" />}
           >
             Subir de plano
           </Button>

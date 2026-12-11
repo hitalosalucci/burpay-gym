@@ -37,7 +37,7 @@ const SEM_PLANO = 'app';
 const SEM_AULA = 'nenhuma';
 
 /**
- * /recepcao/cadastro: o básico no balcão e o convite pelo WhatsApp (quadro recepcao/Cadastro).
+ * /front-desk/sign-up: o básico no balcão e o convite pelo WhatsApp (quadro recepcao/Cadastro).
  * O aluno termina pelo celular: confirma o número, responde saúde e termos e paga.
  */
 export function CadastroNoBalcaoTela() {
@@ -45,7 +45,7 @@ export function CadastroNoBalcaoTela() {
   return (
     <TelaInterna>
       <TopoDaTela
-        voltar="/recepcao"
+        voltar="/front-desk"
         rotuloVoltar="Voltar para o balcão"
         sobre="Recepção"
         titulo="Novo aluno"

@@ -26,9 +26,9 @@ const TAMANHOS: Record<string, { lado: number; margem: number }> = {
  */
 export async function GET(
   _: Request,
-  { params }: { params: Promise<{ academia: string; tipo: string }> },
+  { params }: { params: Promise<{ academia: string; type: string }> },
 ) {
-  const { academia: slug, tipo } = await params;
+  const { academia: slug, type: tipo } = await params;
   const t = TAMANHOS[tipo];
   const academia = await academiaDoServidor(slug);
   if (!t || !academia) return new Response('Não encontrado', { status: 404 });

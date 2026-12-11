@@ -1,7 +1,8 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
-import { parseAsStringLiteral, useQueryStates } from 'nuqs';
+import { useQueryStates } from 'nuqs';
+import { literalNaUrl, chavesNaUrl } from '@/lib/url/parametros';
 import type { CategoriaDeRecorde, Recorde, UnidadeDeRecorde } from '@burpay/contracts';
 import { lerTempo } from '@burpay/contracts/regras';
 import {
@@ -40,17 +41,20 @@ const UNIDADE_PADRAO: Record<CategoriaDeRecorde, UnidadeDeRecorde> = {
 };
 
 const parametros = {
-  categoria: parseAsStringLiteral(CATEGORIAS).withDefault('forca'),
-  novo: parseAsStringLiteral(['1'] as const),
+  categoria: literalNaUrl(CATEGORIAS).withDefault('forca'),
+  novo: literalNaUrl(['1'] as const),
 };
 
 const dataDe = (iso: string) => `${iso}T12:00:00-03:00`;
 
-/** /evolucao/recordes: recordes pessoais por categoria, com o último em destaque. */
+/** /progress/records: recordes pessoais por categoria, com o último em destaque. */
 export function Recordes() {
   const recordes = useRecordes();
   const agora = useAgora();
-  const [q, setQ] = useQueryStates(parametros, { history: 'replace' });
+  const [q, setQ] = useQueryStates(parametros, {
+    history: 'replace',
+    urlKeys: chavesNaUrl(parametros),
+  });
   const lista = recordes.data ?? [];
   const ultimo = [...lista].sort((a, b) => b.data.localeCompare(a.data))[0];
   const daCategoria = lista
@@ -60,7 +64,7 @@ export function Recordes() {
   return (
     <TelaInterna>
       <TopoDaTela
-        voltar="/evolucao"
+        voltar="/progress"
         rotuloVoltar="Voltar para evolução"
         titulo="Recordes"
         acao={

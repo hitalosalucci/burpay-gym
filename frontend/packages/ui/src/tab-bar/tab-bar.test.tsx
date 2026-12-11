@@ -5,10 +5,10 @@ import { TabBar, type PropsDoLink } from './index';
 
 const ITENS = [
   { rotulo: 'Início', icone: Inicio, href: '/' },
-  { rotulo: 'Agenda', icone: Agenda, href: '/agenda', atual: true },
-  { rotulo: 'Treino', icone: Treino, href: '/treino' },
-  { rotulo: 'Evolução', icone: Evolucao, href: '/evolucao' },
-  { rotulo: 'Conta', icone: Pessoa, href: '/conta' },
+  { rotulo: 'Agenda', icone: Agenda, href: '/schedule', atual: true },
+  { rotulo: 'Treino', icone: Treino, href: '/workout' },
+  { rotulo: 'Evolução', icone: Evolucao, href: '/progress' },
+  { rotulo: 'Conta', icone: Pessoa, href: '/account' },
 ];
 
 describe('TabBar', () => {
@@ -25,7 +25,7 @@ describe('TabBar', () => {
     render(<TabBar itens={ITENS} link={Link} />);
     expect(screen.getByRole('link', { name: 'Treino' })).toHaveAttribute(
       'href',
-      '/usinabox/treino',
+      '/usinabox/workout',
     );
   });
 });

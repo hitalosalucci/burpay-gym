@@ -20,35 +20,35 @@ const resolver = (host: string, caminho: string, busca = '', dominio = PROD) =>
 
 describe('resolverRequisicao: tabela do ADR 0004', () => {
   it('subdomínio de academia em modo subdomínio: serve com rewrite', () => {
-    expect(resolver('usinabox.burpay.app', '/agenda')).toEqual({
+    expect(resolver('usinabox.burpay.app', '/schedule')).toEqual({
       tipo: 'academia',
       endereco: usina,
-      rota: '/agenda',
+      rota: '/schedule',
       reescrever: true,
     });
   });
 
   it('subdomínio de academia em modo caminho: 308 para o caminho', () => {
-    expect(resolver('mare.burpay.app', '/agenda', '?dia=2026-12-10')).toEqual({
+    expect(resolver('mare.burpay.app', '/schedule', '?day=2026-12-10')).toEqual({
       tipo: 'redirecionar',
-      url: 'https://burpay.app/mare/agenda?dia=2026-12-10',
+      url: 'https://burpay.app/mare/schedule?day=2026-12-10',
       status: 308,
     });
   });
 
   it('caminho de academia em modo subdomínio: 308 para o subdomínio', () => {
-    expect(resolver('burpay.app', '/usinabox/agenda')).toEqual({
+    expect(resolver('burpay.app', '/usinabox/schedule')).toEqual({
       tipo: 'redirecionar',
-      url: 'https://usinabox.burpay.app/agenda',
+      url: 'https://usinabox.burpay.app/schedule',
       status: 308,
     });
   });
 
   it('caminho de academia em modo caminho: serve como está', () => {
-    expect(resolver('burpay.app', '/mare/agenda')).toEqual({
+    expect(resolver('burpay.app', '/mare/schedule')).toEqual({
       tipo: 'academia',
       endereco: mare,
-      rota: '/agenda',
+      rota: '/schedule',
       reescrever: false,
     });
     expect(resolver('burpay.app', '/mare')).toMatchObject({ tipo: 'academia', rota: '/' });
@@ -72,10 +72,10 @@ describe('resolverRequisicao: tabela do ADR 0004', () => {
   });
 
   it('admin.burpay.app vai para a área do super-admin', () => {
-    expect(resolver('admin.burpay.app', '/cobranca')).toEqual({ tipo: 'admin', rota: '/cobranca' });
-    expect(resolver('burpay.app', '/admin/saude')).toEqual({
+    expect(resolver('admin.burpay.app', '/billing')).toEqual({ tipo: 'admin', rota: '/billing' });
+    expect(resolver('burpay.app', '/admin/health')).toEqual({
       tipo: 'redirecionar',
-      url: 'https://admin.burpay.app/saude',
+      url: 'https://admin.burpay.app/health',
       status: 308,
     });
   });
@@ -103,9 +103,9 @@ describe('resolverRequisicao: tabela do ADR 0004', () => {
       tipo: 'academia',
       reescrever: true,
     });
-    expect(resolver('mare.localhost:3000', '/agenda', '', DEV)).toEqual({
+    expect(resolver('mare.localhost:3000', '/schedule', '', DEV)).toEqual({
       tipo: 'redirecionar',
-      url: 'http://localhost:3000/mare/agenda',
+      url: 'http://localhost:3000/mare/schedule',
       status: 308,
     });
     expect(resolver('admin.localhost:3000', '/', '', DEV)).toEqual({ tipo: 'admin', rota: '/' });
@@ -115,15 +115,15 @@ describe('resolverRequisicao: tabela do ADR 0004', () => {
 
 describe('rotaDaAcademia e urlDaAcademia', () => {
   it('nunca monta link à mão: subdomínio sem prefixo, caminho com o slug', () => {
-    expect(rotaDaAcademia(usina, '/agenda')).toBe('/agenda');
+    expect(rotaDaAcademia(usina, '/schedule')).toBe('/schedule');
     expect(rotaDaAcademia(usina, '/')).toBe('/');
-    expect(rotaDaAcademia(mare, '/agenda?dia=2026-12-10')).toBe('/mare/agenda?dia=2026-12-10');
+    expect(rotaDaAcademia(mare, '/schedule?day=2026-12-10')).toBe('/mare/schedule?day=2026-12-10');
     expect(rotaDaAcademia(mare, '/')).toBe('/mare');
-    expect(rotaDaAcademia(mare, 'agenda')).toBe('/mare/agenda');
+    expect(rotaDaAcademia(mare, 'schedule')).toBe('/mare/schedule');
   });
 
   it('url completa para ir de uma origem a outra', () => {
-    expect(urlDaAcademia(usina, '/agenda', PROD)).toBe('https://usinabox.burpay.app/agenda');
+    expect(urlDaAcademia(usina, '/schedule', PROD)).toBe('https://usinabox.burpay.app/schedule');
     expect(urlDaAcademia(mare, '/', DEV)).toBe('http://localhost:3000/mare');
   });
 });
@@ -138,9 +138,9 @@ describe('protocoloDoDominio', () => {
 
   it('subdomínio pelo IP da rede resolve a academia', () => {
     const REDE: Dominio = { raiz: '192.168.1.13.nip.io:3000', protocolo: 'http' };
-    expect(resolver('usinabox.192.168.1.13.nip.io:3000', '/agenda', '', REDE)).toMatchObject({
+    expect(resolver('usinabox.192.168.1.13.nip.io:3000', '/schedule', '', REDE)).toMatchObject({
       tipo: 'academia',
-      rota: '/agenda',
+      rota: '/schedule',
     });
     expect(urlDaAcademia(usina, '/', REDE)).toBe('http://usinabox.192.168.1.13.nip.io:3000/');
   });
@@ -148,12 +148,12 @@ describe('protocoloDoDominio', () => {
 
 describe('rotas públicas', () => {
   it('abrem sem sessão', () => {
-    for (const r of ['/boas-vindas', '/entrar', '/convite/ABC', '/cadastro/conta', '/instalar']) {
+    for (const r of ['/welcome', '/sign-in', '/invite/ABC', '/sign-up/account', '/install']) {
       expect(ehRotaPublica(r), r).toBe(true);
     }
   });
   it('o resto exige sessão', () => {
-    for (const r of ['/', '/agenda', '/painel', '/entrarx', '/professor']) {
+    for (const r of ['/', '/schedule', '/dashboard', '/entrarx', '/coach']) {
       expect(ehRotaPublica(r), r).toBe(false);
     }
   });

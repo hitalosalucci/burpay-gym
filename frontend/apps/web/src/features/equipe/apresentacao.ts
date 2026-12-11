@@ -85,6 +85,6 @@ export function linhaDaAula(a: AulaDaEquipe, agora: Date, modo: 'checkin' | 'cha
 /** Para onde o card leva: chamada (modo B, depois que começa) ou a lista da aula. */
 export function rotaDaAula(a: AulaDaEquipe, modo: 'checkin' | 'chamada'): string {
   return modo === 'chamada' && a.chamada.situacao !== 'antes'
-    ? `/professor/aulas/${a.id}/chamada`
-    : `/professor/aulas/${a.id}`;
+    ? `/coach/classes/${a.id}/attendance`
+    : `/coach/classes/${a.id}`;
 }

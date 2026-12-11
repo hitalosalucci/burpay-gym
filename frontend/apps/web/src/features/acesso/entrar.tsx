@@ -35,7 +35,7 @@ function useContagem(inicio: number, ligado: boolean) {
 export function Entrar() {
   const { academia } = useAcademiaAtual();
   const rota = useRotaDaAcademia();
-  const [volta] = useQueryState('volta', parseAsString);
+  const [volta] = useQueryState('next', parseAsString);
   const [login, setLogin] = useState('');
   const [mascara, setMascara] = useState<string | null>(null);
   const [codigo, setCodigo] = useState('');
@@ -177,7 +177,7 @@ export function Entrar() {
 
       <p className="m-0 text-center text-[15px] text-text-muted">
         Primeira vez na {academia.marca.nomeCurto}?{' '}
-        <LinkAcademia href="/cadastro/conta" className="font-semibold text-accent-ink">
+        <LinkAcademia href="/sign-up/account" className="font-semibold text-accent-ink">
           Criar conta
         </LinkAcademia>
       </p>

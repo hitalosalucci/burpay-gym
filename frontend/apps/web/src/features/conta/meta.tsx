@@ -13,13 +13,13 @@ import { useRouter } from 'next/navigation';
 import { ErroDaTela, TelaInterna, TopoDaTela } from '../aluno/estados';
 import { META_MAX, META_MIN, QuadroDaMeta } from '../cadastro/meta';
 
-/** /conta/meta: meta semanal, nunca acima do limite do plano. */
+/** /account/goal: meta semanal, nunca acima do limite do plano. */
 export function MetaSemanal() {
   const semana = useSemana();
   const meu = useMeuPlano();
   return (
     <TelaInterna>
-      <TopoDaTela voltar="/conta" rotuloVoltar="Voltar para a conta" titulo="Meta semanal" />
+      <TopoDaTela voltar="/account" rotuloVoltar="Voltar para a conta" titulo="Meta semanal" />
       {semana.isPending || meu.isPending ? (
         <Carregando rotulo="Carregando sua meta">
           <Skeleton className="h-12 w-3/4" />
@@ -62,7 +62,7 @@ function Editar({ inicial }: { inicial: number }) {
       {limite?.tipo === 'semana' ? (
         <Banner tom="info" titulo={`Seu plano vai até ${limite.aulas} por semana.`}>
           Para treinar mais,{' '}
-          <LinkAcademia href="/plano/trocar" className="font-semibold text-accent-ink">
+          <LinkAcademia href="/plan/change" className="font-semibold text-accent-ink">
             suba de plano
           </LinkAcademia>
           .
@@ -76,7 +76,7 @@ function Editar({ inicial }: { inicial: number }) {
           salvar.mutate(meta, {
             onSuccess: () => {
               mostrar({ texto: `Meta salva: ${meta} treinos por semana.`, tom: 'sucesso' });
-              router.push(rota('/conta'));
+              router.push(rota('/account'));
             },
             onError: (e) => mostrar({ texto: textoDoErro(e), tom: 'erro' }),
           })

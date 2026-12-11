@@ -34,8 +34,8 @@ function normalizar(caminho: string): string {
 
 /**
  * Caminho visível de uma rota interna da academia.
- * `rotaDaAcademia(usina, '/agenda')` → `/agenda` (subdomínio);
- * `rotaDaAcademia(mare, '/agenda')` → `/mare/agenda` (caminho).
+ * `rotaDaAcademia(usina, '/schedule')` → `/schedule` (subdomínio);
+ * `rotaDaAcademia(mare, '/schedule')` → `/mare/agenda` (caminho).
  */
 export function rotaDaAcademia(
   endereco: Pick<EnderecoAcademia, 'slug' | 'modo'>,
@@ -151,13 +151,13 @@ export function resolverRequisicao(
 
 /** Rotas da academia abertas sem sessão. */
 const ROTAS_PUBLICAS = [
-  '/boas-vindas',
-  '/entrar',
-  '/convite',
-  '/cadastro',
-  '/instalar',
+  '/welcome',
+  '/sign-in',
+  '/invite',
+  '/sign-up',
+  '/install',
   '/manifest.webmanifest',
-  '/icones',
+  '/icons',
 ];
 
 export function ehRotaPublica(rota: string): boolean {

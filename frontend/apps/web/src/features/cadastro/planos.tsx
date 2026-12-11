@@ -44,7 +44,7 @@ export function Planos() {
     vitrine.isPending ||
     (!!fluxo.rascunho.conviteCodigo && convite.isPending);
   return (
-    <TelaDoPasso passo="plano" voltar="/cadastro/saude" carregando={carregando}>
+    <TelaDoPasso passo="plano" voltar="/sign-up/health" carregando={carregando}>
       {vitrine.isError ? (
         <Banner
           tom="perigo"

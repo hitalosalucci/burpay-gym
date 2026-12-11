@@ -16,7 +16,7 @@ import { modalidadeDa, nomeDoCoach } from '../agenda/apresentacao';
 import { Carimbo } from '../agenda/carimbo.movimento';
 import { TopoDaAula } from './topo';
 
-/** /aulas/[id]/confirmar: confirmação obrigatória na véspera, nos horários que o dono marcou. */
+/** /classes/[id]/confirm: confirmação obrigatória na véspera, nos horários que o dono marcou. */
 export function Confirmar({ aulaId }: { aulaId: string }) {
   const aula = useAula(aulaId);
   return (
@@ -45,7 +45,7 @@ export function Confirmar({ aulaId }: { aulaId: string }) {
           objeto="cone"
           titulo="Aula não encontrada"
           texto="Ela pode ter saído da agenda."
-          acao={<Button render={<LinkAcademia href="/agenda" />}>VER A AGENDA</Button>}
+          acao={<Button render={<LinkAcademia href="/schedule" />}>VER A AGENDA</Button>}
         />
       ) : (
         <Pergunta aula={aula.data} />
@@ -110,7 +110,7 @@ function Pergunta({ aula }: { aula: AulaParaAluno }) {
         <p className="m-0 text-[15px] leading-[1.45] text-text-muted">
           Obrigado por avisar. Não conta como falta.
         </p>
-        <Button bloco className="mt-6" render={<LinkAcademia href="/agenda" />}>
+        <Button bloco className="mt-6" render={<LinkAcademia href="/schedule" />}>
           VER A AGENDA
         </Button>
         <Button
@@ -136,7 +136,7 @@ function Pergunta({ aula }: { aula: AulaParaAluno }) {
             ? 'Esta aula não pede confirmação. Seu check-in está feito.'
             : 'Você não tem check-in nesta aula.'
         }
-        acao={<Button render={<LinkAcademia href={`/aulas/${aula.id}`} />}>VER A AULA</Button>}
+        acao={<Button render={<LinkAcademia href={`/classes/${aula.id}`} />}>VER A AULA</Button>}
       />
     );
   }
@@ -147,7 +147,7 @@ function Pergunta({ aula }: { aula: AulaParaAluno }) {
         objeto="cone"
         titulo="A confirmação fechou"
         texto="Sua vaga foi para a fila. Se ainda quiser ir, entre na fila pela agenda."
-        acao={<Button render={<LinkAcademia href={`/aulas/${aula.id}`} />}>VER A AULA</Button>}
+        acao={<Button render={<LinkAcademia href={`/classes/${aula.id}`} />}>VER A AULA</Button>}
       />
     );
   }

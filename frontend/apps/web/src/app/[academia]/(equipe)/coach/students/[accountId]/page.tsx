@@ -4,9 +4,9 @@ import { AlunoParaEquipe } from '@/features/equipe/aluno';
 export default async function PaginaAluno({
   params,
 }: {
-  params: Promise<{ academia: string; contaId: string }>;
+  params: Promise<{ academia: string; accountId: string }>;
 }) {
-  const { academia, contaId } = await params;
+  const { academia, accountId: contaId } = await params;
   return (
     <GuardaDePermissao slug={academia} permissao="alunos:ver" nome="Alunos">
       <AlunoParaEquipe contaId={contaId} />

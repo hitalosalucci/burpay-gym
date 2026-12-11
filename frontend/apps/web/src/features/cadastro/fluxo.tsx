@@ -19,19 +19,19 @@ export const PASSOS: Record<
   Exclude<PassoCadastro, 'pronto' | 'notificacoes'>,
   { numero: number; rota: string; nome?: string }
 > = {
-  conta: { numero: 1, rota: '/cadastro/conta' },
-  codigo: { numero: 2, rota: '/cadastro/conta?etapa=codigo' },
-  dados: { numero: 3, rota: '/cadastro/dados', nome: 'Seus dados' },
-  meta: { numero: 4, rota: '/cadastro/meta' },
-  saude: { numero: 5, rota: '/cadastro/saude', nome: 'Saúde e termos' },
-  plano: { numero: 6, rota: '/cadastro/plano', nome: 'Plano' },
-  pagamento: { numero: 7, rota: '/cadastro/pagamento', nome: 'Pagamento' },
+  conta: { numero: 1, rota: '/sign-up/account' },
+  codigo: { numero: 2, rota: '/sign-up/account?step=code' },
+  dados: { numero: 3, rota: '/sign-up/details', nome: 'Seus dados' },
+  meta: { numero: 4, rota: '/sign-up/goal' },
+  saude: { numero: 5, rota: '/sign-up/health', nome: 'Saúde e termos' },
+  plano: { numero: 6, rota: '/sign-up/plan', nome: 'Plano' },
+  pagamento: { numero: 7, rota: '/sign-up/payment', nome: 'Pagamento' },
 };
 export const TOTAL_DE_PASSOS = 7;
 
 export function rotaDoPasso(passo: PassoCadastro): string {
-  if (passo === 'pronto') return '/cadastro/pagamento?etapa=pronto';
-  if (passo === 'notificacoes') return '/cadastro/notificacoes';
+  if (passo === 'pronto') return '/sign-up/payment?step=done';
+  if (passo === 'notificacoes') return '/sign-up/notifications';
   return PASSOS[passo].rota;
 }
 
@@ -63,7 +63,7 @@ export function usePrecisaDeConta(): boolean {
   const router = useRouter();
   const rota = useRotaDaAcademia();
   useEffect(() => {
-    if (!isPending && !sessao) router.replace(rota('/cadastro/conta'));
+    if (!isPending && !sessao) router.replace(rota('/sign-up/account'));
   }, [isPending, sessao, router, rota]);
   return !!sessao;
 }

@@ -1,5 +1,6 @@
 'use client';
 
+import { valorNaUrl } from '@/lib/url/parametros';
 import { useRouter } from 'next/navigation';
 import type { AulaParaAluno } from '@burpay/contracts';
 import { diaISO, proximaAula } from '@burpay/contracts/regras';
@@ -50,7 +51,7 @@ function saudacao(agora: Date): string {
 
 /** Rota da agenda com a folha da aula aberta. */
 export function rotaDaFolha(aula: Pick<AulaParaAluno, 'id' | 'inicio'>, folha?: 'quem') {
-  return `/agenda?dia=${diaISO(aula.inicio)}&aula=${aula.id}${folha ? `&folha=${folha}` : ''}`;
+  return `/schedule?day=${diaISO(aula.inicio)}&class=${aula.id}${folha ? `&sheet=${valorNaUrl(folha)}` : ''}`;
 }
 
 /** Início do aluno: próxima aula com check-in, semana, e WOD (box) ou ficha (academia). */
@@ -89,7 +90,7 @@ function Cabecalho() {
         </h1>
       </div>
       <LinkAcademia
-        href="/avisos"
+        href="/notices"
         aria-label={novos ? `Avisos, ${plural(novos, 'novo', 'novos')}` : 'Avisos'}
         className="relative flex size-11 shrink-0 items-center justify-center rounded-ctl border border-solid border-border bg-surface text-text"
       >
@@ -118,7 +119,7 @@ function Destaque() {
         icone={Cartao}
         titulo={a.status === 'bloqueada' ? 'Check-in bloqueado.' : 'Mensalidade atrasada.'}
         acao={
-          <Button variante="secundario" tamanho="pequeno" render={<LinkAcademia href="/plano" />}>
+          <Button variante="secundario" tamanho="pequeno" render={<LinkAcademia href="/plan" />}>
             Pagar agora
           </Button>
         }
@@ -140,7 +141,7 @@ function Destaque() {
               : `Mensalidade vence em ${plural(faltam, 'dia', 'dias')}`
           }
           contexto={preco ? formatarReais(preco.totalCentavos) : undefined}
-          render={<LinkAcademia href="/plano" />}
+          render={<LinkAcademia href="/plan" />}
         />
       );
     }
@@ -153,7 +154,7 @@ function Destaque() {
       titulo={d.titulo}
       contexto={d.quando}
       render={
-        <LinkAcademia href={d.categoria === 'evento' ? `/eventos/${d.id}` : `/avisos/${d.id}`} />
+        <LinkAcademia href={d.categoria === 'evento' ? `/events/${d.id}` : `/notices/${d.id}`} />
       }
     />
   );
@@ -204,7 +205,7 @@ function ProximaAula() {
           PRÓXIMA AULA
         </span>
         <p className="m-0 text-[17px] font-semibold">Sem aulas abertas hoje e amanhã.</p>
-        <Button variante="secundario" render={<LinkAcademia href="/agenda" />}>
+        <Button variante="secundario" render={<LinkAcademia href="/schedule" />}>
           Ver a agenda
         </Button>
       </section>
@@ -290,7 +291,7 @@ function ProximaAula() {
         </Button>
       ) : aula.estado === 'checkin_feito' ? (
         aula.exigeConfirmacao && !aula.confirmada ? (
-          <Button bloco render={<LinkAcademia href={`/aulas/${aula.id}/confirmar`} />}>
+          <Button bloco render={<LinkAcademia href={`/classes/${aula.id}/confirm`} />}>
             CONFIRMAR PRESENÇA
           </Button>
         ) : (
@@ -337,7 +338,7 @@ function ProximaAula() {
         ) : null}
       </p>
       <LinkAcademia
-        href="/agenda"
+        href="/schedule"
         className="self-center text-[14px] font-semibold text-accent-ink"
       >
         Ver outros horários
@@ -359,7 +360,7 @@ function SuaSemana() {
   const s = semana.data;
   return (
     <LinkAcademia
-      href="/agenda"
+      href="/schedule"
       aria-label={`Sua semana: ${s.feitos} de ${s.meta} treinos. Abrir agenda`}
       className="rounded-card border border-solid border-border bg-surface px-4 py-3.5 text-text no-underline"
     >
@@ -395,7 +396,7 @@ function WodDeHoje() {
   const w = wod.data;
   return (
     <LinkAcademia
-      href="/treino"
+      href="/workout"
       aria-label="Ver WOD de hoje"
       className="flex flex-col gap-1.5 rounded-card border border-solid border-border bg-surface px-4 py-3.5 text-text no-underline"
     >
@@ -432,7 +433,7 @@ function FichaDeHoje() {
   const f = ficha.data;
   return (
     <LinkAcademia
-      href="/treino/ficha"
+      href="/workout/program"
       className="flex flex-col gap-1.5 rounded-card bg-text px-4 py-3.5 text-bg no-underline"
     >
       <div className="flex items-center justify-between gap-2">

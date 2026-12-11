@@ -14,7 +14,7 @@ import {
   tituloDaConquista,
 } from './apresentacao';
 
-/** /evolucao/conquistas/[id]: comemoração da conquista, com a anilha na cor do nível. */
+/** /progress/achievements/[id]: comemoração da conquista, com a anilha na cor do nível. */
 export function ConquistaDesbloqueada({ id }: { id: string }) {
   const { academia } = useAcademiaAtual();
   const q = useConquista(id);
@@ -39,7 +39,7 @@ export function ConquistaDesbloqueada({ id }: { id: string }) {
   return (
     <TelaInterna>
       <header className="flex justify-end">
-        <IconButton rotulo="Fechar" render={<LinkAcademia href="/evolucao" />}>
+        <IconButton rotulo="Fechar" render={<LinkAcademia href="/progress" />}>
           <Fechar tamanho={20} />
         </IconButton>
       </header>
@@ -63,7 +63,7 @@ export function ConquistaDesbloqueada({ id }: { id: string }) {
               ? 'Ela pode ter saído do catálogo.'
               : `A ${academia.marca.nomeCurto} não usa conquistas.`
           }
-          acao={<Button render={<LinkAcademia href="/evolucao" />}>VER MINHA EVOLUÇÃO</Button>}
+          acao={<Button render={<LinkAcademia href="/progress" />}>VER MINHA EVOLUÇÃO</Button>}
         />
       ) : (
         <>
@@ -109,7 +109,7 @@ export function ConquistaDesbloqueada({ id }: { id: string }) {
                 COMPARTILHAR NO STORY
               </Button>
             ) : null}
-            <Button bloco variante="fantasma" render={<LinkAcademia href="/evolucao" />}>
+            <Button bloco variante="fantasma" render={<LinkAcademia href="/progress" />}>
               Ver todas as conquistas
             </Button>
           </div>

@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { parseAsInteger, parseAsStringLiteral, useQueryState } from 'nuqs';
+import { parseAsInteger, useQueryState } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import type { AulaDaEquipe, DiaDoProfessor } from '@burpay/contracts';
 import { diaISO, emDiaEHora } from '@burpay/contracts/regras';
 import {
@@ -37,13 +38,13 @@ const DIA_MS = 24 * 60 * 60 * 1000;
 const somarDias = (dia: string, n: number) =>
   diaISO(new Date(emDiaEHora(dia, '12:00').getTime() + n * DIA_MS));
 
-/** /professor/agenda: suas aulas dia a dia e a aula extra (quadro professor/Extra). */
+/** /coach/schedule: suas aulas dia a dia e a aula extra (quadro professor/Extra). */
 export function AgendaDoProfessor() {
   const { academia } = useAcademiaAtual();
   const agora = useAgora();
   const hoje = diaISO(agora);
-  const [semana, setSemana] = useQueryState('semana', parseAsInteger.withDefault(0));
-  const [folha, setFolha] = useQueryState('folha', parseAsStringLiteral(FOLHAS));
+  const [semana, setSemana] = useQueryState('week', parseAsInteger.withDefault(0));
+  const [folha, setFolha] = useQueryState('sheet', literalNaUrl(FOLHAS));
   const desde = somarDias(hoje, Math.max(0, Math.min(3, semana)) * 7);
   const agenda = useAgendaDoProfessor(desde);
   const criaExtra = usePode('eventos:gerenciar');

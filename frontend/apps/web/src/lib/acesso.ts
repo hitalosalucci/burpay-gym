@@ -17,9 +17,9 @@ export function podeEntrar(sessao: SessaoParaPermissao | null | undefined, area:
 /** Tela inicial de cada perfil, para a troca de perfil (rota, não decide acesso). */
 export const INICIO_DO_PERFIL = {
   aluno: '/',
-  professor: '/professor',
-  recepcao: '/recepcao',
-  dono: '/painel',
+  professor: '/coach',
+  recepcao: '/front-desk',
+  dono: '/dashboard',
 } as const;
 
 export const NOME_DO_PERFIL = {

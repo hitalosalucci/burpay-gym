@@ -25,7 +25,7 @@ const MOTIVOS: { valor: MotivoDeCancelamento; rotulo: string }[] = [
   { valor: 'outro', rotulo: 'Outro' },
 ];
 
-/** /plano/cancelar: cancelar a recorrência, sem multa e sem reembolso dos dias pagos. */
+/** /plan/cancel: cancelar a recorrência, sem multa e sem reembolso dos dias pagos. */
 export function CancelarRecorrencia() {
   const { academia } = useAcademiaAtual();
   const meu = useMeuPlano();
@@ -41,7 +41,7 @@ export function CancelarRecorrencia() {
   if (meu.isPending) {
     return (
       <TelaInterna>
-        <TopoDaTela voltar="/plano" rotuloVoltar="Voltar para o plano" titulo="Cancelar" />
+        <TopoDaTela voltar="/plan" rotuloVoltar="Voltar para o plano" titulo="Cancelar" />
         <Carregando rotulo="Carregando seu plano">
           <Skeleton className="h-16 w-3/4" />
           <Skeleton className="h-48 w-full" />
@@ -52,7 +52,7 @@ export function CancelarRecorrencia() {
   if (meu.isError) {
     return (
       <TelaInterna>
-        <TopoDaTela voltar="/plano" rotuloVoltar="Voltar para o plano" titulo="Cancelar" />
+        <TopoDaTela voltar="/plan" rotuloVoltar="Voltar para o plano" titulo="Cancelar" />
         <ErroDaTela
           titulo="Não deu para abrir seu plano."
           erro={meu.error}
@@ -67,7 +67,7 @@ export function CancelarRecorrencia() {
     return (
       <TelaInterna>
         <TopoDaTela
-          voltar="/plano"
+          voltar="/plan"
           rotuloVoltar="Voltar para o plano"
           sobre={sobre}
           titulo="Cancelada"
@@ -102,7 +102,7 @@ export function CancelarRecorrencia() {
           >
             REATIVAR RECORRÊNCIA
           </Button>
-          <Button bloco variante="fantasma" render={<LinkAcademia href="/conta" />}>
+          <Button bloco variante="fantasma" render={<LinkAcademia href="/account" />}>
             Voltar para a conta
           </Button>
         </div>
@@ -113,7 +113,7 @@ export function CancelarRecorrencia() {
   if (!a || a.status !== 'ativa' || a.metodo === 'manual') {
     return (
       <TelaInterna>
-        <TopoDaTela voltar="/plano" rotuloVoltar="Voltar para o plano" titulo="Cancelar" />
+        <TopoDaTela voltar="/plan" rotuloVoltar="Voltar para o plano" titulo="Cancelar" />
         <EmptyState
           tamanho="tela"
           objeto="cadeado"
@@ -123,7 +123,7 @@ export function CancelarRecorrencia() {
               ? 'Acerte a mensalidade primeiro. Depois você pode cancelar aqui.'
               : 'Seu plano é combinado na recepção. Fale com eles para encerrar.'
           }
-          acao={<Button render={<LinkAcademia href="/plano" />}>VER MEU PLANO</Button>}
+          acao={<Button render={<LinkAcademia href="/plan" />}>VER MEU PLANO</Button>}
         />
       </TelaInterna>
     );
@@ -154,7 +154,7 @@ export function CancelarRecorrencia() {
   return (
     <TelaInterna>
       <TopoDaTela
-        voltar="/plano"
+        voltar="/plan"
         rotuloVoltar="Voltar para o plano"
         sobre={sobre}
         titulo="Cancelar"

@@ -339,7 +339,7 @@ suiteDeContrato<EquipeService>('EquipeService', { mock: equipeMock, http: equipe
       planoId: 'us-livre',
       aulaId,
     });
-    expect(c.link).toBe(`/convite/${c.codigo}`);
+    expect(c.link).toBe(`/invite/${c.codigo}`);
     expect(c.aula?.inicio).toBe(new Date('2026-12-10T07:00:00-03:00').toISOString());
     const aberto = await cadastroMock.convite(ju.academia, c.codigo);
     expect(aberto?.convite).toMatchObject({ nome: 'Rafael Teixeira', primeiraAulaId: aulaId });

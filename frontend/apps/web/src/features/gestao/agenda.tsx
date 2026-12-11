@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs';
+import { parseAsString, useQueryStates } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import type { AulaNaGrade, ExcecaoDaAgenda, GradeDaSemana, TipoDeExcecao } from '@burpay/contracts';
 import { diaISO, inicioDaSemana } from '@burpay/contracts/regras';
 import {
@@ -59,15 +60,18 @@ const somarDias = (dia: string, n: number) => {
 };
 const meioDia = (dia: string) => `${dia}T12:00:00-03:00`;
 
-/** /painel/agenda: grade da semana, mudanças por aula, aula nova e exceções (dias fechados). */
+/** /dashboard/schedule: grade da semana, mudanças por aula, aula nova e exceções (dias fechados). */
 export function AgendaDaGestaoTela() {
   const t = useAgora();
   const hoje = diaISO(t);
-  const [{ semana, aula, folha }, setUrl] = useQueryStates({
-    semana: parseAsString,
-    aula: parseAsString,
-    folha: parseAsStringLiteral(FOLHAS),
-  });
+  const [{ semana, aula, folha }, setUrl] = useQueryStates(
+    {
+      semana: parseAsString,
+      aula: parseAsString,
+      folha: literalNaUrl(FOLHAS),
+    },
+    { urlKeys: { semana: 'week', aula: 'class', folha: 'sheet' } },
+  );
   const segunda = semana ?? diaISO(inicioDaSemana(t));
   const grade = useGradeDaSemana(segunda);
   const g = grade.data;

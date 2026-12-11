@@ -8,7 +8,7 @@ import { LinkAcademia } from '@/lib/endereco/link-academia';
 export function TopoDaAula({
   sobre,
   titulo,
-  voltar = '/agenda',
+  voltar = '/schedule',
 }: {
   sobre?: string;
   titulo: string;

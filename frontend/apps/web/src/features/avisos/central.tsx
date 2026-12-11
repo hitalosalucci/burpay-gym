@@ -1,6 +1,7 @@
 'use client';
 
-import { parseAsStringLiteral, useQueryState } from 'nuqs';
+import { useQueryState } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import type { CategoriaAviso } from '@burpay/contracts';
 import {
   Button,
@@ -23,14 +24,14 @@ import { ErroDaTela, TelaInterna, TopoDaTela } from '../aluno/estados';
 
 const TIPOS = ['todos', 'geral', 'aula', 'evento', 'pagamento', 'treino', 'lembrete'] as const;
 
-/** /avisos: central de avisos, com filtro por tipo na URL. */
+/** /notices: central de avisos, com filtro por tipo na URL. */
 export function CentralDeAvisos() {
   const { academia } = useAcademiaAtual();
   const avisos = useAvisos();
   const marcar = useMarcarTodosLidos();
   const agora = useAgora();
   const { mostrar } = useToast();
-  const [tipo, setTipo] = useQueryState('tipo', parseAsStringLiteral(TIPOS).withDefault('todos'));
+  const [tipo, setTipo] = useQueryState('type', literalNaUrl(TIPOS).withDefault('todos'));
   const lista = (avisos.data ?? []).filter((a) => tipo === 'todos' || a.categoria === tipo);
   const naoLidos = (avisos.data ?? []).filter((a) => !a.lido).length;
 
@@ -85,7 +86,7 @@ export function CentralDeAvisos() {
           texto={`Quando a ${academia.marca.nomeCurto} mandar, aparece aqui.`}
           acao={
             tipo === 'todos' ? (
-              <Button render={<LinkAcademia href="/agenda" />}>VER A AGENDA</Button>
+              <Button render={<LinkAcademia href="/schedule" />}>VER A AGENDA</Button>
             ) : (
               <Button onClick={() => void setTipo(null)}>VER TODOS</Button>
             )
@@ -96,7 +97,7 @@ export function CentralDeAvisos() {
           {lista.map((a) => (
             <li key={a.id}>
               <LinkAcademia
-                href={`/avisos/${a.id}`}
+                href={`/notices/${a.id}`}
                 className="flex gap-3 border-b border-solid border-border py-3.5 text-text no-underline"
               >
                 <SeloDeAviso categoria={a.categoria} tamanho={36} />

@@ -23,7 +23,7 @@ import { inscricaoAberta, numeroDoAtleta, precoDoEvento, vagasRestantes } from '
 
 const TAMANHOS: TamanhoDeCamiseta[] = ['PP', 'P', 'M', 'G', 'GG'];
 
-/** /eventos/[id]: detalhe, inscrição (categoria, camiseta), Pix e o ingresso. */
+/** /events/[id]: detalhe, inscrição (categoria, camiseta), Pix e o ingresso. */
 export function DetalheDoEvento({ id }: { id: string }) {
   const evento = useEvento(id);
   const e = evento.data;
@@ -32,7 +32,7 @@ export function DetalheDoEvento({ id }: { id: string }) {
   return (
     <TelaInterna>
       <TopoDaTela
-        voltar="/eventos"
+        voltar="/events"
         rotuloVoltar="Voltar para eventos"
         sobre={`EVENTO · ${passo}`}
         titulo="Evento"
@@ -55,7 +55,7 @@ export function DetalheDoEvento({ id }: { id: string }) {
           objeto="cone"
           titulo="Evento não encontrado"
           texto="Ele pode ter sido cancelado."
-          acao={<Button render={<LinkAcademia href="/eventos" />}>VER EVENTOS</Button>}
+          acao={<Button render={<LinkAcademia href="/events" />}>VER EVENTOS</Button>}
         />
       ) : !minha ? (
         <Formulario e={e} />
@@ -144,7 +144,7 @@ function Formulario({ e }: { e: Evento }) {
           objeto="cone"
           titulo={vagas === 0 ? 'Vagas esgotadas' : 'Inscrições encerradas'}
           texto="Fale com a recepção se quiser entrar na lista de espera."
-          acao={<Button render={<LinkAcademia href="/eventos" />}>VER OUTROS EVENTOS</Button>}
+          acao={<Button render={<LinkAcademia href="/events" />}>VER OUTROS EVENTOS</Button>}
         />
       </>
     );
@@ -279,7 +279,7 @@ function Ingresso({ e, inscricao }: { e: Evento; inscricao: Inscricao }) {
         </dl>
       </section>
       {e.observacao ? <p className="m-0 text-[14px] text-text-muted">{e.observacao}</p> : null}
-      <Button bloco className="mt-auto" render={<LinkAcademia href="/eventos?aba=minhas" />}>
+      <Button bloco className="mt-auto" render={<LinkAcademia href="/events?tab=mine" />}>
         VER MEUS EVENTOS
       </Button>
     </>

@@ -1,7 +1,8 @@
 'use client';
 
 import { useMemo } from 'react';
-import { parseAsBoolean, parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs';
+import { parseAsBoolean, parseAsString, useQueryStates } from 'nuqs';
+import { literalNaUrl, chavesNaUrl } from '@/lib/url/parametros';
 import type { AulaParaAluno, DiaDaAgenda, MarcaDoDia } from '@burpay/contracts';
 import { diaISO, diasDaSemana, inicioDaSemana } from '@burpay/contracts/regras';
 import {
@@ -56,7 +57,7 @@ const parametros = {
   dia: parseAsString,
   modalidade: parseAsString.withDefault(TODAS),
   aula: parseAsString,
-  folha: parseAsStringLiteral(['quem', 'mes'] as const),
+  folha: literalNaUrl(['quem', 'mes'] as const),
   feito: parseAsBoolean.withDefault(false),
 };
 
@@ -77,7 +78,10 @@ export function Agenda() {
   const agora = useAgora();
   const hoje = diaISO(agora);
   const segunda = diaISO(inicioDaSemana(agora));
-  const [q, setQ] = useQueryStates(parametros, { history: 'push' });
+  const [q, setQ] = useQueryStates(parametros, {
+    history: 'push',
+    urlKeys: chavesNaUrl(parametros),
+  });
   const dias = useDiasDaAgenda(segunda, DIAS_NA_FAIXA);
   const semana = useSemana();
   const semInternet = useSemInternet();

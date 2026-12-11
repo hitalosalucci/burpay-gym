@@ -1,6 +1,7 @@
 'use client';
 
-import { parseAsStringLiteral, useQueryState } from 'nuqs';
+import { useQueryState } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import {
   Banner,
   Button,
@@ -25,7 +26,7 @@ import { useSobreDaAula } from './lista';
 const FOLHAS = ['encaixe'] as const;
 
 /**
- * /professor/aulas/[id]/chamada: modo B (PRD · Check-in e presença). Um toque marca presente;
+ * /coach/classes/[id]/attendance: modo B (PRD · Check-in e presença). Um toque marca presente;
  * ao fechar, quem não foi marcado vira falta. Depois do prazo, as reservas ficam não confirmadas.
  */
 export function ChamadaTela({ aulaId }: { aulaId: string }) {
@@ -35,10 +36,10 @@ export function ChamadaTela({ aulaId }: { aulaId: string }) {
   const agora = useAgora();
   const encaixa = usePode('checkin:encaixar');
   const { mostrar } = useToast();
-  const [folha, setFolha] = useQueryState('folha', parseAsStringLiteral(FOLHAS));
+  const [folha, setFolha] = useQueryState('sheet', literalNaUrl(FOLHAS));
   const l = lista.data;
   const sobre = useSobreDaAula(l, 'CHAMADA');
-  const voltar = `/professor/aulas/${aulaId}`;
+  const voltar = `/coach/classes/${aulaId}`;
 
   const presentes = l?.pessoas.filter((p) => p.presente).length ?? 0;
   const total = l?.pessoas.length ?? 0;
@@ -82,7 +83,7 @@ export function ChamadaTela({ aulaId }: { aulaId: string }) {
           objeto="cone"
           titulo="Aula não encontrada"
           texto="Ela pode ter sido cancelada. Volte para as aulas de hoje."
-          acao={<Button render={<LinkAcademia href="/professor" />}>VOLTAR PARA HOJE</Button>}
+          acao={<Button render={<LinkAcademia href="/coach" />}>VOLTAR PARA HOJE</Button>}
         />
       ) : l.modo === 'checkin' ? (
         <EmptyState

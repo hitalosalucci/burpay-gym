@@ -14,9 +14,9 @@ export type SecaoDaPlataforma = 'academias' | 'nova' | 'cobranca' | 'saude';
 /** Caminhos do painel da plataforma, no endereço público (admin.burpay.app/...). */
 export const ROTA_DA_PLATAFORMA: Record<SecaoDaPlataforma, string> = {
   academias: '/',
-  nova: '/academias/nova',
-  cobranca: '/cobranca',
-  saude: '/saude',
+  nova: '/gyms/new',
+  cobranca: '/billing',
+  saude: '/health',
 };
 
 const MENU: { id: SecaoDaPlataforma; rotulo: string }[] = [
@@ -58,7 +58,7 @@ function Sair() {
       disabled={sair.isPending}
       onClick={() =>
         sair.mutate(undefined, {
-          onSuccess: () => router.replace('/entrar'),
+          onSuccess: () => router.replace('/sign-in'),
           onError: (e) => mostrar({ texto: textoDoErro(e), tom: 'erro' }),
         })
       }

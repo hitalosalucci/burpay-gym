@@ -1,6 +1,7 @@
 'use client';
 
-import { parseAsStringLiteral, useQueryState } from 'nuqs';
+import { useQueryState } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import type { Evento } from '@burpay/contracts';
 import { Button, Carregando, EmptyState, Segmented, Skeleton, StatusChip, cn } from '@burpay/ui';
 import { formatarData, formatarDiaCurto, formatarHora, formatarMesAno } from '@burpay/ui/formatos';
@@ -13,11 +14,11 @@ import { inscricaoAberta, precoDoEvento, vagasRestantes } from './apresentacao';
 
 const ABAS = ['proximos', 'minhas'] as const;
 
-/** /eventos: próximos eventos e as inscrições do aluno. */
+/** /events: próximos eventos e as inscrições do aluno. */
 export function Eventos() {
   const { academia } = useAcademiaAtual();
   const eventos = useEventos();
-  const [aba, setAba] = useQueryState('aba', parseAsStringLiteral(ABAS).withDefault('proximos'));
+  const [aba, setAba] = useQueryState('tab', literalNaUrl(ABAS).withDefault('proximos'));
   const lista = (eventos.data ?? []).filter((e) => aba === 'proximos' || e.minhaInscricao);
 
   return (
@@ -57,7 +58,7 @@ export function Eventos() {
             aba === 'minhas' ? (
               <Button onClick={() => void setAba(null)}>VER PRÓXIMOS</Button>
             ) : (
-              <Button render={<LinkAcademia href="/agenda" />}>VER A AGENDA</Button>
+              <Button render={<LinkAcademia href="/schedule" />}>VER A AGENDA</Button>
             )
           }
         />
@@ -80,7 +81,7 @@ function CartaoDoEvento({ e }: { e: Evento }) {
   const vagas = vagasRestantes(e);
   return (
     <LinkAcademia
-      href={`/eventos/${e.id}`}
+      href={`/events/${e.id}`}
       className={cn(
         'flex gap-3.5 rounded-card border border-solid bg-surface p-3 text-text no-underline',
         minha ? 'border-accent' : 'border-border',

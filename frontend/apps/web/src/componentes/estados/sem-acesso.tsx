@@ -63,7 +63,7 @@ export function SemAcesso({
           ) : inicio ? (
             <Button render={<LinkAcademia href={inicio} />}>VOLTAR PARA O INÍCIO</Button>
           ) : (
-            <Button onClick={() => router.replace(rota('/entrar'))}>ENTRAR</Button>
+            <Button onClick={() => router.replace(rota('/sign-in'))}>ENTRAR</Button>
           )
         }
       />

@@ -27,33 +27,33 @@ export function useAbasDaEquipe(): (Omit<ItemDeAba, 'atual'> & { id: AbaDaEquipe
   const monta = usePode('wod:editar');
   const recebe = usePode('pagamentos:baixar');
   const ve = usePode('alunos:ver');
-  const hoje = monta ? '/professor' : '/recepcao';
+  const hoje = monta ? '/coach' : '/front-desk';
   const abas: (Omit<ItemDeAba, 'atual'> & { id: AbaDaEquipe; mostrar: boolean })[] = monta
     ? [
         { id: 'hoje', rotulo: 'Hoje', icone: Inicio, href: hoje, mostrar: true },
-        { id: 'agenda', rotulo: 'Agenda', icone: Agenda, href: '/professor/agenda', mostrar: true },
+        { id: 'agenda', rotulo: 'Agenda', icone: Agenda, href: '/coach/schedule', mostrar: true },
         {
           id: 'treinos',
           rotulo: 'Treinos',
           icone: Treino,
-          href: '/professor/wod',
+          href: '/coach/wod',
           mostrar: academia.tipo === 'box',
         },
-        { id: 'alunos', rotulo: 'Alunos', icone: Pessoas, href: '/professor/alunos', mostrar: ve },
-        { id: 'mais', rotulo: 'Mais', icone: Reticencias, href: '/equipe/conta', mostrar: true },
+        { id: 'alunos', rotulo: 'Alunos', icone: Pessoas, href: '/coach/students', mostrar: ve },
+        { id: 'mais', rotulo: 'Mais', icone: Reticencias, href: '/staff/account', mostrar: true },
       ]
     : [
         { id: 'hoje', rotulo: 'Hoje', icone: Inicio, href: hoje, mostrar: true },
-        { id: 'alunos', rotulo: 'Alunos', icone: Pessoas, href: '/professor/alunos', mostrar: ve },
+        { id: 'alunos', rotulo: 'Alunos', icone: Pessoas, href: '/coach/students', mostrar: ve },
         {
           id: 'cobrancas',
           rotulo: 'Cobranças',
           icone: Carteira,
-          href: '/recepcao/baixa',
+          href: '/front-desk/payment',
           mostrar: recebe,
         },
-        { id: 'agenda', rotulo: 'Agenda', icone: Agenda, href: '/professor/agenda', mostrar: true },
-        { id: 'mais', rotulo: 'Mais', icone: Reticencias, href: '/equipe/conta', mostrar: true },
+        { id: 'agenda', rotulo: 'Agenda', icone: Agenda, href: '/coach/schedule', mostrar: true },
+        { id: 'mais', rotulo: 'Mais', icone: Reticencias, href: '/staff/account', mostrar: true },
       ];
   return abas.filter((a) => a.mostrar).map(({ mostrar: _, ...a }) => a);
 }

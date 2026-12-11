@@ -20,7 +20,7 @@ const ANTECEDENCIAS = [
   { valor: '120', rotulo: '2 h' },
 ] as const;
 
-/** /conta/preferencias: o que avisar no celular. Cobrança sempre chega. */
+/** /account/preferences: o que avisar no celular. Cobrança sempre chega. */
 export function Preferencias() {
   const { academia } = useAcademiaAtual();
   const prefs = usePreferencias();
@@ -93,7 +93,7 @@ export function Preferencias() {
 
   return (
     <TelaInterna>
-      <TopoDaTela voltar="/conta" rotuloVoltar="Voltar para a conta" titulo="Notificações" />
+      <TopoDaTela voltar="/account" rotuloVoltar="Voltar para a conta" titulo="Notificações" />
       {prefs.isPending ? (
         <Carregando rotulo="Carregando suas preferências">
           {[0, 1, 2, 3, 4].map((i) => (

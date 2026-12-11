@@ -30,7 +30,7 @@ const ROTULO_DO_TIPO: Record<TipoCampoExtra, string> = {
 };
 const comOpcoes = (t: TipoCampoExtra) => t === 'escolha' || t === 'multipla';
 
-/** /painel/formulario: o que o aluno preenche ao entrar, com perguntas da academia e prévia. */
+/** /dashboard/sign-up-form: o que o aluno preenche ao entrar, com perguntas da academia e prévia. */
 export function FormularioDaGestaoTela() {
   const form = useFormularioDaGestao();
   return (

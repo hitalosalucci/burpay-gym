@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs';
+import { parseAsString, useQueryStates } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import type { AcademiaNaPlataforma, ModoEndereco } from '@burpay/contracts';
 import { alertaDaAcademia } from '@burpay/contracts/regras';
 import {
@@ -59,11 +60,14 @@ const semAcento = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLo
 /** /admin: academias da plataforma, números da operação e o detalhe de cada uma. */
 export function AcademiasDaPlataformaTela() {
   const consulta = useAcademiasDaPlataforma();
-  const [{ busca, filtro, academia }, setUrl] = useQueryStates({
-    busca: parseAsString.withDefault(''),
-    filtro: parseAsStringLiteral(FILTROS).withDefault('todas'),
-    academia: parseAsString,
-  });
+  const [{ busca, filtro, academia }, setUrl] = useQueryStates(
+    {
+      busca: parseAsString.withDefault(''),
+      filtro: literalNaUrl(FILTROS).withDefault('todas'),
+      academia: parseAsString,
+    },
+    { urlKeys: { busca: 'search', filtro: 'filter', academia: 'gym' } },
+  );
   const agoraMes = formatarMesPorExtenso(useAgora()).split(' ')[0]!.toLowerCase();
   const todas = consulta.data?.academias ?? [];
   const termo = semAcento(busca.trim());
@@ -82,7 +86,7 @@ export function AcademiasDaPlataformaTela() {
           <Button
             tamanho="pequeno"
             icone={<Mais tamanho={18} />}
-            render={<LinkDaPlataforma para="/academias/nova" />}
+            render={<LinkDaPlataforma para="/gyms/new" />}
           >
             NOVA ACADEMIA
           </Button>

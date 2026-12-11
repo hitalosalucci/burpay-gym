@@ -10,11 +10,11 @@ describe('NoticeRow', () => {
         titulo="Mensalidade vence em 3 dias"
         contexto="R$ 189,90"
         novo
-        render={<a href="/plano" />}
+        render={<a href="/plan" />}
       />,
     );
     const link = screen.getByRole('link');
-    expect(link).toHaveAttribute('href', '/plano');
+    expect(link).toHaveAttribute('href', '/plan');
     expect(link).toHaveAccessibleName(
       /Mensalidade vence em 3 dias · R\$ 189,90 ?, pagamento ?, novo/,
     );

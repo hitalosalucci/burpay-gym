@@ -43,12 +43,12 @@ describe('Button', () => {
 
   it('vira link com render, mantendo o visual', () => {
     render(
-      <Button render={<a href="/treino" />} variante="secundario">
+      <Button render={<a href="/workout" />} variante="secundario">
         Ver o treino
       </Button>,
     );
     const link = screen.getByRole('link', { name: 'Ver o treino' });
-    expect(link).toHaveAttribute('href', '/treino');
+    expect(link).toHaveAttribute('href', '/workout');
     expect(link).not.toHaveAttribute('type');
     expect(link.className).toContain('border-border-strong');
   });

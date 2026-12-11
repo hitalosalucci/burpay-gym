@@ -13,7 +13,7 @@ import { CabecalhoDaGestao, CascaDaGestao, TituloDeSecao } from './casca';
 const HEX = /^#[0-9A-Fa-f]{6}$/;
 const razao = (n: number) => n.toFixed(1).replace('.', ',');
 
-/** /painel/marca: cor, tema, cantos e frase, com prévia ao vivo e checagem de contraste. */
+/** /dashboard/brand: cor, tema, cantos e frase, com prévia ao vivo e checagem de contraste. */
 export function MarcaTela() {
   const { academia } = useAcademiaAtual();
   const [m, setM] = useState<Marca>(academia.marca);

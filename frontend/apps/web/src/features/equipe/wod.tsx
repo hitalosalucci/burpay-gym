@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { parseAsString, parseAsStringLiteral, useQueryState } from 'nuqs';
+import { parseAsString, useQueryState } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import type { EdicaoDeWod, TipoDeResultado, VersaoDoTreino } from '@burpay/contracts';
 import { diaISO, diasDaSemana, emDiaEHora, publicacaoDoWod } from '@burpay/contracts/regras';
 import {
@@ -41,17 +42,14 @@ const RESULTADOS: { valor: TipoDeResultado; rotulo: string }[] = [
 ];
 const DIA_MS = 24 * 60 * 60 * 1000;
 
-/** /professor/wod: monta e agenda o WOD de cada dia da semana (quadro professor/Wod). */
+/** /coach/wod: monta e agenda o WOD de cada dia da semana (quadro professor/Wod). */
 export function WodDaSemanaTela() {
   const { academia } = useAcademiaAtual();
   const agora = useAgora();
   const hoje = diaISO(agora);
-  const [dia, setDia] = useQueryState('dia', parseAsString.withDefault(hoje));
+  const [dia, setDia] = useQueryState('day', parseAsString.withDefault(hoje));
   const ids = academia.modalidades.map((m) => m.id);
-  const [tipo, setTipo] = useQueryState(
-    'tipo',
-    parseAsStringLiteral(ids).withDefault(ids[0] ?? ''),
-  );
+  const [tipo, setTipo] = useQueryState('type', literalNaUrl(ids).withDefault(ids[0] ?? ''));
   const semana = useWodsDaSemana(dia, tipo);
   const edicao = useEdicaoDoWod(dia, tipo);
 
@@ -63,7 +61,7 @@ export function WodDaSemanaTela() {
           objeto="kettlebell"
           titulo="Aqui o treino é por ficha"
           texto="Monte a ficha de cada aluno no perfil dele."
-          acao={<Button render={<LinkAcademia href="/professor/alunos" />}>VER ALUNOS</Button>}
+          acao={<Button render={<LinkAcademia href="/coach/students" />}>VER ALUNOS</Button>}
         />
       </CascaDaEquipe>
     );

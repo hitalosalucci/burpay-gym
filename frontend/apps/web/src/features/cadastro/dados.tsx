@@ -124,7 +124,7 @@ export function Dados() {
   return (
     <TelaDoPasso
       passo="dados"
-      voltar="/cadastro/conta"
+      voltar="/sign-up/account"
       carregando={!temConta || fluxo.carregando || formulario.isPending}
     >
       {formulario.isError ? (

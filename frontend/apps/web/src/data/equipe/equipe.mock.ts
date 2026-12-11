@@ -1081,7 +1081,7 @@ export const equipeMock: EquipeService = {
     }
     return {
       codigo,
-      link: `/convite/${codigo}`,
+      link: `/invite/${codigo}`,
       validoAte: emDiaEHora(validoAte, '23:59').toISOString(),
       nome: c.nome.trim(),
       celular: c.celular,

@@ -74,7 +74,7 @@ export function Convite({ codigo }: { codigo: string }) {
             q.isError ? (
               <Button onClick={() => q.refetch()}>TENTAR DE NOVO</Button>
             ) : (
-              <Button render={<LinkAcademia href="/cadastro/conta" />}>CRIAR CONTA</Button>
+              <Button render={<LinkAcademia href="/sign-up/account" />}>CRIAR CONTA</Button>
             )
           }
         />

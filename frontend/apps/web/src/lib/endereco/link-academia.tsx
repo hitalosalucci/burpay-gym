@@ -6,11 +6,11 @@ import { useAcademiaAtual } from '@/lib/academia/contexto';
 import { rotaDaAcademia } from './endereco';
 
 type Props = Omit<ComponentProps<typeof Link>, 'href'> & {
-  /** Rota interna da academia, ex.: "/agenda?dia=2026-12-10". */
+  /** Rota interna da academia, ex.: "/schedule?day=2026-12-10". */
   href: string;
 };
 
-/** Link interno da academia: gera /agenda (subdomínio) ou /mare/agenda (caminho). ADR 0004. */
+/** Link interno da academia: gera /schedule (subdomínio) ou /mare/agenda (caminho). ADR 0004. */
 export function LinkAcademia({ href, ...props }: Props) {
   const { academia } = useAcademiaAtual();
   return <Link href={rotaDaAcademia(academia.endereco, href)} {...props} />;

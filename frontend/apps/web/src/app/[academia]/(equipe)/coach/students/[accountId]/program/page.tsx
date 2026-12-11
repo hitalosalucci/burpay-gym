@@ -4,9 +4,9 @@ import { EditorDeFicha } from '@/features/equipe/ficha';
 export default async function PaginaFicha({
   params,
 }: {
-  params: Promise<{ academia: string; contaId: string }>;
+  params: Promise<{ academia: string; accountId: string }>;
 }) {
-  const { academia, contaId } = await params;
+  const { academia, accountId: contaId } = await params;
   return (
     <GuardaDePermissao slug={academia} permissao="wod:editar" nome="Fichas">
       <EditorDeFicha contaId={contaId} />

@@ -10,10 +10,10 @@ export type AbaDoAluno = 'inicio' | 'agenda' | 'treino' | 'evolucao' | 'conta';
 
 const ABAS: (Omit<ItemDeAba, 'atual'> & { id: AbaDoAluno })[] = [
   { id: 'inicio', rotulo: 'Início', icone: Inicio, href: '/' },
-  { id: 'agenda', rotulo: 'Agenda', icone: Agenda, href: '/agenda' },
-  { id: 'treino', rotulo: 'Treino', icone: Treino, href: '/treino' },
-  { id: 'evolucao', rotulo: 'Evolução', icone: Evolucao, href: '/evolucao' },
-  { id: 'conta', rotulo: 'Conta', icone: Pessoa, href: '/conta' },
+  { id: 'agenda', rotulo: 'Agenda', icone: Agenda, href: '/schedule' },
+  { id: 'treino', rotulo: 'Treino', icone: Treino, href: '/workout' },
+  { id: 'evolucao', rotulo: 'Evolução', icone: Evolucao, href: '/progress' },
+  { id: 'conta', rotulo: 'Conta', icone: Pessoa, href: '/account' },
 ];
 
 export interface CascaDoAlunoProps {

@@ -2,7 +2,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { parseAsString, parseAsStringLiteral, useQueryState } from 'nuqs';
+import { parseAsString, useQueryState } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import type {
   AvisoNaGestao,
   CategoriaAviso,
@@ -48,11 +49,11 @@ const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : 0);
 
 /* ------------------------------------------------------------------ lista */
 
-/** /painel/avisos: avisos enviados, quem abriu e quem confirmou; lembrar quem falta. */
+/** /dashboard/notices: avisos enviados, quem abriu e quem confirmou; lembrar quem falta. */
 export function AvisosDaGestaoTela() {
   const avisos = useAvisosDaGestao();
   const t = useAgora();
-  const [escolhido, setEscolhido] = useQueryState('aviso', parseAsString);
+  const [escolhido, setEscolhido] = useQueryState('notice', parseAsString);
   const lista = avisos.data ?? [];
   const sel = lista.find((a) => a.id === escolhido) ?? lista[0] ?? null;
   const semana = lista.filter(
@@ -68,7 +69,7 @@ export function AvisosDaGestaoTela() {
           <Button
             tamanho="pequeno"
             icone={<Mais tamanho={18} />}
-            render={<LinkAcademia href="/painel/avisos/novo" />}
+            render={<LinkAcademia href="/dashboard/notices/new" />}
           >
             NOVO AVISO
           </Button>
@@ -91,7 +92,7 @@ export function AvisosDaGestaoTela() {
           objeto="cone"
           titulo="Nenhum aviso enviado"
           texto="Mudança de horário, evento ou recado do coach: avise todo mundo de uma vez."
-          acao={<Button render={<LinkAcademia href="/painel/avisos/novo" />}>NOVO AVISO</Button>}
+          acao={<Button render={<LinkAcademia href="/dashboard/notices/new" />}>NOVO AVISO</Button>}
         />
       ) : (
         <div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(320px,1fr)] lg:items-start">
@@ -239,13 +240,13 @@ const ROTULO_DO_PUBLICO: Record<PublicoDoAviso, string> = {
 };
 const CATEGORIAS: CategoriaAviso[] = ['geral', 'aula', 'evento', 'treino', 'pagamento'];
 
-/** /painel/avisos/novo: título, texto, onde aparece, para quem e até quando, com prévia. */
+/** /dashboard/notices/new: título, texto, onde aparece, para quem e até quando, com prévia. */
 export function NovoAvisoTela() {
   const { academia } = useAcademiaAtual();
   const router = useRouter();
   const rota = useRotaDaAcademia();
   const t = useAgora();
-  const [publicoNaUrl] = useQueryState('publico', parseAsStringLiteral(PUBLICOS));
+  const [publicoNaUrl] = useQueryState('audience', literalNaUrl(PUBLICOS));
   const publicos = usePublicosDoAviso();
   const publicar = usePublicarAviso();
   const { mostrar } = useToast();
@@ -271,7 +272,7 @@ export function NovoAvisoTela() {
   return (
     <CascaDaGestao secao="avisos">
       <TopoDaTela
-        voltar="/painel/avisos"
+        voltar="/dashboard/notices"
         rotuloVoltar="Voltar para os avisos"
         sobre="Avisos"
         titulo="Novo aviso"
@@ -297,7 +298,7 @@ export function NovoAvisoTela() {
                   texto: `Aviso publicado para ${a.publico.total} pessoas.`,
                   tom: 'sucesso',
                 });
-                router.push(rota(`/painel/avisos?aviso=${a.id}`));
+                router.push(rota(`/dashboard/notices?notice=${a.id}`));
               },
             },
           );

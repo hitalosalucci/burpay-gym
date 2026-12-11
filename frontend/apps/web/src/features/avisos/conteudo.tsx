@@ -6,17 +6,17 @@ export function rotaDoDestino(d: DestinoDoAviso | null): string | null {
   if (!d) return null;
   switch (d.tipo) {
     case 'aula':
-      return d.id ? `/aulas/${d.id}` : '/agenda';
+      return d.id ? `/classes/${d.id}` : '/schedule';
     case 'confirmar':
-      return d.id ? `/aulas/${d.id}/confirmar` : '/agenda';
+      return d.id ? `/classes/${d.id}/confirm` : '/schedule';
     case 'agenda':
-      return '/agenda';
+      return '/schedule';
     case 'evento':
-      return d.id ? `/eventos/${d.id}` : '/eventos';
+      return d.id ? `/events/${d.id}` : '/events';
     case 'plano':
-      return '/plano';
+      return '/plan';
     case 'treino':
-      return '/treino';
+      return '/workout';
   }
 }
 

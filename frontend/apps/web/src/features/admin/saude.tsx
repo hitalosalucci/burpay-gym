@@ -49,7 +49,7 @@ function prazo(iso: string, agora: Date): string {
   return dia === hoje ? hora : dia === amanha ? `amanhã ${hora}` : `${dia} ${hora}`;
 }
 
-/** /admin/saude: serviços da plataforma, fila de suporte com acesso assistido e incidentes. */
+/** /admin/health: serviços da plataforma, fila de suporte com acesso assistido e incidentes. */
 export function SaudeDaPlataformaTela() {
   const consulta = useSaudeDaPlataforma();
   const pedir = usePedirAcesso();

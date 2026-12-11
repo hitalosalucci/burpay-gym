@@ -37,7 +37,7 @@ export const maiuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export const diaPorExtenso = (m: Date | string) =>
   `${maiuscula(formatarDiaDaSemana(m))}, ${formatarData(m)}`;
 
-/** /professor: o dia do coach, aula por aula (quadro professor/Hoje). */
+/** /coach: o dia do coach, aula por aula (quadro professor/Hoje). */
 export function HojeDoProfessor() {
   const { academia } = useAcademiaAtual();
   const sessao = useSessao().data;
@@ -67,7 +67,7 @@ export function HojeDoProfessor() {
         </span>
         {sessao && sessao.perfis.length > 1 ? (
           <LinkAcademia
-            href="/equipe/conta"
+            href="/staff/account"
             className="flex min-h-11 items-center px-1 text-[14px] font-semibold text-accent-ink"
           >
             Trocar perfil
@@ -123,7 +123,7 @@ export function HojeDoProfessor() {
                 <Button
                   variante="secundario"
                   tamanho="pequeno"
-                  render={<LinkAcademia href={`/professor/wod?dia=${hoje.data.semWod}`} />}
+                  render={<LinkAcademia href={`/coach/wod?day=${hoje.data.semWod}`} />}
                 >
                   Montar
                 </Button>
@@ -153,9 +153,7 @@ export function HojeDoProfessor() {
               objeto="kettlebell"
               titulo="Sem aulas suas hoje"
               texto="Veja a semana na Agenda ou abra uma aula extra."
-              acao={
-                <Button render={<LinkAcademia href="/professor/agenda" />}>VER A AGENDA</Button>
-              }
+              acao={<Button render={<LinkAcademia href="/coach/schedule" />}>VER A AGENDA</Button>}
             />
           )}
         </>

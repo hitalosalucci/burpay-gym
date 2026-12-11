@@ -1,7 +1,8 @@
 'use client';
 
 import { useDeferredValue } from 'react';
-import { parseAsString, parseAsStringLiteral, useQueryState } from 'nuqs';
+import { parseAsString, useQueryState } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import type { AlunoDaEquipe } from '@burpay/contracts';
 import {
   Avatar,
@@ -33,14 +34,11 @@ const TONS = {
 
 const semAcento = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-/** /professor/alunos: busca, filtros e a frequência das 4 semanas (quadro professor/Alunos). */
+/** /coach/students: busca, filtros e a frequência das 4 semanas (quadro professor/Alunos). */
 export function AlunosDaEquipe() {
   const alunos = useAlunosDaEquipe();
   const cadastra = usePode('alunos:editar');
-  const [filtro, setFiltro] = useQueryState(
-    'filtro',
-    parseAsStringLiteral(FILTROS).withDefault('todos'),
-  );
+  const [filtro, setFiltro] = useQueryState('filter', literalNaUrl(FILTROS).withDefault('todos'));
   const [q, setQ] = useQueryState('q', parseAsString.withDefault(''));
   const termo = semAcento(useDeferredValue(q).trim());
   const todos = alunos.data ?? [];
@@ -63,7 +61,7 @@ export function AlunosDaEquipe() {
           </span>
         </span>
         {cadastra ? (
-          <Button tamanho="pequeno" render={<LinkAcademia href="/recepcao/cadastro" />}>
+          <Button tamanho="pequeno" render={<LinkAcademia href="/front-desk/sign-up" />}>
             <PessoaMais tamanho={18} /> NOVO
           </Button>
         ) : null}
@@ -133,7 +131,7 @@ export function AlunosDaEquipe() {
                 Ver todos
               </Button>
             ) : cadastra ? (
-              <Button render={<LinkAcademia href="/recepcao/cadastro" />}>CADASTRAR ALUNO</Button>
+              <Button render={<LinkAcademia href="/front-desk/sign-up" />}>CADASTRAR ALUNO</Button>
             ) : undefined
           }
         />
@@ -159,7 +157,7 @@ function LinhaDoAluno({ a }: { a: AlunoDaEquipe }) {
   const maior = Math.max(4, ...a.semanas);
   return (
     <LinkAcademia
-      href={`/professor/alunos/${a.contaId}`}
+      href={`/coach/students/${a.contaId}`}
       className="flex min-h-14 items-center gap-2.5 border-t border-solid border-border py-2 text-text no-underline"
     >
       <Avatar nome={a.nome} iniciais={a.iniciais} cor={a.corAvatar} tamanho={36} />

@@ -19,7 +19,7 @@ import { textoDoErro } from '@/lib/erros';
 import { ErroDaTela, TelaInterna, TopoDaTela } from '../aluno/estados';
 import { Mudancas, ROTULO_DO_DESTINO, TextoDoAviso, rotaDoDestino } from './conteudo';
 
-/** /avisos/[id]: aviso completo. Abrir marca como lido; "Li e entendi" quando a academia pede. */
+/** /notices/[id]: aviso completo. Abrir marca como lido; "Li e entendi" quando a academia pede. */
 export function DetalheDoAviso({ id }: { id: string }) {
   const { academia } = useAcademiaAtual();
   const aviso = useAviso(id);
@@ -36,7 +36,7 @@ export function DetalheDoAviso({ id }: { id: string }) {
   return (
     <TelaInterna>
       <TopoDaTela
-        voltar="/avisos"
+        voltar="/notices"
         rotuloVoltar="Voltar para os avisos"
         sobre={a ? CATEGORIAS_DE_AVISO[a.categoria].rotulo : undefined}
         titulo="Aviso"
@@ -58,7 +58,7 @@ export function DetalheDoAviso({ id }: { id: string }) {
           objeto="cone"
           titulo="Aviso não encontrado"
           texto="Ele pode ter saído do ar."
-          acao={<Button render={<LinkAcademia href="/avisos" />}>VER OS AVISOS</Button>}
+          acao={<Button render={<LinkAcademia href="/notices" />}>VER OS AVISOS</Button>}
         />
       ) : (
         <>

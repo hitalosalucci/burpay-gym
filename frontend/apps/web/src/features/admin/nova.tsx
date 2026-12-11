@@ -62,9 +62,9 @@ const mascaraCnpj = (s: string) => {
     .replace(/(\d{4})(\d)/, '$1-$2');
 };
 
-/** /admin/academias/nova: cadastro feito pela equipe Burpay, em 5 etapas (PRD · F12). */
+/** /admin/gyms/new: cadastro feito pela equipe Burpay, em 5 etapas (PRD · F12). */
 export function NovaAcademiaTela() {
-  const [etapaUrl, setEtapa] = useQueryState('etapa', parseAsInteger.withDefault(1));
+  const [etapaUrl, setEtapa] = useQueryState('step', parseAsInteger.withDefault(1));
   const [d, setD] = useState<DadosDaNova>(INICIAL);
   const [tocouSlug, setTocouSlug] = useState(false);
   const [tocouCodigo, setTocouCodigo] = useState(false);
@@ -127,7 +127,7 @@ export function NovaAcademiaTela() {
             dono da {criar.data.nome}. A academia fica em implantação até o primeiro acesso.
           </p>
           <div className="flex flex-wrap gap-2">
-            <Button render={<LinkDaPlataforma para={`/?academia=${criar.data.id}`} />}>
+            <Button render={<LinkDaPlataforma para={`/?gym=${criar.data.id}`} />}>
               VER NA LISTA
             </Button>
             <Button

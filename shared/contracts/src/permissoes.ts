@@ -105,12 +105,12 @@ export function pode(
 /** Área (shell) que cada perfil abre ao entrar no `/` da academia. */
 export function areaInicial(
   perfil: Perfil,
-): '/' | '/professor' | '/recepcao' | '/painel' | '/admin' {
+): '/' | '/coach' | '/front-desk' | '/dashboard' | '/admin' {
   const areas = {
     aluno: '/',
-    professor: '/professor',
-    recepcao: '/recepcao',
-    dono: '/painel',
+    professor: '/coach',
+    recepcao: '/front-desk',
+    dono: '/dashboard',
     superadmin: '/admin',
   } as const;
   return areas[perfil];

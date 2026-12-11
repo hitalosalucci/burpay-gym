@@ -26,7 +26,7 @@ export function Abertura() {
   const m = academia.marca;
   const [l1 = '', ...resto] = m.nome.toUpperCase().split(' ');
   const l2 = resto.join(' ');
-  const destino = sessao ? '/' : '/entrar';
+  const destino = sessao ? '/' : '/sign-in';
 
   useEffect(() => {
     const quadro = requestAnimationFrame(() => setCheia(true));

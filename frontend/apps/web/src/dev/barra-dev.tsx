@@ -100,7 +100,7 @@ export function BarraDev() {
   async function sair() {
     await chamarRotaDeSessaoDev('DELETE', { academia: slug });
     cliente.clear();
-    window.location.assign(academia ? rotaDaAcademia(academia.endereco, '/boas-vindas') : '/');
+    window.location.assign(academia ? rotaDaAcademia(academia.endereco, '/welcome') : '/');
   }
 
   async function zerarTudo() {

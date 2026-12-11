@@ -30,7 +30,7 @@ export function AvisoObrigatorio() {
           className="m-0 rounded-ctl border border-solid border-border bg-surface px-3.5 py-2.5 text-[14px]"
         >
           Leitura confirmada. O aviso fica em{' '}
-          <LinkAcademia href="/avisos" className="font-semibold text-accent-ink">
+          <LinkAcademia href="/notices" className="font-semibold text-accent-ink">
             Avisos
           </LinkAcademia>
           .

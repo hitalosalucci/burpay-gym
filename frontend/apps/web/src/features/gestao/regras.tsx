@@ -70,7 +70,7 @@ const EXEMPLO = [
   { id: 'ex4', nome: 'Nina', iniciais: 'NI', cor: 4 as const },
 ];
 
-/** /painel/regras: check-in, agenda, presença, fila, atraso, confirmação e gamificação. */
+/** /dashboard/rules: check-in, agenda, presença, fila, atraso, confirmação e gamificação. */
 export function RegrasTela() {
   const { academia } = useAcademiaAtual();
   const [r, setR] = useState<RegrasAgenda>(academia.regras);

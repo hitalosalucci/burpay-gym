@@ -18,21 +18,21 @@ const DESCRICAO: Record<PerfilAcademia, string> = {
   dono: 'Painel, regras e financeiro',
 };
 
-/** /conta/perfil: trocar entre os perfis da mesma conta. Cada um abre o seu início. */
+/** /account/profile: trocar entre os perfis da mesma conta. Cada um abre o seu início. */
 export function TrocarDePerfil() {
   const { academia } = useAcademiaAtual();
   const perfis = (useSessao().data?.perfis ?? []) as PerfilAcademia[];
 
   return (
     <TelaInterna>
-      <TopoDaTela voltar="/conta" rotuloVoltar="Voltar para a conta" titulo="Trocar de perfil" />
+      <TopoDaTela voltar="/account" rotuloVoltar="Voltar para a conta" titulo="Trocar de perfil" />
       {perfis.length < 2 ? (
         <EmptyState
           tamanho="tela"
           objeto="cone"
           titulo="Você tem um perfil só"
           texto="Quando a academia der outro papel para a sua conta, ele aparece aqui."
-          acao={<Button render={<LinkAcademia href="/conta" />}>VOLTAR PARA A CONTA</Button>}
+          acao={<Button render={<LinkAcademia href="/account" />}>VOLTAR PARA A CONTA</Button>}
         />
       ) : (
         <>

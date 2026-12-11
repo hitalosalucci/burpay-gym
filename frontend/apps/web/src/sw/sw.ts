@@ -32,7 +32,7 @@ const serwist = new Serwist({
     { matcher: ({ request }) => request.method !== 'GET', handler: new NetworkOnly() },
     { matcher: ({ url }) => url.pathname.startsWith('/api/'), handler: new NetworkOnly() },
     {
-      matcher: ({ url }) => /\/icones\/[^/]+$/.test(url.pathname),
+      matcher: ({ url }) => /\/icons\/[^/]+$/.test(url.pathname),
       handler: new CacheFirst({
         cacheName: 'icones-da-academia',
         plugins: [new ExpirationPlugin({ maxAgeSeconds: 7 * 24 * 60 * 60 })],

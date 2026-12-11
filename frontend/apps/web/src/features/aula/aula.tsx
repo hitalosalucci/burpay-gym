@@ -8,7 +8,7 @@ import { textoDoErro } from '@/lib/erros';
 import { DetalheDaAula } from '../agenda/detalhe-da-aula';
 import { TopoDaAula } from './topo';
 
-/** /aulas/[id]: o mesmo conteúdo da folha da agenda, para link direto (avisos, notificações). */
+/** /classes/[id]: o mesmo conteúdo da folha da agenda, para link direto (avisos, notificações). */
 export function Aula({ aulaId }: { aulaId: string }) {
   const aula = useAula(aulaId);
   const [quem, setQuem] = useState(false);
@@ -40,7 +40,7 @@ export function Aula({ aulaId }: { aulaId: string }) {
           objeto="cone"
           titulo="Aula não encontrada"
           texto="Ela pode ter saído da agenda."
-          acao={<Button render={<LinkAcademia href="/agenda" />}>VER A AGENDA</Button>}
+          acao={<Button render={<LinkAcademia href="/schedule" />}>VER A AGENDA</Button>}
         />
       ) : (
         <DetalheDaAula

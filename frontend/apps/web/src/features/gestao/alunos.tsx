@@ -1,6 +1,7 @@
 'use client';
 
-import { parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs';
+import { parseAsString, useQueryStates } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import type { AlunoNaGestao } from '@burpay/contracts';
 import {
   Avatar,
@@ -68,15 +69,18 @@ function Semanas({ a }: { a: AlunoNaGestao }) {
   );
 }
 
-/** /painel/alunos: todos os alunos com situação, frequência, meta e próxima cobrança. */
+/** /dashboard/students: todos os alunos com situação, frequência, meta e próxima cobrança. */
 export function AlunosDaGestaoTela() {
   const alunos = useAlunosDaGestao();
   const cadastra = usePode('alunos:editar');
   const t = useAgora();
-  const [{ busca, situacao }, setFiltros] = useQueryStates({
-    busca: parseAsString.withDefault(''),
-    situacao: parseAsStringLiteral(FILTROS).withDefault('todos'),
-  });
+  const [{ busca, situacao }, setFiltros] = useQueryStates(
+    {
+      busca: parseAsString.withDefault(''),
+      situacao: literalNaUrl(FILTROS).withDefault('todos'),
+    },
+    { urlKeys: { busca: 'search', situacao: 'status' } },
+  );
   const todos = alunos.data ?? [];
   const lista = todos.filter((a) => passa(a, situacao, busca));
   const ativos = todos.filter((a) => a.situacao.chave !== 'cancelou');
@@ -121,7 +125,7 @@ export function AlunosDaGestaoTela() {
               <Button
                 tamanho="pequeno"
                 icone={<PessoaMais tamanho={18} />}
-                render={<LinkAcademia href="/recepcao/cadastro" />}
+                render={<LinkAcademia href="/front-desk/sign-up" />}
               >
                 NOVO ALUNO
               </Button>
@@ -196,7 +200,7 @@ export function AlunosDaGestaoTela() {
                 Limpar filtros
               </Button>
             ) : cadastra ? (
-              <Button render={<LinkAcademia href="/recepcao/cadastro" />}>CADASTRAR ALUNO</Button>
+              <Button render={<LinkAcademia href="/front-desk/sign-up" />}>CADASTRAR ALUNO</Button>
             ) : undefined
           }
         />

@@ -10,7 +10,7 @@ import { textoDoErro } from '@/lib/erros';
 import { ListaDePerfis } from '../conta/perfil';
 import { CascaDaEquipe } from './casca';
 
-/** /equipe/conta: quem está logado, troca de perfil e sair (aba "Mais" da equipe). */
+/** /staff/account: quem está logado, troca de perfil e sair (aba "Mais" da equipe). */
 export function MaisDaEquipe() {
   const { academia } = useAcademiaAtual();
   const sessao = useSessao().data;
@@ -60,7 +60,7 @@ export function MaisDaEquipe() {
         carregando={sair.isPending}
         onClick={() =>
           sair.mutate(undefined, {
-            onSuccess: () => router.replace(rota('/entrar')),
+            onSuccess: () => router.replace(rota('/sign-in')),
             onError: (e) => mostrar({ texto: textoDoErro(e), tom: 'erro' }),
           })
         }

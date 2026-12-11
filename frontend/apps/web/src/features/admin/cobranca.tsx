@@ -1,6 +1,7 @@
 'use client';
 
-import { parseAsStringLiteral, useQueryState } from 'nuqs';
+import { useQueryState } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import type { FaturaDaPlataforma, SituacaoDaFatura } from '@burpay/contracts';
 import { ETAPAS_DO_ATRASO, etapaDoAtraso } from '@burpay/contracts/regras';
 import {
@@ -62,16 +63,13 @@ const valor = (f: FaturaDaPlataforma) =>
       ? '[VALOR]'
       : `R$ ${(f.valorCentavos / 100).toFixed(2)}`;
 
-/** /admin/cobranca: faturas das academias com a Burpay e o que acontece no atraso. */
+/** /admin/billing: faturas das academias com a Burpay e o que acontece no atraso. */
 export function CobrancaDaPlataformaTela() {
   const consulta = useCobrancaDaPlataforma();
   const cobrar = useCobrarFatura();
   const { mostrar } = useToast();
   const agora = useAgora();
-  const [filtro, setFiltro] = useQueryState(
-    'filtro',
-    parseAsStringLiteral(FILTROS).withDefault('todas'),
-  );
+  const [filtro, setFiltro] = useQueryState('filter', literalNaUrl(FILTROS).withDefault('todas'));
   const faturas = consulta.data?.faturas ?? [];
   const lista = faturas.filter((f) => filtro === 'todas' || f.situacao === filtro);
   const pagantes = faturas.filter((f) => f.situacao !== 'teste');

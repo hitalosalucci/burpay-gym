@@ -22,7 +22,7 @@ interface Feito {
   forma: string;
 }
 
-/** /plano/trocar: subir de plano pagando hoje só a diferença proporcional. */
+/** /plan/change: subir de plano pagando hoje só a diferença proporcional. */
 export function TrocarDePlano() {
   const meu = useMeuPlano();
   const vitrine = useVitrineDePlanos();
@@ -35,7 +35,7 @@ export function TrocarDePlano() {
   return (
     <TelaInterna>
       <TopoDaTela
-        voltar="/plano"
+        voltar="/plan"
         rotuloVoltar="Voltar para o plano"
         sobre={sobre}
         titulo="Subir de plano"
@@ -61,7 +61,7 @@ export function TrocarDePlano() {
           objeto="cadeado"
           titulo="Você está sem plano"
           texto="Escolha um plano para começar."
-          acao={<Button render={<LinkAcademia href="/cadastro/plano" />}>ESCOLHER PLANO</Button>}
+          acao={<Button render={<LinkAcademia href="/sign-up/plan" />}>ESCOLHER PLANO</Button>}
         />
       ) : meu.data.assinatura.status !== 'ativa' ? (
         <EmptyState
@@ -73,7 +73,7 @@ export function TrocarDePlano() {
               : 'Acerte a mensalidade antes de trocar'
           }
           texto="A troca vale para planos em dia."
-          acao={<Button render={<LinkAcademia href="/plano" />}>VER MEU PLANO</Button>}
+          acao={<Button render={<LinkAcademia href="/plan" />}>VER MEU PLANO</Button>}
         />
       ) : (
         <Escolha meu={meu.data} vitrine={vitrine.data} aoTerminar={setFeito} />
@@ -97,7 +97,7 @@ function Escolha({
   const subir = useSubirNoCartao();
   const { mostrar } = useToast();
   const opcoes = planosParaSubir(vitrine, atual, a.periodo);
-  const [para, setPara] = useQueryState('para', parseAsString);
+  const [para, setPara] = useQueryState('to', parseAsString);
   const [pix, setPix] = useState(false);
   const escolhido = opcoes.find((p) => p.id === para) ?? opcoes[0];
   const ciclo = cicloDaAssinatura(a);
@@ -110,7 +110,7 @@ function Escolha({
         objeto="anilha"
         titulo="Você já está no maior plano"
         texto="Para trocar por um menor, fale com a recepção. A troca vale na renovação."
-        acao={<Button render={<LinkAcademia href="/agenda" />}>MARCAR AULA</Button>}
+        acao={<Button render={<LinkAcademia href="/schedule" />}>MARCAR AULA</Button>}
       />
     );
   }
@@ -255,10 +255,10 @@ function Pronto({ feito }: { feito: Feito }) {
           Pago {formatarReais(feito.centavos)} {feito.forma}. Aulas agora: {feito.limite}.
         </p>
       </div>
-      <Button bloco render={<LinkAcademia href="/agenda" />}>
+      <Button bloco render={<LinkAcademia href="/schedule" />}>
         MARCAR AULA
       </Button>
-      <Button bloco variante="fantasma" render={<LinkAcademia href="/plano" />}>
+      <Button bloco variante="fantasma" render={<LinkAcademia href="/plan" />}>
         Ver meu plano
       </Button>
     </TelaInterna>

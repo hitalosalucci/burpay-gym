@@ -23,7 +23,7 @@ import { ErroDaTela } from '../aluno/estados';
 import { CascaDaEquipe } from './casca';
 import { TOM_NO_BALCAO } from './apresentacao';
 
-/** /recepcao: o balcão do dia, quem está chegando e o que resolver (quadro recepcao/Hoje). */
+/** /front-desk: o balcão do dia, quem está chegando e o que resolver (quadro recepcao/Hoje). */
 export function HojeDaRecepcaoTela() {
   const { academia } = useAcademiaAtual();
   const sessao = useSessao().data;
@@ -72,17 +72,17 @@ export function HojeDaRecepcaoTela() {
 
           <nav aria-label="Ações do balcão" className="grid grid-cols-3 gap-2">
             {cadastra ? (
-              <Atalho para="/recepcao/cadastro" icone={PessoaMais} destaque>
+              <Atalho para="/front-desk/sign-up" icone={PessoaMais} destaque>
                 Novo aluno
               </Atalho>
             ) : null}
             {recebe ? (
-              <Atalho para="/recepcao/baixa" icone={Carteira}>
+              <Atalho para="/front-desk/payment" icone={Carteira}>
                 Receber
               </Atalho>
             ) : null}
             {encaixa && proxima ? (
-              <Atalho para={`/professor/aulas/${proxima.aulaId}?folha=encaixe`} icone={Pessoas}>
+              <Atalho para={`/coach/classes/${proxima.aulaId}?sheet=walk-in`} icone={Pessoas}>
                 Encaixar
               </Atalho>
             ) : null}
@@ -98,7 +98,7 @@ export function HojeDaRecepcaoTela() {
                   Chegando · {formatarHora(proxima.inicio)}
                 </h2>
                 <LinkAcademia
-                  href={`/professor/aulas/${proxima.aulaId}`}
+                  href={`/coach/classes/${proxima.aulaId}`}
                   className="flex min-h-11 items-center text-[13px] font-semibold text-accent-ink"
                 >
                   {proxima.ocupadas}
@@ -121,7 +121,9 @@ export function HojeDaRecepcaoTela() {
                               variante="perigo"
                               contorno
                               tamanho="pequeno"
-                              render={<LinkAcademia href={`/recepcao/baixa?aluno=${p.contaId}`} />}
+                              render={
+                                <LinkAcademia href={`/front-desk/payment?student=${p.contaId}`} />
+                              }
                             >
                               Receber
                             </Button>
@@ -129,7 +131,7 @@ export function HojeDaRecepcaoTela() {
                             <Button
                               variante="secundario"
                               tamanho="pequeno"
-                              render={<LinkAcademia href={`/professor/alunos/${p.contaId}`} />}
+                              render={<LinkAcademia href={`/coach/students/${p.contaId}`} />}
                             >
                               Ver
                             </Button>
@@ -151,7 +153,10 @@ export function HojeDaRecepcaoTela() {
               texto="O balcão fecha o dia. Amanhã a lista começa cedo."
               acao={
                 recebe ? (
-                  <Button variante="secundario" render={<LinkAcademia href="/recepcao/baixa" />}>
+                  <Button
+                    variante="secundario"
+                    render={<LinkAcademia href="/front-desk/payment" />}
+                  >
                     Ver cobranças
                   </Button>
                 ) : undefined

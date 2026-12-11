@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { parseAsString, parseAsStringLiteral, useQueryStates } from 'nuqs';
+import { parseAsString, useQueryStates } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import type { EventoNaGestao } from '@burpay/contracts';
 import { diaISO } from '@burpay/contracts/regras';
 import {
@@ -38,13 +39,16 @@ const FOLHAS = ['novo'] as const;
 const quando = (e: EventoNaGestao) =>
   `${formatarDiaCurto(e.inicio).toUpperCase()} ${formatarData(e.inicio)} · ${formatarHora(e.inicio)} às ${formatarHora(e.fim)}`;
 
-/** /painel/eventos: próximos e passados, inscritos por categoria, pagamentos e evento novo. */
+/** /dashboard/events: próximos e passados, inscritos por categoria, pagamentos e evento novo. */
 export function EventosDaGestaoTela() {
   const eventos = useEventosDaGestao();
-  const [{ evento, folha }, setUrl] = useQueryStates({
-    evento: parseAsString,
-    folha: parseAsStringLiteral(FOLHAS),
-  });
+  const [{ evento, folha }, setUrl] = useQueryStates(
+    {
+      evento: parseAsString,
+      folha: literalNaUrl(FOLHAS),
+    },
+    { urlKeys: { evento: 'event', folha: 'sheet' } },
+  );
   const lista = eventos.data ?? [];
   const proximos = lista.filter((e) => !e.encerrado);
   const sel = lista.find((e) => e.id === evento) ?? proximos[0] ?? lista[0] ?? null;
@@ -174,7 +178,7 @@ function Detalhe({ e }: { e: EventoNaGestao }) {
           <Button
             tamanho="pequeno"
             icone={<Megafone tamanho={16} />}
-            render={<LinkAcademia href="/painel/avisos/novo" />}
+            render={<LinkAcademia href="/dashboard/notices/new" />}
           >
             AVISAR INSCRITOS
           </Button>

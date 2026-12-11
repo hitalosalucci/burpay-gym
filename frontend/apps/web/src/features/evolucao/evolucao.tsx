@@ -19,7 +19,7 @@ import { LinkAcademia } from '@/lib/endereco/link-academia';
 import { CascaDoAluno } from '../aluno/casca';
 import { ErroDaTela } from '../aluno/estados';
 
-/** /evolucao: sequência, aulas no ano, mapa de 6 meses, conquistas, recordes e ranking. */
+/** /progress: sequência, aulas no ano, mapa de 6 meses, conquistas, recordes e ranking. */
 export function Evolucao() {
   const evolucao = useEvolucao();
   return (
@@ -110,7 +110,7 @@ function Conteudo({ e }: { e: NonNullable<ReturnType<typeof useEvolucao>['data']
             {e.conquistas.map((c) => (
               <li key={c.id} className="shrink-0">
                 <LinkAcademia
-                  href={`/evolucao/conquistas/${c.id}`}
+                  href={`/progress/achievements/${c.id}`}
                   className="block w-[68px] text-text no-underline"
                 >
                   <AchievementBadge
@@ -128,7 +128,7 @@ function Conteudo({ e }: { e: NonNullable<ReturnType<typeof useEvolucao>['data']
       ) : null}
 
       <LinkAcademia
-        href="/evolucao/recordes"
+        href="/progress/records"
         className="flex min-h-14 items-center gap-3 rounded-card border border-solid border-border bg-surface px-4 text-text no-underline"
       >
         <span className="flex flex-1 flex-col">

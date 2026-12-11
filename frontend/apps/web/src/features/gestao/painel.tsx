@@ -26,7 +26,7 @@ import {
 } from './apresentacao';
 import { Bloco, CabecalhoDaGestao, CascaDaGestao, TituloDeSecao } from './casca';
 
-/** /painel: números do mês, o que precisa de atenção, ocupação, atraso e alunos em risco. */
+/** /dashboard: números do mês, o que precisa de atenção, ocupação, atraso e alunos em risco. */
 export function PainelDoDonoTela() {
   const painel = usePainelDoDono();
   const avisa = usePode('avisos:publicar');
@@ -37,7 +37,7 @@ export function PainelDoDonoTela() {
       variante="secundario"
       tamanho="pequeno"
       icone={<Megafone tamanho={18} />}
-      render={<LinkAcademia href="/painel/avisos/novo" />}
+      render={<LinkAcademia href="/dashboard/notices/new" />}
     >
       Aviso
     </Button>
@@ -83,7 +83,7 @@ function Conteudo({ p }: { p: PainelDoDono }) {
           titulo="Nenhum aluno ainda"
           texto="Cadastre quem já treina com você. Os números aparecem aqui no primeiro pagamento."
           acao={
-            <Button render={<LinkAcademia href="/recepcao/cadastro" />}>CADASTRAR ALUNO</Button>
+            <Button render={<LinkAcademia href="/front-desk/sign-up" />}>CADASTRAR ALUNO</Button>
           }
         />
       </>

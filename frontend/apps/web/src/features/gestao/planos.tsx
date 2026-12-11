@@ -42,10 +42,10 @@ const NOVO: EdicaoDePlano = {
 const limiteDe = (p: PlanoNaGestao) =>
   p.limite.tipo === 'livre' ? 'Livre' : `${p.limite.aulas}x por semana`;
 
-/** /painel/planos: planos da vitrine, assinantes, preços por período e o que o aluno vê. */
+/** /dashboard/plans: planos da vitrine, assinantes, preços por período e o que o aluno vê. */
 export function PlanosDaGestaoTela() {
   const planos = usePlanosDaGestao();
-  const [plano, setPlano] = useQueryState('plano', parseAsString);
+  const [plano, setPlano] = useQueryState('plan', parseAsString);
   const lista = planos.data ?? [];
   const sel = plano === 'novo' ? null : (lista.find((p) => p.id === plano) ?? lista[0] ?? null);
   const assinaturas = lista.reduce((t, p) => t + p.assinantes, 0);

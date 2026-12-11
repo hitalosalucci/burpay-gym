@@ -40,11 +40,11 @@ export function resumoDoExercicio(e: ExercicioDaFicha): string {
     .join(' · ');
 }
 
-/** /professor/alunos/[id]/ficha: editor das fichas A, B, C… (quadro professor/Ficha). */
+/** /coach/students/[id]/program: editor das fichas A, B, C… (quadro professor/Ficha). */
 export function EditorDeFicha({ contaId }: { contaId: string }) {
   const { academia } = useAcademiaAtual();
   const fichas = useFichasDoAluno(contaId);
-  const voltar = `/professor/alunos/${contaId}`;
+  const voltar = `/coach/students/${contaId}`;
 
   return (
     <TelaInterna>
@@ -81,9 +81,7 @@ export function EditorDeFicha({ contaId }: { contaId: string }) {
             acao={
               <Button
                 render={
-                  <LinkAcademia
-                    href={academia.tipo === 'box' ? '/professor/wod' : '/professor/alunos'}
-                  />
+                  <LinkAcademia href={academia.tipo === 'box' ? '/coach/wod' : '/coach/students'} />
                 }
               >
                 {academia.tipo === 'box' ? 'VER TREINOS' : 'VER ALUNOS'}
@@ -101,10 +99,10 @@ export function EditorDeFicha({ contaId }: { contaId: string }) {
 function Editor({ dados, voltar }: { dados: FichasDoAluno; voltar: string }) {
   const [fichas, setFichas] = useState<FichaCompleta[]>(dados.fichas);
   const [aba, setAba] = useQueryState(
-    'ficha',
+    'program',
     parseAsString.withDefault(dados.fichas[0]?.id ?? ''),
   );
-  const [editando, setEditando] = useQueryState('exercicio', parseAsString);
+  const [editando, setEditando] = useQueryState('exercise', parseAsString);
   const salvar = useSalvarFichas(dados.aluno.contaId);
   const { mostrar } = useToast();
   const atual = fichas.find((f) => f.id === aba) ?? fichas[0];

@@ -16,7 +16,7 @@ import { useAgora } from '@/data/relogio/relogio.hooks';
 import { LinkAcademia } from '@/lib/endereco/link-academia';
 import { ErroDaTela, TelaInterna } from '../aluno/estados';
 
-/** /treino/ficha: ficha em execução, um exercício por vez, com descanso entre séries. */
+/** /workout/program: ficha em execução, um exercício por vez, com descanso entre séries. */
 export function FichaEmExecucao() {
   const ficha = useFichaCompleta();
   const execucao = useExecucaoDaFicha();
@@ -52,7 +52,7 @@ export function FichaEmExecucao() {
           objeto="kettlebell"
           titulo="Sem ficha por enquanto"
           texto="O professor monta a ficha depois da avaliação."
-          acao={<Button render={<LinkAcademia href="/treino" />}>VOLTAR</Button>}
+          acao={<Button render={<LinkAcademia href="/workout" />}>VOLTAR</Button>}
         />
       </TelaInterna>
     );
@@ -63,7 +63,7 @@ export function FichaEmExecucao() {
 function Execucao({ ficha, execucao }: { ficha: FichaCompleta; execucao: ExecucaoDaFicha | null }) {
   const agora = useAgora({ segundos: true });
   const salvar = useSalvarExecucao();
-  const [numero, setNumero] = useQueryState('exercicio', parseAsInteger.withDefault(1));
+  const [numero, setNumero] = useQueryState('exercise', parseAsInteger.withDefault(1));
   const [descansoAte, setDescansoAte] = useState<number | null>(null);
   const indice = Math.min(Math.max(numero, 1), ficha.itens.length) - 1;
   const ex = ficha.itens[indice]!;
@@ -105,7 +105,7 @@ function Execucao({ ficha, execucao }: { ficha: FichaCompleta; execucao: Execuca
   return (
     <TelaInterna>
       <header className="flex items-center gap-3">
-        <IconButton rotulo="Sair do treino" render={<LinkAcademia href="/treino" />}>
+        <IconButton rotulo="Sair do treino" render={<LinkAcademia href="/workout" />}>
           <Fechar tamanho={22} />
         </IconButton>
         <span className="flex min-w-0 flex-1 flex-col">
@@ -308,7 +308,7 @@ function Concluido({ ficha, execucao }: { ficha: FichaCompleta; execucao: Execuc
       <Button bloco render={<LinkAcademia href="/" />}>
         VOLTAR AO INÍCIO
       </Button>
-      <Button bloco variante="fantasma" render={<LinkAcademia href="/evolucao" />}>
+      <Button bloco variante="fantasma" render={<LinkAcademia href="/progress" />}>
         Ver minha evolução
       </Button>
     </TelaInterna>

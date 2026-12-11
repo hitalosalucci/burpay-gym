@@ -14,7 +14,7 @@ import { CascaDaGestao, TituloDeSecao, useMenuDaGestao } from './casca';
 /** Itens que já estão na barra de abas do celular. */
 const NA_BARRA = new Set(['painel', 'alunos', 'financeiro', 'agenda']);
 
-/** /painel/mais: o resto do menu do dono no celular, troca de perfil e sair. */
+/** /dashboard/more: o resto do menu do dono no celular, troca de perfil e sair. */
 export function MaisDaGestaoTela() {
   const { academia } = useAcademiaAtual();
   const sessao = useSessao().data;
@@ -78,7 +78,7 @@ export function MaisDaGestaoTela() {
         carregando={sair.isPending}
         onClick={() =>
           sair.mutate(undefined, {
-            onSuccess: () => router.replace(rota('/entrar')),
+            onSuccess: () => router.replace(rota('/sign-in')),
             onError: (e) => mostrar({ texto: textoDoErro(e), tom: 'erro' }),
           })
         }

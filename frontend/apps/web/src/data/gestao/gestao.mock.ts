@@ -545,7 +545,7 @@ export const gestaoMock: GestaoService = {
         tom: 'perigo',
         texto: `${devedores.length} ${devedores.length === 1 ? 'mensalidade em atraso' : 'mensalidades em atraso'}${bloqueados ? `, ${bloqueados} com check-in bloqueado` : ''}`,
         acao: 'Cobrar',
-        destino: '/painel/financeiro?filtro=atrasadas',
+        destino: '/dashboard/finance?filter=overdue',
       });
     }
     if (ocupacao.leitura) {
@@ -554,7 +554,7 @@ export const gestaoMock: GestaoService = {
         tom: 'atencao',
         texto: ocupacao.leitura,
         acao: 'Abrir extra',
-        destino: '/professor/agenda?folha=extra',
+        destino: '/coach/schedule?sheet=extra',
       });
     }
     if (risco.length) {
@@ -563,7 +563,7 @@ export const gestaoMock: GestaoService = {
         tom: 'info',
         texto: `${risco.length} ${risco.length === 1 ? 'aluno sumiu' : 'alunos sumiram'} há mais de 10 dias ou caíram pela metade`,
         acao: 'Avisar',
-        destino: '/painel/avisos/novo?publico=em-risco',
+        destino: '/dashboard/notices/new?audience=at-risk',
       });
     }
     if (poucoLido) {
@@ -572,7 +572,7 @@ export const gestaoMock: GestaoService = {
         tom: 'atencao',
         texto: `"${poucoLido.titulo}" ainda sem confirmação de metade`,
         acao: 'Lembrar',
-        destino: `/painel/avisos?aviso=${poucoLido.id}`,
+        destino: `/dashboard/notices?notice=${poucoLido.id}`,
       });
     }
     return {

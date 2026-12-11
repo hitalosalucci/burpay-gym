@@ -7,13 +7,13 @@ import { useAcademiaAtual } from '@/lib/academia/contexto';
 import { ErroDaTela, TelaInterna, TopoDaTela } from '../aluno/estados';
 import { meioDia } from '../plano/apresentacao';
 
-/** /conta/dados: dados da conta, só leitura. Mudanças passam pela recepção na v1. */
+/** /account/details: dados da conta, só leitura. Mudanças passam pela recepção na v1. */
 export function MeusDados() {
   const { academia } = useAcademiaAtual();
   const dados = useDadosDaConta();
   return (
     <TelaInterna>
-      <TopoDaTela voltar="/conta" rotuloVoltar="Voltar para a conta" titulo="Meus dados" />
+      <TopoDaTela voltar="/account" rotuloVoltar="Voltar para a conta" titulo="Meus dados" />
       {dados.isPending ? (
         <Carregando rotulo="Carregando seus dados">
           {[0, 1, 2, 3].map((i) => (

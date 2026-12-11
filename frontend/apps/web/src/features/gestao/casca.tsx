@@ -34,33 +34,38 @@ interface ItemDoMenu {
 
 /** Menu do dono (quadros desktop/*): cada item some sem a permissão (ADR 0014). */
 export const MENU_DA_GESTAO: readonly ItemDoMenu[] = [
-  { id: 'painel', rotulo: 'Painel', rota: '/painel', permissao: 'financeiro:ver' },
-  { id: 'alunos', rotulo: 'Alunos', rota: '/painel/alunos', permissao: 'alunos:ver' },
+  { id: 'painel', rotulo: 'Painel', rota: '/dashboard', permissao: 'financeiro:ver' },
+  { id: 'alunos', rotulo: 'Alunos', rota: '/dashboard/students', permissao: 'alunos:ver' },
   {
     id: 'financeiro',
     rotulo: 'Financeiro',
-    rota: '/painel/financeiro',
+    rota: '/dashboard/finance',
     permissao: 'financeiro:ver',
   },
-  { id: 'planos', rotulo: 'Planos', rota: '/painel/planos', permissao: 'regras:editar' },
-  { id: 'agenda', rotulo: 'Agenda', rota: '/painel/agenda', permissao: 'regras:editar' },
-  { id: 'eventos', rotulo: 'Eventos', rota: '/painel/eventos', permissao: 'eventos:gerenciar' },
-  { id: 'avisos', rotulo: 'Avisos', rota: '/painel/avisos', permissao: 'avisos:publicar' },
+  { id: 'planos', rotulo: 'Planos', rota: '/dashboard/plans', permissao: 'regras:editar' },
+  { id: 'agenda', rotulo: 'Agenda', rota: '/dashboard/schedule', permissao: 'regras:editar' },
+  { id: 'eventos', rotulo: 'Eventos', rota: '/dashboard/events', permissao: 'eventos:gerenciar' },
+  { id: 'avisos', rotulo: 'Avisos', rota: '/dashboard/notices', permissao: 'avisos:publicar' },
   {
     id: 'equipe',
     rotulo: 'Equipe e permissões',
-    rota: '/painel/equipe',
+    rota: '/dashboard/team',
     permissao: 'equipe:gerenciar',
   },
-  { id: 'regras', rotulo: 'Regras', rota: '/painel/regras', permissao: 'regras:editar' },
+  { id: 'regras', rotulo: 'Regras', rota: '/dashboard/rules', permissao: 'regras:editar' },
   {
     id: 'formulario',
     rotulo: 'Cadastro do aluno',
-    rota: '/painel/formulario',
+    rota: '/dashboard/sign-up-form',
     permissao: 'regras:editar',
   },
-  { id: 'unidades', rotulo: 'Unidades', rota: '/painel/unidades', permissao: 'equipe:gerenciar' },
-  { id: 'marca', rotulo: 'Marca', rota: '/painel/marca', permissao: 'marca:editar' },
+  {
+    id: 'unidades',
+    rotulo: 'Unidades',
+    rota: '/dashboard/locations',
+    permissao: 'equipe:gerenciar',
+  },
+  { id: 'marca', rotulo: 'Marca', rota: '/dashboard/brand', permissao: 'marca:editar' },
 ];
 
 /** Itens do menu que a sessão pode abrir. */
@@ -87,7 +92,7 @@ function useAbas(atual: SecaoDaGestao): ItemDeAba[] {
       ? [{ rotulo: a.rotulo, icone: a.icone, href: item.rota, atual: a.id === atual }]
       : [];
   });
-  return [...abas, { rotulo: 'Mais', icone: Reticencias, href: '/painel/mais', atual: !naAba }];
+  return [...abas, { rotulo: 'Mais', icone: Reticencias, href: '/dashboard/more', atual: !naAba }];
 }
 
 /** Barra lateral do desktop (a partir de lg). */
@@ -100,7 +105,7 @@ function BarraLateral({ atual }: { atual: SecaoDaGestao }) {
       className="sticky top-0 hidden h-dvh w-[236px] shrink-0 flex-col gap-5 border-r border-solid border-border px-4 py-6 lg:flex"
     >
       <LinkAcademia
-        href={menu[0]?.rota ?? '/painel'}
+        href={menu[0]?.rota ?? '/dashboard'}
         className="flex items-center gap-2.5 text-text no-underline"
       >
         <span
@@ -138,7 +143,7 @@ function BarraLateral({ atual }: { atual: SecaoDaGestao }) {
         })}
       </ul>
       <LinkAcademia
-        href="/painel/mais"
+        href="/dashboard/more"
         className="mt-auto flex h-10 items-center rounded-ctl px-3 text-[14px] font-semibold text-text-muted no-underline hover:bg-surface-raised hover:text-text"
       >
         Minha conta

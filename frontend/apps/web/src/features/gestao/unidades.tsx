@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { parseAsStringLiteral, useQueryState } from 'nuqs';
+import { useQueryState } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import type { RegrasDaRede } from '@burpay/contracts';
 import { Banner, Button, Carregando, Field, Sheet, Skeleton, Toggle, useToast } from '@burpay/ui';
 import { Mais } from '@burpay/ui/icones';
@@ -30,13 +31,13 @@ const REGRAS: { chave: keyof RegrasDaRede; rotulo: string; texto: string }[] = [
   },
 ];
 
-/** /painel/unidades: endereços da rede, números por unidade, regras da rede e unidade nova. */
+/** /dashboard/locations: endereços da rede, números por unidade, regras da rede e unidade nova. */
 export function UnidadesTela() {
   const { academia } = useAcademiaAtual();
   const rede = useRede();
   const salvar = useSalvarRegrasDaRede();
   const { mostrar } = useToast();
-  const [folha, setFolha] = useQueryState('folha', parseAsStringLiteral(['nova'] as const));
+  const [folha, setFolha] = useQueryState('sheet', literalNaUrl(['nova'] as const));
   const unidades = rede.data?.unidades ?? [];
   const alunos = unidades.reduce((t, u) => t + u.alunos, 0);
 
@@ -114,7 +115,7 @@ export function UnidadesTela() {
                     variante="secundario"
                     tamanho="pequeno"
                     className="flex-1"
-                    render={<LinkAcademia href="/painel/agenda" />}
+                    render={<LinkAcademia href="/dashboard/schedule" />}
                   >
                     Agenda
                   </Button>
@@ -122,7 +123,7 @@ export function UnidadesTela() {
                     variante="secundario"
                     tamanho="pequeno"
                     className="flex-1"
-                    render={<LinkAcademia href="/painel/equipe" />}
+                    render={<LinkAcademia href="/dashboard/team" />}
                   >
                     Equipe
                   </Button>

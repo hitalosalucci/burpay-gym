@@ -37,7 +37,7 @@ export function useAcaoDeCheckin() {
         codigo === 'SEM_PLANO' ||
         codigo === 'PLANO_BLOQUEADO'
       ) {
-        router.push(rota(`/aulas/${aulaId}/limite`));
+        router.push(rota(`/classes/${aulaId}/limit`));
         return 'limite';
       }
       mostrar({ texto: textoDoErro(e), tom: 'erro' });

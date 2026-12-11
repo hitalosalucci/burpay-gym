@@ -44,11 +44,11 @@ export const ROTULO_DA_ACAO: Record<AcaoComAluno, string> = {
 export function destinoDaAcao(a: AlunoNaGestao): string {
   switch (a.acao) {
     case 'cobrar':
-      return `/painel/financeiro?aluno=${a.contaId}`;
+      return `/dashboard/finance?student=${a.contaId}`;
     case 'aviso':
-      return '/painel/avisos/novo?publico=em-risco';
+      return '/dashboard/notices/new?audience=at-risk';
     default:
-      return `/professor/alunos/${a.contaId}`;
+      return `/coach/students/${a.contaId}`;
   }
 }
 

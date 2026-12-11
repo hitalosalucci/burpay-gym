@@ -47,11 +47,11 @@ function lerReais(s: string): number | null {
 }
 
 /**
- * /recepcao/baixa: mensalidades em aberto e a baixa manual (quadro recepcao/Baixa).
- * `?aluno=` abre a cobrança de alguém; sem ele, a lista de quem deve.
+ * /front-desk/payment: mensalidades em aberto e a baixa manual (quadro recepcao/Baixa).
+ * `?student=` abre a cobrança de alguém; sem ele, a lista de quem deve.
  */
 export function BaixaNoBalcao() {
-  const [aluno, setAluno] = useQueryState('aluno', parseAsString);
+  const [aluno, setAluno] = useQueryState('student', parseAsString);
   const cobrancas = useCobrancasNoBalcao();
   const [recibo, setRecibo] = useState<Recibo | null>(null);
   const escolhida = cobrancas.data?.find((c) => c.contaId === aluno);
@@ -60,7 +60,7 @@ export function BaixaNoBalcao() {
     return (
       <TelaInterna>
         <TopoDaTela
-          voltar="/recepcao"
+          voltar="/front-desk"
           rotuloVoltar="Voltar para o balcão"
           sobre="Receber no balcão"
           titulo={recibo.nome}
@@ -80,7 +80,7 @@ export function BaixaNoBalcao() {
     return (
       <TelaInterna>
         <TopoDaTela
-          voltar="/recepcao/baixa"
+          voltar="/front-desk/payment"
           rotuloVoltar="Voltar para cobranças"
           sobre="Receber no balcão"
           titulo={escolhida?.nome ?? 'Cobrança'}
@@ -137,7 +137,7 @@ export function BaixaNoBalcao() {
           objeto="anilha"
           titulo="Ninguém em atraso"
           texto="Todas as mensalidades estão em dia. Bom trabalho."
-          acao={<Button render={<LinkAcademia href="/recepcao" />}>VOLTAR PARA O BALCÃO</Button>}
+          acao={<Button render={<LinkAcademia href="/front-desk" />}>VOLTAR PARA O BALCÃO</Button>}
         />
       ) : (
         <>
@@ -353,7 +353,7 @@ function ReciboDaBaixa({ r, aoVoltar }: { r: Recibo; aoVoltar: () => void }) {
           : ''}
       </p>
       <Button onClick={aoVoltar}>VER OUTRAS COBRANÇAS</Button>
-      <Button variante="secundario" render={<LinkAcademia href="/recepcao" />}>
+      <Button variante="secundario" render={<LinkAcademia href="/front-desk" />}>
         Voltar para o balcão
       </Button>
     </section>

@@ -18,8 +18,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     applicationName: academia.marca.nomeCurto,
     manifest: rotaDaAcademia(academia.endereco, '/manifest.webmanifest'),
     icons: {
-      icon: rotaDaAcademia(academia.endereco, '/icones/192'),
-      apple: rotaDaAcademia(academia.endereco, '/icones/apple'),
+      icon: rotaDaAcademia(academia.endereco, '/icons/192'),
+      apple: rotaDaAcademia(academia.endereco, '/icons/apple'),
     },
     appleWebApp: {
       capable: true,

@@ -1,6 +1,7 @@
 'use client';
 
-import { parseAsStringLiteral, useQueryState } from 'nuqs';
+import { useQueryState } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import type { MeuPlano, Pagamento } from '@burpay/contracts';
 import { planosParaSubir } from '@burpay/contracts/regras';
 import {
@@ -39,7 +40,7 @@ import {
 
 const FOLHAS = ['cartao'] as const;
 
-/** /plano: plano do aluno, mensalidade em aberto, forma de pagamento e histórico. */
+/** /plan: plano do aluno, mensalidade em aberto, forma de pagamento e histórico. */
 export function MeuPlanoTela() {
   const meu = useMeuPlano();
   return (
@@ -62,7 +63,7 @@ export function MeuPlanoTela() {
           objeto="cadeado"
           titulo="Você está sem plano"
           texto="Escolha um plano para voltar a marcar aulas."
-          acao={<Button render={<LinkAcademia href="/cadastro/plano" />}>ESCOLHER PLANO</Button>}
+          acao={<Button render={<LinkAcademia href="/sign-up/plan" />}>ESCOLHER PLANO</Button>}
         />
       ) : (
         <Conteudo meu={meu.data} />
@@ -75,7 +76,7 @@ function Conteudo({ meu }: { meu: MeuPlano }) {
   const a = meu.assinatura!;
   const plano = meu.plano!;
   const vitrine = useVitrineDePlanos();
-  const [folha, setFolha] = useQueryState('folha', parseAsStringLiteral(FOLHAS));
+  const [folha, setFolha] = useQueryState('sheet', literalNaUrl(FOLHAS));
   const preco = plano.precos.find((p) => p.periodo === a.periodo) ?? plano.precos[0]!;
   const podeSubir =
     a.status === 'ativa' &&
@@ -130,7 +131,7 @@ function Conteudo({ meu }: { meu: MeuPlano }) {
               <Button
                 tamanho="pequeno"
                 variante="secundario"
-                render={<LinkAcademia href="/plano/trocar" />}
+                render={<LinkAcademia href="/plan/change" />}
               >
                 Subir de plano
               </Button>
@@ -146,7 +147,7 @@ function Conteudo({ meu }: { meu: MeuPlano }) {
           variante="fantasma"
           bloco
           className="mt-auto"
-          render={<LinkAcademia href="/plano/cancelar" />}
+          render={<LinkAcademia href="/plan/cancel" />}
         >
           Cancelar recorrência
         </Button>

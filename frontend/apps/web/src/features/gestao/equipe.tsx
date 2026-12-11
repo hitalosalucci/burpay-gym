@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { parseAsStringLiteral, useQueryState } from 'nuqs';
+import { useQueryState } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import {
   PERMISSOES_CONFIGURAVEIS,
   PERMISSOES_POR_PERFIL,
@@ -62,13 +63,13 @@ function alternar(l: Liberacoes, perfil: PerfilDaEquipe, p: Permissao, ligar: bo
   return { ...l, [perfil]: { liberar, bloquear } };
 }
 
-/** /painel/equipe: quem é da equipe, convite e o que cada perfil pode fazer. */
+/** /dashboard/team: quem é da equipe, convite e o que cada perfil pode fazer. */
 export function EquipeDaGestaoTela() {
   const { academia } = useAcademiaAtual();
   const equipe = useEquipeDaAcademia();
   const salvar = useSalvarLiberacoes();
   const { mostrar } = useToast();
-  const [folha, setFolha] = useQueryState('folha', parseAsStringLiteral(['convite'] as const));
+  const [folha, setFolha] = useQueryState('sheet', literalNaUrl(['convite'] as const));
   const [rascunho, setRascunho] = useState<Liberacoes | null>(null);
   const l = rascunho ?? academia.liberacoes;
   const mudou =

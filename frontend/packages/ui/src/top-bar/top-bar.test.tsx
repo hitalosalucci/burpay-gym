@@ -19,7 +19,7 @@ describe('TopBar', () => {
   });
 
   it('voltar pode ser link', () => {
-    render(<TopBar voltar={<a href="/agenda" />} titulo="Aula" />);
-    expect(screen.getByRole('link', { name: 'Voltar' })).toHaveAttribute('href', '/agenda');
+    render(<TopBar voltar={<a href="/schedule" />} titulo="Aula" />);
+    expect(screen.getByRole('link', { name: 'Voltar' })).toHaveAttribute('href', '/schedule');
   });
 });

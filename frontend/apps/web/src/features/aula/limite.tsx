@@ -42,7 +42,7 @@ function planoAcima(atual: Plano | null, vitrine: Plano[]): Plano | null {
   return vitrine.filter((p) => AULAS(p) > base).sort((a, b) => mensal(a) - mensal(b))[0] ?? null;
 }
 
-/** /aulas/[id]/limite: plano no limite, sem plano ou bloqueado. Avulsa por Pix, subir de plano ou esperar. */
+/** /classes/[id]/limit: plano no limite, sem plano ou bloqueado. Avulsa por Pix, subir de plano ou esperar. */
 export function Limite({ aulaId }: { aulaId: string }) {
   const aula = useAula(aulaId);
   const meu = useMeuPlano();
@@ -91,7 +91,7 @@ export function Limite({ aulaId }: { aulaId: string }) {
           objeto="cone"
           titulo="Aula não encontrada"
           texto="Ela pode ter saído da agenda."
-          acao={<Button render={<LinkAcademia href="/agenda" />}>VER A AGENDA</Button>}
+          acao={<Button render={<LinkAcademia href="/schedule" />}>VER A AGENDA</Button>}
         />
       ) : (
         <Opcoes aula={a} meu={meu.data!} vitrine={vitrine.data ?? []} />
@@ -167,7 +167,7 @@ function Opcoes({ aula, meu, vitrine }: { aula: AulaParaAluno; meu: MeuPlano; vi
         objeto="anilha"
         titulo="Seu plano libera esta aula"
         texto="Volte para a agenda e faça o check-in."
-        acao={<Button render={<LinkAcademia href={`/aulas/${aula.id}`} />}>VER A AULA</Button>}
+        acao={<Button render={<LinkAcademia href={`/classes/${aula.id}`} />}>VER A AULA</Button>}
       />
     );
   }
@@ -187,10 +187,10 @@ function Opcoes({ aula, meu, vitrine }: { aula: AulaParaAluno; meu: MeuPlano; vi
           libera na hora.
         </p>
         <div className="mt-auto flex flex-col gap-1.5">
-          <Button bloco render={<LinkAcademia href="/plano" />}>
+          <Button bloco render={<LinkAcademia href="/plan" />}>
             PAGAR AGORA
           </Button>
-          <Button variante="fantasma" bloco render={<LinkAcademia href="/agenda" />}>
+          <Button variante="fantasma" bloco render={<LinkAcademia href="/schedule" />}>
             Voltar para a agenda
           </Button>
         </div>
@@ -212,7 +212,7 @@ function Opcoes({ aula, meu, vitrine }: { aula: AulaParaAluno; meu: MeuPlano; vi
           {avulsa ? ' Ou faça só esta aula, no Pix.' : ''}
         </p>
         <div className="mt-auto flex flex-col gap-1.5">
-          <Button bloco render={<LinkAcademia href="/plano" />}>
+          <Button bloco render={<LinkAcademia href="/plan" />}>
             ESCOLHER PLANO
           </Button>
           {avulsa ? (
@@ -284,11 +284,11 @@ function Opcoes({ aula, meu, vitrine }: { aula: AulaParaAluno; meu: MeuPlano; vi
             PAGAR {formatarPreco(academia.regras.precoAvulsaCentavos)} NO PIX
           </Button>
         ) : acima ? (
-          <Button bloco render={<LinkAcademia href={`/plano/trocar?para=${acima.id}`} />}>
+          <Button bloco render={<LinkAcademia href={`/plan/change?to=${acima.id}`} />}>
             SUBIR DE PLANO
           </Button>
         ) : null}
-        <Button variante="fantasma" bloco render={<LinkAcademia href="/agenda" />}>
+        <Button variante="fantasma" bloco render={<LinkAcademia href="/schedule" />}>
           Esperar segunda
         </Button>
       </div>

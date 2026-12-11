@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useQueryState, parseAsStringLiteral } from 'nuqs';
+import { useQueryState } from 'nuqs';
+import { literalNaUrl } from '@/lib/url/parametros';
 import type { z } from 'zod';
 import { ContaNova } from '@burpay/contracts';
 import { Banner, Button, Field, OtpField, useToast } from '@burpay/ui';
@@ -23,8 +24,8 @@ export function Conta() {
   const { academia } = useAcademiaAtual();
   const fluxo = useFluxoDoCadastro();
   const [etapa, setEtapa] = useQueryState(
-    'etapa',
-    parseAsStringLiteral(['conta', 'codigo'] as const).withDefault('conta'),
+    'step',
+    literalNaUrl(['conta', 'codigo'] as const).withDefault('conta'),
   );
   const convite = useConvite(fluxo.rascunho.conviteCodigo ?? '');
   const { data: sessao } = useSessao();
@@ -55,7 +56,7 @@ export function Conta() {
   return (
     <TelaDoPasso
       passo="conta"
-      voltar={c ? `/convite/${c.codigo}` : '/entrar'}
+      voltar={c ? `/invite/${c.codigo}` : '/sign-in'}
       carregando={carregando}
     >
       <FormularioDaConta
@@ -136,7 +137,7 @@ function FormularioDaConta({
       </Button>
       <p className="m-0 text-center text-[14px] text-text-muted">
         Já tem conta?{' '}
-        <LinkAcademia href="/entrar" className="font-semibold text-accent-ink">
+        <LinkAcademia href="/sign-in" className="font-semibold text-accent-ink">
           Entrar
         </LinkAcademia>
       </p>
@@ -172,7 +173,7 @@ function Codigo({ conta, voltar }: { conta: ContaNova; voltar: () => void }) {
   const jaTemConta = codigoDoErro(criar.error) === 'CELULAR_JA_CADASTRADO';
 
   return (
-    <TelaDoPasso passo="codigo" voltar="/cadastro/conta">
+    <TelaDoPasso passo="codigo" voltar="/sign-up/account">
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -222,7 +223,7 @@ function Codigo({ conta, voltar }: { conta: ContaNova; voltar: () => void }) {
               <Button
                 variante="secundario"
                 tamanho="pequeno"
-                render={<LinkAcademia href="/entrar" />}
+                render={<LinkAcademia href="/sign-in" />}
               >
                 Entrar com ele
               </Button>

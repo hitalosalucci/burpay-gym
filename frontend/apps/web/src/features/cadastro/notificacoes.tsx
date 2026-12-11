@@ -44,7 +44,7 @@ export function Notificacoes() {
 
   async function ativar() {
     if (typeof Notification === 'undefined') {
-      router.push(rota('/instalar'));
+      router.push(rota('/install'));
       return;
     }
     setPedindo(true);
@@ -54,7 +54,7 @@ export function Notificacoes() {
       setNegado(true);
       return;
     }
-    router.push(rota('/instalar'));
+    router.push(rota('/install'));
   }
 
   return (
@@ -106,7 +106,7 @@ export function Notificacoes() {
           Você muda isso quando quiser em Conta › Notificações.
         </p>
         {negado ? (
-          <Button bloco render={<LinkAcademia href="/instalar" />}>
+          <Button bloco render={<LinkAcademia href="/install" />}>
             CONTINUAR
           </Button>
         ) : (
@@ -114,7 +114,7 @@ export function Notificacoes() {
             ATIVAR AVISOS
           </Button>
         )}
-        <Button variante="fantasma" bloco render={<LinkAcademia href="/instalar" />}>
+        <Button variante="fantasma" bloco render={<LinkAcademia href="/install" />}>
           Agora não
         </Button>
       </div>
