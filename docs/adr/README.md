@@ -34,8 +34,8 @@ A visão geral, que junta tudo num desenho só, está em [`docs/frontend/ARQUITE
 | [0017](0017-hospedagem-e-dominios.md) | Hospedagem do frontend e domínios | Em aberto | frontend |
 | [0018](0018-formularios-datas-dinheiro-pagamento.md) | Formulários, datas, dinheiro e pagamento | Proposto | frontend |
 | [0019](0019-navegadores-acessibilidade-desempenho.md) | Navegadores, acessibilidade, desempenho e idioma | Proposto | frontend |
-| [0020](0020-rotas-em-ingles.md) | Rotas do app em inglês | Proposto | frontend e compartilhado |
-| [0021](0021-testes-por-escopo.md) | Testes por escopo no dia a dia, suíte completa nos marcos | Proposto | frontend e compartilhado |
+| [0020](0020-rotas-em-ingles.md) | Rotas do app em inglês | Aceito | frontend e compartilhado |
+| [0021](0021-testes-por-escopo.md) | Testes por escopo no dia a dia, suíte completa nos marcos | Aceito | frontend e compartilhado |
 
 ## Decisões que ficam para a fase do backend
 

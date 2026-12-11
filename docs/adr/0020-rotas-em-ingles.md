@@ -1,9 +1,9 @@
 # 0020. Rotas do app em inglês
 
-- **Status:** Proposto
+- **Status:** Aceito
 - **Data:** 2026-12-11
 - **Área:** frontend e compartilhado
-- **Decisores:** dono do produto (pedido direto), a revisar pelo time Burpay Gym
+- **Decisores:** dono do produto (aceito em 2026-12-11)
 
 ## Contexto
 
