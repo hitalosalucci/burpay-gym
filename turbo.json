@@ -9,6 +9,7 @@
     "build": {
       "dependsOn": ["^gerar", "gerar"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "env": ["SESSAO_SEGREDO_DEV", "PERMITIR_MOCK_EM_PRODUCAO"],
       "outputs": [".next/**", "!.next/cache/**"]
     },
     "dev": {
