@@ -16,3 +16,4 @@ export * from './ranking';
 export * from './recordes';
 export * from './equipe';
 export * from './gestao';
+export * from './plataforma';

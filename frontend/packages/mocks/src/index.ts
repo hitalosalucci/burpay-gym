@@ -8,7 +8,12 @@ import { fixtures as fxUsina } from './academias/usina-box/agenda';
 import { fixtures as fxMare } from './academias/academia-mare/agenda';
 import { fixtures as fxForja } from './academias/forja-barbell/agenda';
 
-export { superadmins } from './plataforma';
+export {
+  superadmins,
+  academiasDaPlataforma,
+  faturasDaPlataforma,
+  saudeDaPlataforma,
+} from './plataforma';
 export * from './agenda/tipos';
 export * from './agenda/gerar';
 export * from './relogio';

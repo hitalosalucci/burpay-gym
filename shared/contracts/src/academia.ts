@@ -41,7 +41,7 @@ export type Tema = z.infer<typeof Tema>;
 export const Cantos = z.enum(['retos', 'suaves', 'arredondados']);
 export type Cantos = z.infer<typeof Cantos>;
 
-const Hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
+export const Hex = z.string().regex(/^#[0-9A-Fa-f]{6}$/);
 
 /** Marca da academia: o que o dono escolhe no painel Marca. */
 export const Marca = z.object({
@@ -114,7 +114,7 @@ export const Modalidade = z.object({
 export type Modalidade = z.infer<typeof Modalidade>;
 
 /** Box de CrossFit (WOD) ou academia (ficha no lugar do WOD). */
-export const TipoAcademia = z.enum(['box', 'academia']);
+export const TipoAcademia = z.enum(['box', 'academia', 'estudio']);
 export type TipoAcademia = z.infer<typeof TipoAcademia>;
 
 export const Academia = z.object({

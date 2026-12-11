@@ -18,3 +18,4 @@ export * from './evento';
 export * from './preferencias';
 export * from './equipe';
 export * from './gestao';
+export * from './plataforma';

@@ -168,3 +168,23 @@ describe('dados da equipe', () => {
     }
   });
 });
+
+describe('plataforma', () => {
+  it('academias, faturas e saúde seguem os contratos', async () => {
+    const c = await import('@burpay/contracts');
+    const m = await import('./index');
+    for (const a of m.academiasDaPlataforma) c.AcademiaNaPlataforma.parse(a);
+    for (const f of m.faturasDaPlataforma) c.FaturaDaPlataforma.parse(f);
+    c.SaudeDaPlataforma.parse(m.saudeDaPlataforma);
+  });
+  it('as três academias de exemplo batem com o endereço delas', async () => {
+    const m = await import('./index');
+    for (const a of m.academias) {
+      const p = m.academiasDaPlataforma.find((x) => x.id === a.id);
+      expect(p?.noApp).toBe(true);
+      expect(p?.slug).toBe(a.endereco.slug);
+      expect(p?.codigo).toBe(a.endereco.codigo);
+      expect(p?.modo).toBe(a.endereco.modo);
+    }
+  });
+});
