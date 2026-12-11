@@ -1,7 +1,10 @@
 import type { RegrasAgenda } from '../academia';
 import { DIA, HORA, MINUTO } from './tempo';
 
-/** Quantos dias à frente a agenda aparece. Na regra "livre", o check-in abre quando a aula aparece. */
+/**
+ * Quantos dias à frente a agenda aparece (padrão do PRD; a academia muda em Regras).
+ * Na regra "livre", o check-in abre quando a aula aparece.
+ */
 export const DIAS_VISIVEIS = 7;
 
 export interface JanelaDeCheckin {
@@ -14,7 +17,8 @@ export interface JanelaDeCheckin {
 /** Janela do check-in de uma aula (ADR 0012 · abertura.ts). */
 export function janelaDeCheckin(
   aula: { inicio: string },
-  regras: Pick<RegrasAgenda, 'abertura' | 'fechaAntesMin'>,
+  regras: Pick<RegrasAgenda, 'abertura' | 'fechaAntesMin'> &
+    Partial<Pick<RegrasAgenda, 'diasVisiveis'>>,
 ): JanelaDeCheckin {
   const inicio = Date.parse(aula.inicio);
   const antecedencia =
@@ -22,7 +26,7 @@ export function janelaDeCheckin(
       ? 24 * HORA
       : regras.abertura === '2h'
         ? 2 * HORA
-        : DIAS_VISIVEIS * DIA;
+        : (regras.diasVisiveis ?? DIAS_VISIVEIS) * DIA;
   return {
     abre: new Date(inicio - antecedencia),
     fecha: new Date(inicio - regras.fechaAntesMin * MINUTO),
@@ -36,4 +40,16 @@ export function situacaoDaJanela(janela: JanelaDeCheckin, agora: Date): Situacao
   if (t < janela.abre.getTime()) return 'antes';
   if (t >= janela.fecha.getTime()) return 'fechada';
   return 'aberta';
+}
+
+/** A aula está dentro dos dias que a agenda mostra? (hoje conta como o primeiro dia) */
+export function aulaVisivel(
+  diaDaAula: string,
+  hoje: string,
+  regras: Partial<Pick<RegrasAgenda, 'diasVisiveis'>>,
+): boolean {
+  const dias = regras.diasVisiveis ?? DIAS_VISIVEIS;
+  const d = Date.parse(`${diaDaAula}T12:00:00Z`);
+  const h = Date.parse(`${hoje}T12:00:00Z`);
+  return Math.round((d - h) / DIA) < dias;
 }

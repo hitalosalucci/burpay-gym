@@ -85,6 +85,8 @@ export const DiaDaAgenda = z.object({
   /** Box fechado (feriado, recesso, domingo sem grade). */
   fechado: z.boolean(),
   motivo: z.string().nullable(),
+  /** Dia além dos dias visíveis da academia: quando as aulas aparecem. */
+  abreEm: DataISO.nullable(),
   aulas: z.array(AulaParaAluno),
 });
 export type DiaDaAgenda = z.infer<typeof DiaDaAgenda>;

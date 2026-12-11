@@ -3,6 +3,9 @@ import { z } from 'zod';
 export const CodigoErro = z.enum([
   'CHECKIN_FORA_DA_JANELA',
   'PLANO_LIMITE_SEMANAL',
+  'LIMITE_DIARIO',
+  'CONTRASTE_INSUFICIENTE',
+  'DADOS_INVALIDOS',
   'SEM_PLANO',
   'PLANO_BLOQUEADO',
   'AULA_LOTADA',

@@ -42,6 +42,8 @@ const REGRAS: RegrasAgenda = {
   bloqueioAtrasoDias: 5,
   metaMinimaSemanal: 2,
   prazoChamadaHoras: 2,
+  diasVisiveis: 7,
+  aulasPorDia: 1,
 };
 const AGORA = new Date('2026-12-09T16:50:00-03:00');
 const aula = (

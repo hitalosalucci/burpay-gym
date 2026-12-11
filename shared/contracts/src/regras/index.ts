@@ -15,3 +15,4 @@ export * from './conquistas';
 export * from './ranking';
 export * from './recordes';
 export * from './equipe';
+export * from './gestao';

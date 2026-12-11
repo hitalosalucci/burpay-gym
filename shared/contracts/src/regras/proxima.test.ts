@@ -19,6 +19,7 @@ const aula = (
 const dia = (aulas: AulaParaAluno[], fechado = false): DiaDaAgenda => ({
   data: '2026-12-09',
   fechado,
+  abreEm: null,
   motivo: null,
   aulas,
 });
