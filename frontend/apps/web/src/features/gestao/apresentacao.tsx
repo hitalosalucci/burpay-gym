@@ -143,3 +143,55 @@ export function baixarCsv(nome: string, linhas: (string | number)[][]) {
   a.click();
   URL.revokeObjectURL(url);
 }
+
+/** "2026-12-01" → "2026-12-31". */
+export function ultimoDiaDoMes(mes: string): string {
+  const [a, m] = mes.split('-').map(Number) as [number, number];
+  const bissexto = (a % 4 === 0 && a % 100 !== 0) || a % 400 === 0;
+  const dias = [31, bissexto ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]!;
+  return `${mes.slice(0, 7)}-${dias}`;
+}
+
+/** Botões que ligam e desligam (vários escolhidos), com check e aria-pressed. */
+export function Alternaveis<V extends string>({
+  rotulo,
+  opcoes,
+  valores,
+  aoMudar,
+}: {
+  rotulo: string;
+  opcoes: readonly { valor: V; rotulo: string }[];
+  valores: readonly V[];
+  aoMudar: (valores: V[]) => void;
+}) {
+  return (
+    <fieldset className="m-0 flex flex-col gap-2 border-0 p-0">
+      <legend className="mb-2 text-[13px] font-semibold tracking-[1px] text-text-muted uppercase">
+        {rotulo}
+      </legend>
+      <div className="flex flex-wrap gap-2">
+        {opcoes.map((o) => {
+          const ligado = valores.includes(o.valor);
+          return (
+            <button
+              key={o.valor}
+              type="button"
+              aria-pressed={ligado}
+              onClick={() =>
+                aoMudar(ligado ? valores.filter((v) => v !== o.valor) : [...valores, o.valor])
+              }
+              className={cn(
+                'flex h-11 min-w-[60px] items-center justify-center rounded-ctl border border-solid px-3 text-[15px] font-semibold tabular-nums transition-colors duration-150',
+                ligado
+                  ? 'border-text bg-text text-bg'
+                  : 'border-border-strong bg-transparent text-text hover:bg-surface-raised',
+              )}
+            >
+              {o.rotulo}
+            </button>
+          );
+        })}
+      </div>
+    </fieldset>
+  );
+}
