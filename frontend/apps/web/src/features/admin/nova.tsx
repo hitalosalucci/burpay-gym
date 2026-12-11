@@ -85,7 +85,11 @@ export function NovaAcademiaTela() {
   );
   erros.slug ??= conflito.slug;
   erros.codigo ??= conflito.codigo;
-  const etapaValida = (i: number) => CAMPOS_DA_ETAPA[i]!.every((k) => !erros[k]);
+  // Código e endereço só valem depois de conferir a lista: sem ela, a etapa 2 não fecha.
+  const conferindo = academias.isPending;
+  const etapaValida = (i: number) =>
+    CAMPOS_DA_ETAPA[i]!.every((k) => !erros[k]) &&
+    !(conferindo && CAMPOS_DA_ETAPA[i]!.includes('codigo'));
   // Recarregou no meio: volta para a primeira etapa incompleta.
   const primeiraIncompleta = CAMPOS_DA_ETAPA.findIndex((_, i) => !etapaValida(i));
   const etapa = Math.min(
@@ -387,7 +391,11 @@ export function NovaAcademiaTela() {
               </Button>
             ) : null}
             {etapa < 5 ? (
-              <Button className="flex-1" onClick={avancar}>
+              <Button
+                className="flex-1"
+                onClick={avancar}
+                carregando={conferindo && CAMPOS_DA_ETAPA[i]!.includes('codigo')}
+              >
                 CONTINUAR
               </Button>
             ) : (
