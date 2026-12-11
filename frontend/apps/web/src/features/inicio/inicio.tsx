@@ -82,6 +82,7 @@ function Cabecalho() {
       <div className="flex min-w-0 flex-1 flex-col">
         {m.logos ? (
           // Logo horizontal da academia no topo (ADR 0023): no mínimo 140 px de largura.
+          // eslint-disable-next-line @next/next/no-img-element
           <img
             src={m.logos.horizontal}
             alt={m.nome}
@@ -235,7 +236,7 @@ function ProximaAula() {
   const qv = aula.quemVai;
 
   async function checkin() {
-    const r = await acao.fazer(aula!.id);
+    const r = await acao.fazer(aula!.id, aula!);
     if (r === 'feito' || r === 'guardado') router.push(rota(rotaDaFolha(aula!)));
   }
 

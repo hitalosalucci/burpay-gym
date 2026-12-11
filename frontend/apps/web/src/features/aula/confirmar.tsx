@@ -116,7 +116,7 @@ function Pergunta({ aula }: { aula: AulaParaAluno }) {
         <Button
           variante="fantasma"
           onClick={async () => {
-            const r = await acao.fazer(aula.id);
+            const r = await acao.fazer(aula.id, aula);
             if (r === 'feito' || r === 'guardado') setResposta(null);
           }}
         >

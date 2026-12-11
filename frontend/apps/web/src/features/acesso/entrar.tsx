@@ -77,7 +77,9 @@ export function Entrar() {
       await confirmar.mutateAsync({ celular: login.trim(), codigo: valor });
       // A abertura da academia faz a transição para dentro do app (ADR 0022).
       try {
-        sessionStorage.removeItem(chaveDaAbertura(academia.endereco.slug));
+        // Com a transição "depois de entrar" desligada na marca (ADR 0023), não repete a abertura.
+        if (academia.marca.transicao?.momentos.depoisDeEntrar !== false)
+          sessionStorage.removeItem(chaveDaAbertura(academia.endereco.slug));
       } catch {
         // Sem sessionStorage: a abertura aparece do mesmo jeito.
       }

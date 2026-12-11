@@ -98,7 +98,7 @@ export function DetalheDaAula({
   }
 
   async function checkin() {
-    const r = await acao.fazer(aula.id);
+    const r = await acao.fazer(aula.id, aula);
     if (r === 'feito' || r === 'guardado') aoFazerCheckin?.();
   }
 

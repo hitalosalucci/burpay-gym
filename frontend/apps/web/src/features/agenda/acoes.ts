@@ -6,6 +6,7 @@ import { useFazerCheckin } from '@/data/agenda/agenda.hooks';
 import { useSemInternet } from '@/data/rede/rede.hooks';
 import { useRotaDaAcademia } from '@/lib/endereco/link-academia';
 import { codigoDoErro, textoDoErro } from '@/lib/erros';
+import { comemorarCheckin, type AulaComemorada } from './comemoracao';
 
 export type ResultadoDoCheckin = 'feito' | 'guardado' | 'limite' | 'erro';
 
@@ -20,7 +21,8 @@ export function useAcaoDeCheckin() {
   const rota = useRotaDaAcademia();
   const { mostrar } = useToast();
 
-  async function fazer(aulaId: string): Promise<ResultadoDoCheckin> {
+  /** Com `aula`, o check-in feito mostra a comemoração da marca, se a academia usa (ADR 0023). */
+  async function fazer(aulaId: string, aula?: AulaComemorada): Promise<ResultadoDoCheckin> {
     const pedido = checkin.fazer(aulaId);
     if (semInternet) {
       pedido.catch(() => undefined);
@@ -29,6 +31,7 @@ export function useAcaoDeCheckin() {
     }
     try {
       await pedido;
+      if (aula) comemorarCheckin(aula);
       return 'feito';
     } catch (e) {
       const codigo = codigoDoErro(e);

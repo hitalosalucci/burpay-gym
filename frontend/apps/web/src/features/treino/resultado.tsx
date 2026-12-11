@@ -27,6 +27,7 @@ import { textoDoErro } from '@/lib/erros';
 import { lerNumero, mascaraTempo } from '@/lib/mascaras';
 import { ErroDaTela, TelaInterna, TopoDaTela } from '../aluno/estados';
 import { ROTULO_DA_VERSAO } from './treino';
+import { comemorarResultado } from '../agenda/comemoracao';
 
 /** /workout/result/[aulaId]: registrar o resultado do WOD e ver a turma. */
 export function Resultado({ aulaId }: { aulaId: string }) {
@@ -132,6 +133,7 @@ function Formulario({
     };
     try {
       await registrar.mutateAsync(entrada);
+      comemorarResultado(wod.benchmark ? `${wod.benchmark} · ${wod.formato}` : wod.formato);
       aoSalvar();
     } catch (err) {
       mostrar({ texto: textoDoErro(err), tom: 'erro' });

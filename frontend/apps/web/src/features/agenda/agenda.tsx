@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef } from 'react';
 import { parseAsBoolean, parseAsString, useQueryStates } from 'nuqs';
 import { literalNaUrl, chavesNaUrl } from '@/lib/url/parametros';
 import type { AulaParaAluno, DiaDaAgenda, MarcaDoDia } from '@burpay/contracts';
@@ -20,8 +20,6 @@ import {
   type DiaDoSeletor,
 } from '@burpay/ui';
 import { AgendaMes, Chama, SemSinal } from '@burpay/ui/icones';
-import { TransicaoDeMarca } from '@burpay/ui';
-import { useSemMovimento } from '@/lib/movimento';
 import {
   formatarDiaCurto,
   formatarData,
@@ -89,13 +87,6 @@ export function Agenda() {
   const semana = useSemana();
   const semInternet = useSemInternet();
   const acao = useAcaoDeCheckin();
-
-  // Comemoração da marca depois do check-in (ADR 0023), só se a academia configurou.
-  const [comemorar, setComemorar] = useState<AulaParaAluno | null>(null);
-  const semMovimento = useSemMovimento();
-  const celebrar = (a: AulaParaAluno | null) => {
-    if (a && academia.marca.transicao?.momentos.depoisDoCheckin) setComemorar(a);
-  };
 
   const diaEscolhido = q.dia ?? hoje;
   const doDia = dias.data?.find((d) => d.data === diaEscolhido);
@@ -319,11 +310,9 @@ export function Agenda() {
                         }}
                         aoAbrir={() => void setQ({ aula: a.id, folha: null, feito: false })}
                         aoFazerCheckin={async () => {
-                          const r = await acao.fazer(a.id);
-                          if (r === 'feito' || r === 'guardado') {
+                          const r = await acao.fazer(a.id, a);
+                          if (r === 'feito' || r === 'guardado')
                             void setQ({ aula: a.id, feito: true });
-                            if (r === 'feito') celebrar(a);
-                          }
                         }}
                       />
                     );
@@ -343,20 +332,8 @@ export function Agenda() {
           if (!abrir) void setQ({ aula: null, folha: null, feito: false });
         }}
         aoVerQuemVai={(ver) => void setQ({ folha: ver ? 'quem' : null })}
-        aoFazerCheckin={() => {
-          void setQ({ feito: true }, { history: 'replace' });
-          celebrar(aulaAberta);
-        }}
+        aoFazerCheckin={() => void setQ({ feito: true }, { history: 'replace' })}
       />
-      {comemorar ? (
-        <TransicaoDeMarca
-          marca={academia.marca}
-          titulo="CHECK-IN FEITO"
-          detalhe={`${diaISO(comemorar.inicio) === hoje ? 'Hoje' : formatarDiaCurto(comemorar.inicio)}, ${formatarHora(comemorar.inicio)} · Coach ${comemorar.coach.apelido}`}
-          semMovimento={semMovimento}
-          aoTerminar={() => setComemorar(null)}
-        />
-      ) : null}
 
       <FolhaDoMes
         aberta={q.folha === 'mes'}
