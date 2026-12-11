@@ -46,7 +46,8 @@ test.describe('fundação', () => {
 
     await entrarComo(page, 'us-marcos');
     await expect(page).toHaveURL(url.usina('/painel'));
-    await expect(page.getByTestId('teste-perfil')).toHaveText('Marcos Silva · dono');
+    await expect(page.getByRole('link', { name: 'Financeiro' }).first()).toBeVisible();
+    await expect(page.getByText('Só o dono da Usina libera esta área.')).toHaveCount(0);
   });
 
   test('a sessão é da academia: conta da Maré não abre a Usina', async ({ page }) => {
