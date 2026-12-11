@@ -1,7 +1,7 @@
 'use client';
 
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { Perfil } from '@burpay/contracts';
+import type { ContaNova, Perfil } from '@burpay/contracts';
 import { chaves } from '../chaves';
 import { servicos } from '../servicos';
 import { useSessaoInicial } from '@/lib/academia/contexto';
@@ -30,6 +30,16 @@ export function useConfirmarCodigo() {
   return useMutation({
     mutationFn: ({ celular, codigo }: { celular: string; codigo: string }) =>
       servicos.sessao.confirmarCodigo(academia, celular, codigo),
+    onSuccess: (sessao) => cliente.setQueryData(chaves.sessao.atual(academia), sessao),
+  });
+}
+
+export function useCriarConta() {
+  const { academia } = useSessaoInicial();
+  const cliente = useQueryClient();
+  return useMutation({
+    mutationFn: ({ conta, codigo }: { conta: ContaNova; codigo: string }) =>
+      servicos.sessao.criarConta(academia ?? '', conta, codigo),
     onSuccess: (sessao) => cliente.setQueryData(chaves.sessao.atual(academia), sessao),
   });
 }

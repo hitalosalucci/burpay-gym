@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { Perfil, type CookieSessao, type ErroApi } from '@burpay/contracts';
 import { fonte, mockPermitido } from '@/data/config';
 import { servicos } from '@/data/servicos';
+import { idDaContaNova } from '@/data/mock/conta-nova.mock';
 import {
   CODIGO_LOGIN_MOCK,
   contaPorCelular,
@@ -27,6 +28,8 @@ const Pedido = z.object({
   codigo: z.string().optional(),
   contaId: z.string().optional(),
   perfilAtivo: Perfil.optional(),
+  /** Criar conta no cadastro (passos 1 e 2). */
+  cadastro: z.object({ nome: z.string(), celular: z.string(), email: z.string() }).optional(),
 });
 
 const erro = (codigo: ErroApi['codigo'], status: number) =>
@@ -81,6 +84,15 @@ export async function POST(req: NextRequest) {
   const { academia: slug, celular, codigo, contaId } = pedido.data;
   const ctx = await contexto(slug);
   if (!ctx) return erro('NAO_ENCONTRADO', 404);
+
+  if (pedido.data.cadastro) {
+    if (codigo !== CODIGO_LOGIN_MOCK || ctx.academiaId === null)
+      return erro('CODIGO_INVALIDO', 400);
+    const { nome, celular: cel, email } = pedido.data.cadastro;
+    if (contaPorCelular(ctx.academiaId, cel)) return erro('CELULAR_JA_CADASTRADO', 409);
+    const novaId = idDaContaNova({ nome, celular: cel.replace(/\D/g, ''), email });
+    return gravar(req, slug, { contaId: novaId, academiaId: ctx.academiaId, perfilAtivo: 'aluno' });
+  }
 
   let conta;
   if (contaId) {

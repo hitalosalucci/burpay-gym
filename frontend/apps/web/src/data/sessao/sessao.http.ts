@@ -7,6 +7,7 @@ const naoImplementado = () => {
 export const sessaoHttp: SessaoService = {
   entrar: naoImplementado,
   confirmarCodigo: naoImplementado,
+  criarConta: naoImplementado,
   atual: naoImplementado,
   trocarPerfil: naoImplementado,
   sair: naoImplementado,

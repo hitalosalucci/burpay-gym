@@ -48,7 +48,10 @@ export async function proxy(req: NextRequest) {
       const academiaId = enderecos.find((e) => e.slug === endereco.slug)?.academiaId;
       const cookie = await lerSessao(req.cookies.get(NOME_COOKIE_SESSAO)?.value, segredoDaSessao());
       if (!cookie || cookie.academiaId !== academiaId) {
-        return redirecionar(rotaDaAcademia(endereco, rota === '/' ? '/boas-vindas' : '/entrar'));
+        if (rota === '/') return redirecionar(rotaDaAcademia(endereco, '/boas-vindas'));
+        // Guarda o destino: depois de entrar, o aluno volta para onde ia (aviso, link de aula).
+        const volta = encodeURIComponent(rota + req.nextUrl.search);
+        return redirecionar(`${rotaDaAcademia(endereco, '/entrar')}?volta=${volta}`);
       }
       // O "/" é o início do aluno; os outros perfis abrem o próprio shell (ADR 0003).
       const area = areaInicial(cookie.perfilAtivo);
@@ -61,5 +64,7 @@ export async function proxy(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api/|_next/|sw\\.js|favicon\\.ico|.*\\.(?:png|svg|ico|webp|jpg|woff2?)$).*)'],
+  matcher: [
+    '/((?!api/|_next/|serwist/|sw\\.js|favicon\\.ico|.*\\.(?:png|svg|ico|webp|jpg|woff2?)$).*)',
+  ],
 };

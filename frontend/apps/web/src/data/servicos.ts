@@ -1,13 +1,46 @@
 import { fonte } from './config';
 import { academiasHttp } from './academias/academias.http';
 import { academiasMock } from './academias/academias.mock';
+import { agendaHttp } from './agenda/agenda.http';
+import { agendaMock } from './agenda/agenda.mock';
+import { avisosHttp } from './avisos/avisos.http';
+import { avisosMock } from './avisos/avisos.mock';
+import { cadastroHttp } from './cadastro/cadastro.http';
+import { cadastroMock } from './cadastro/cadastro.mock';
+import { pagamentosHttp } from './pagamentos/pagamentos.http';
+import { pagamentosMock } from './pagamentos/pagamentos.mock';
+import { planosHttp } from './planos/planos.http';
+import { planosMock } from './planos/planos.mock';
 import { sessaoHttp } from './sessao/sessao.http';
 import { sessaoMock } from './sessao/sessao.mock';
+import { treinosHttp } from './treinos/treinos.http';
+import { treinosMock } from './treinos/treinos.mock';
 import type { AcademiasService } from './academias/academias.service';
+import type { AgendaService } from './agenda/agenda.service';
+import type { AvisosService } from './avisos/avisos.service';
+import type { CadastroService } from './cadastro/cadastro.service';
+import type { PagamentosService } from './pagamentos/pagamentos.service';
+import type { PlanosService } from './planos/planos.service';
 import type { SessaoService } from './sessao/sessao.service';
+import type { TreinosService } from './treinos/treinos.service';
 
 /** Escolhe a implementação de cada recurso (ADR 0011). */
-export const servicos: { academias: AcademiasService; sessao: SessaoService } = {
+export const servicos: {
+  academias: AcademiasService;
+  sessao: SessaoService;
+  agenda: AgendaService;
+  planos: PlanosService;
+  pagamentos: PagamentosService;
+  cadastro: CadastroService;
+  treinos: TreinosService;
+  avisos: AvisosService;
+} = {
   academias: fonte.academias === 'http' ? academiasHttp : academiasMock,
   sessao: fonte.sessao === 'http' ? sessaoHttp : sessaoMock,
+  agenda: fonte.agenda === 'http' ? agendaHttp : agendaMock,
+  planos: fonte.planos === 'http' ? planosHttp : planosMock,
+  pagamentos: fonte.pagamentos === 'http' ? pagamentosHttp : pagamentosMock,
+  cadastro: fonte.cadastro === 'http' ? cadastroHttp : cadastroMock,
+  treinos: fonte.treinos === 'http' ? treinosHttp : treinosMock,
+  avisos: fonte.avisos === 'http' ? avisosHttp : avisosMock,
 };

@@ -6,6 +6,7 @@ type Corpo = {
   codigo?: string;
   contaId?: string;
   perfilAtivo?: string;
+  cadastro?: { nome: string; celular: string; email: string };
 };
 
 /** Fala com app/api/dev/sessao (só existe com a sessão simulada, ADR 0014). */

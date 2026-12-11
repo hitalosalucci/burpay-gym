@@ -7,6 +7,12 @@ export const fonte = {
   academias: ler(process.env.NEXT_PUBLIC_DADOS_ACADEMIAS),
   sessao: ler(process.env.NEXT_PUBLIC_DADOS_SESSAO),
   relogio: ler(process.env.NEXT_PUBLIC_DADOS_RELOGIO),
+  agenda: ler(process.env.NEXT_PUBLIC_DADOS_AGENDA),
+  planos: ler(process.env.NEXT_PUBLIC_DADOS_PLANOS),
+  pagamentos: ler(process.env.NEXT_PUBLIC_DADOS_PAGAMENTOS),
+  cadastro: ler(process.env.NEXT_PUBLIC_DADOS_CADASTRO),
+  treinos: ler(process.env.NEXT_PUBLIC_DADOS_TREINOS),
+  avisos: ler(process.env.NEXT_PUBLIC_DADOS_AVISOS),
 } as const;
 
 /** Mocks só rodam em desenvolvimento, testes ou prévias liberadas. */
