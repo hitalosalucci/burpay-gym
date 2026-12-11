@@ -3,6 +3,7 @@ import type { Academia, Sessao, Tema } from '@burpay/contracts';
 import { calcularMarca, MARCA_PLATAFORMA } from '@burpay/tokens';
 import { ToastProvider } from '@burpay/ui';
 import { BarraDevSobDemanda } from '@/dev/barra-dev-sob-demanda';
+import { GestoDeVoltar } from '@/lib/gesto-de-voltar';
 import { ProvedorPwa } from '@/lib/pwa/atualizacao';
 import { ProvedorAcademia, ProvedorSessao } from '@/lib/academia/contexto';
 import { AcademiaViva } from './academia-viva';
@@ -42,6 +43,7 @@ export function DocumentoBase({
           <ProvedorPwa>
             {academia ? <AcademiaViva /> : null}
             {children}
+            <GestoDeVoltar />
             {process.env.NEXT_PUBLIC_BARRA_DEV === '1' ? <BarraDevSobDemanda /> : null}
           </ProvedorPwa>
         </ToastProvider>

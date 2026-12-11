@@ -39,6 +39,9 @@ export function SearchField({
           value={value}
           onChange={(e) => onValueChange(e.target.value)}
           autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
+          enterKeyHint="search"
           className="h-full min-w-0 flex-1 border-0 bg-transparent font-body text-[16px] text-text outline-none placeholder:text-text-disabled [&::-webkit-search-cancel-button]:hidden"
           {...props}
         />

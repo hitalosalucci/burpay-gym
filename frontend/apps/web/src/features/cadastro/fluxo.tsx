@@ -87,6 +87,7 @@ export function TelaDoPasso({ passo, voltar, pular, carregando, children }: Tela
       <header className="flex items-center gap-3">
         <LinkAcademia
           href={voltar}
+          data-voltar
           aria-label="Voltar"
           className="flex size-11 shrink-0 items-center justify-center rounded-ctl border border-solid border-border text-text"
         >

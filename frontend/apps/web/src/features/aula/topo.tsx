@@ -16,7 +16,7 @@ export function TopoDaAula({
 }) {
   return (
     <header className="flex items-center gap-3">
-      <IconButton rotulo="Voltar para a agenda" render={<LinkAcademia href={voltar} />}>
+      <IconButton rotulo="Voltar para a agenda" render={<LinkAcademia href={voltar} data-voltar />}>
         <Voltar tamanho={22} />
       </IconButton>
       <span className="flex min-w-0 flex-1 flex-col">

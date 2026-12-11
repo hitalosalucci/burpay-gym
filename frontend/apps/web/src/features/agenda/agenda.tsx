@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import { parseAsBoolean, parseAsString, useQueryStates } from 'nuqs';
 import { literalNaUrl, chavesNaUrl } from '@/lib/url/parametros';
 import type { AulaParaAluno, DiaDaAgenda, MarcaDoDia } from '@burpay/contracts';
@@ -32,6 +32,7 @@ import { useAula, useDiasDaAgenda, useMesDaAgenda, useSemana } from '@/data/agen
 import { useSemInternet } from '@/data/rede/rede.hooks';
 import { noRelogioDoApp } from '@/data/relogio';
 import { useAgora } from '@/data/relogio/relogio.hooks';
+import { useDeslizeHorizontal } from '@/lib/gestos';
 import { useAcademiaAtual } from '@/lib/academia/contexto';
 import { useAcaoDeCheckin } from './acoes';
 import {
@@ -89,6 +90,16 @@ export function Agenda() {
 
   const diaEscolhido = q.dia ?? hoje;
   const doDia = dias.data?.find((d) => d.data === diaEscolhido);
+
+  // Deslizar o dedo para o lado troca de dia, como num calendário (só no toque).
+  const areaDoDia = useRef<HTMLDivElement>(null);
+  useDeslizeHorizontal(areaDoDia, (sentido) => {
+    const lista = dias.data ?? [];
+    const i = lista.findIndex((d) => d.data === diaEscolhido);
+    const vizinho = lista[sentido === 'esquerda' ? i + 1 : i - 1];
+    if (i < 0 || !vizinho) return;
+    void setQ({ dia: vizinho.data === hoje ? null : vizinho.data }, { history: 'replace' });
+  });
   const aulaAberta = useMemo(
     () => dias.data?.flatMap((d) => d.aulas).find((a) => a.id === q.aula) ?? null,
     [dias.data, q.aula],
@@ -181,126 +192,137 @@ export function Agenda() {
         ) : null}
       </header>
 
-      <div className="flex items-baseline justify-between gap-2">
-        <h2 className="m-0 font-display text-[20px] font-bold">
-          {tituloDoDia(`${diaEscolhido}T12:00:00-03:00`, agora)}
-        </h2>
-        <span className="text-[13px] text-text-muted">{subtitulo(doDia)}</span>
-      </div>
-
-      {dias.isPending ? (
-        <Carregando rotulo="Carregando as aulas">
-          {[0, 1, 2].map((i) => (
-            <Skeleton key={i} className="h-[92px] w-full rounded-card" />
-          ))}
-        </Carregando>
-      ) : dias.isError && !dias.data ? (
-        <Banner
-          tom="perigo"
-          titulo="Não deu para carregar a agenda."
-          acao={
-            <Button variante="secundario" tamanho="pequeno" onClick={() => dias.refetch()}>
-              Tentar de novo
-            </Button>
-          }
+      <div ref={areaDoDia} className="flex flex-1 flex-col">
+        <div
+          key={diaEscolhido}
+          className="flex flex-1 animate-tela flex-col gap-2.5 motion-reduce:animate-none"
         >
-          {semInternet
-            ? 'Sem internet e nada salvo ainda. Conecte e tente de novo.'
-            : 'Tente de novo em instantes.'}
-        </Banner>
-      ) : !doDia ? (
-        <EmptyState
-          objeto="cone"
-          titulo="Fora da agenda"
-          texto="A agenda mostra esta semana e a próxima."
-          acao={
-            <Button variante="secundario" onClick={() => void setQ({ dia: null })}>
-              Voltar para hoje
-            </Button>
-          }
-        />
-      ) : doDia.abreEm ? (
-        <EmptyState
-          objeto="kettlebell"
-          titulo="Agenda ainda fechada"
-          texto={`As aulas deste dia aparecem em ${formatarData(`${doDia.abreEm}T12:00:00-03:00`)}.`}
-          acao={
-            <Button variante="fantasma" onClick={() => void setQ({ dia: null })}>
-              Voltar para hoje
-            </Button>
-          }
-        />
-      ) : doDia.fechado || doDia.aulas.length === 0 ? (
-        <EmptyState
-          objeto="anilha"
-          titulo="Sem aulas neste dia"
-          texto={
-            doDia.motivo ? `${doDia.motivo}. Descanso também conta.` : 'Descanso também conta.'
-          }
-          acao={
-            diaEscolhido !== hoje ? (
-              <Button variante="fantasma" onClick={() => void setQ({ dia: null })}>
-                Voltar para hoje
-              </Button>
-            ) : undefined
-          }
-        />
-      ) : filtradas.length === 0 ? (
-        <EmptyState
-          objeto="kettlebell"
-          titulo="Nenhuma aula desse tipo"
-          texto={`Sem ${modalidades.find((m) => m.id === q.modalidade)?.nome ?? 'aulas'} neste dia.`}
-          acao={
-            <Button variante="secundario" onClick={() => void setQ({ modalidade: null })}>
-              Ver todas
-            </Button>
-          }
-        />
-      ) : (
-        PERIODOS.map((p, i) => {
-          const de = i === 0 ? 0 : PERIODOS[i - 1]!.ate;
-          const aulas = filtradas.filter((a) => horaDe(a) >= de && horaDe(a) < p.ate);
-          if (!aulas.length) return null;
-          return (
-            <section
-              key={p.rotulo}
-              aria-label={p.rotulo}
-              data-entrada
-              className="flex flex-col gap-2"
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="m-0 font-display text-[20px] font-bold">
+              {tituloDoDia(`${diaEscolhido}T12:00:00-03:00`, agora)}
+            </h2>
+            <span className="text-[13px] text-text-muted">{subtitulo(doDia)}</span>
+          </div>
+
+          {dias.isPending ? (
+            <Carregando rotulo="Carregando as aulas">
+              {[0, 1, 2].map((i) => (
+                <Skeleton key={i} className="h-[92px] w-full rounded-card" />
+              ))}
+            </Carregando>
+          ) : dias.isError && !dias.data ? (
+            <Banner
+              tom="perigo"
+              titulo="Não deu para carregar a agenda."
+              acao={
+                <Button variante="secundario" tamanho="pequeno" onClick={() => dias.refetch()}>
+                  Tentar de novo
+                </Button>
+              }
             >
-              <span className="text-[11px] font-bold tracking-[1px] text-text-muted">
-                {p.rotulo}
-              </span>
-              {aulas.map((a) => {
-                const mod = modalidadeDa(academia, a);
-                return (
-                  <ClassCard
-                    key={a.id}
-                    hora={formatarHora(a.inicio)}
-                    duracao={`${minutosDa(a)} min`}
-                    nome={mod.nome.toUpperCase()}
-                    cor={mod.cor}
-                    coach={a.coach.apelido}
-                    estado={estadoDoCard(a)}
-                    rotuloEstado={rotuloDoEstado(a, agora)}
-                    quemVai={{
-                      modo: a.quemVai.modo,
-                      pessoas: a.quemVai.pessoas.map(pessoaNaAula),
-                      total: a.quemVai.total,
-                    }}
-                    vagas={{ ocupadas: a.ocupadas, total: a.capacidade ?? Math.max(a.ocupadas, 1) }}
-                    aoAbrir={() => void setQ({ aula: a.id, folha: null, feito: false })}
-                    aoFazerCheckin={async () => {
-                      const r = await acao.fazer(a.id);
-                      if (r === 'feito' || r === 'guardado') void setQ({ aula: a.id, feito: true });
-                    }}
-                  />
-                );
-              })}
-            </section>
-          );
-        })
-      )}
+              {semInternet
+                ? 'Sem internet e nada salvo ainda. Conecte e tente de novo.'
+                : 'Tente de novo em instantes.'}
+            </Banner>
+          ) : !doDia ? (
+            <EmptyState
+              objeto="cone"
+              titulo="Fora da agenda"
+              texto="A agenda mostra esta semana e a próxima."
+              acao={
+                <Button variante="secundario" onClick={() => void setQ({ dia: null })}>
+                  Voltar para hoje
+                </Button>
+              }
+            />
+          ) : doDia.abreEm ? (
+            <EmptyState
+              objeto="kettlebell"
+              titulo="Agenda ainda fechada"
+              texto={`As aulas deste dia aparecem em ${formatarData(`${doDia.abreEm}T12:00:00-03:00`)}.`}
+              acao={
+                <Button variante="fantasma" onClick={() => void setQ({ dia: null })}>
+                  Voltar para hoje
+                </Button>
+              }
+            />
+          ) : doDia.fechado || doDia.aulas.length === 0 ? (
+            <EmptyState
+              objeto="anilha"
+              titulo="Sem aulas neste dia"
+              texto={
+                doDia.motivo ? `${doDia.motivo}. Descanso também conta.` : 'Descanso também conta.'
+              }
+              acao={
+                diaEscolhido !== hoje ? (
+                  <Button variante="fantasma" onClick={() => void setQ({ dia: null })}>
+                    Voltar para hoje
+                  </Button>
+                ) : undefined
+              }
+            />
+          ) : filtradas.length === 0 ? (
+            <EmptyState
+              objeto="kettlebell"
+              titulo="Nenhuma aula desse tipo"
+              texto={`Sem ${modalidades.find((m) => m.id === q.modalidade)?.nome ?? 'aulas'} neste dia.`}
+              acao={
+                <Button variante="secundario" onClick={() => void setQ({ modalidade: null })}>
+                  Ver todas
+                </Button>
+              }
+            />
+          ) : (
+            PERIODOS.map((p, i) => {
+              const de = i === 0 ? 0 : PERIODOS[i - 1]!.ate;
+              const aulas = filtradas.filter((a) => horaDe(a) >= de && horaDe(a) < p.ate);
+              if (!aulas.length) return null;
+              return (
+                <section
+                  key={p.rotulo}
+                  aria-label={p.rotulo}
+                  data-entrada
+                  className="flex flex-col gap-2"
+                >
+                  <span className="text-[11px] font-bold tracking-[1px] text-text-muted">
+                    {p.rotulo}
+                  </span>
+                  {aulas.map((a) => {
+                    const mod = modalidadeDa(academia, a);
+                    return (
+                      <ClassCard
+                        key={a.id}
+                        hora={formatarHora(a.inicio)}
+                        duracao={`${minutosDa(a)} min`}
+                        nome={mod.nome.toUpperCase()}
+                        cor={mod.cor}
+                        coach={a.coach.apelido}
+                        estado={estadoDoCard(a)}
+                        rotuloEstado={rotuloDoEstado(a, agora)}
+                        quemVai={{
+                          modo: a.quemVai.modo,
+                          pessoas: a.quemVai.pessoas.map(pessoaNaAula),
+                          total: a.quemVai.total,
+                        }}
+                        vagas={{
+                          ocupadas: a.ocupadas,
+                          total: a.capacidade ?? Math.max(a.ocupadas, 1),
+                        }}
+                        aoAbrir={() => void setQ({ aula: a.id, folha: null, feito: false })}
+                        aoFazerCheckin={async () => {
+                          const r = await acao.fazer(a.id);
+                          if (r === 'feito' || r === 'guardado')
+                            void setQ({ aula: a.id, feito: true });
+                        }}
+                      />
+                    );
+                  })}
+                </section>
+              );
+            })
+          )}
+        </div>
+      </div>
 
       <FolhaDaAula
         aula={aulaAberta}

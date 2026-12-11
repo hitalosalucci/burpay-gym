@@ -47,7 +47,7 @@ export function TopoDaTela({
 }) {
   return (
     <header className="flex items-center gap-3">
-      <IconButton rotulo={rotuloVoltar} render={<LinkAcademia href={voltar} />}>
+      <IconButton rotulo={rotuloVoltar} render={<LinkAcademia href={voltar} data-voltar />}>
         <Voltar tamanho={22} />
       </IconButton>
       <span className="flex min-w-0 flex-1 flex-col">

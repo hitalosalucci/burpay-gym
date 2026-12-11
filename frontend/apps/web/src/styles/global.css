@@ -289,7 +289,14 @@ body:has(nav[data-barra-abas]) main[data-tela-interna] {
 @media (pointer: coarse) {
   body:has(
       :is(
-        input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']),
+        input:not(
+          [type='checkbox'],
+          [type='radio'],
+          [type='range'],
+          [type='color'],
+          [type='file'],
+          [readonly]
+        ),
         textarea,
         [contenteditable='true']
       ):focus
@@ -314,6 +321,19 @@ html[data-abertura-vista] [data-abertura]:not([data-boas-vindas]) {
   html {
     -webkit-text-size-adjust: 100%;
     background: var(--bg);
+    /* Toque responde na hora: sem a espera do toque duplo para zoom. */
+    touch-action: manipulation;
+  }
+  /* Controles não selecionam texto nem abrem o menu do sistema num toque longo. */
+  button,
+  [role='tab'],
+  [role='radio'],
+  [role='switch'],
+  nav a,
+  label:has(> input[type='checkbox'], > input[type='radio']) {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
   }
   body {
     min-height: 100dvh;
