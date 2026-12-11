@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { GuardaDeArea } from '@/componentes/guarda-de-area';
 import { AberturaDoApp } from '@/features/abertura/abertura-do-app';
+import { NavegacaoDaEquipe } from '@/features/equipe/casca';
 
 export default async function LayoutEquipe({
   params,
@@ -14,6 +15,7 @@ export default async function LayoutEquipe({
     <>
       <GuardaDeArea slug={(await params).academia} area="equipe">
         {children}
+        <NavegacaoDaEquipe />
       </GuardaDeArea>
       <AberturaDoApp />
     </>

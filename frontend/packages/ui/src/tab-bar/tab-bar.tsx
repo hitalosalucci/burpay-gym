@@ -43,10 +43,13 @@ export function TabBar({
   return (
     <nav
       aria-label={rotulo}
+      // Marca a barra do celular: o app reserva o espaço dela e a esconde com o teclado aberto.
+      data-barra-abas={lateral ? undefined : ''}
       className={cn(
+        'touch-manipulation select-none',
         lateral
           ? 'flex flex-col gap-1'
-          : 'grid h-18 grid-cols-5 border-t border-solid border-border bg-bg pb-[env(safe-area-inset-bottom,0px)]',
+          : 'grid h-18 auto-cols-fr grid-flow-col border-t border-solid border-border bg-bg pb-[env(safe-area-inset-bottom,0px)]',
         className,
       )}
     >

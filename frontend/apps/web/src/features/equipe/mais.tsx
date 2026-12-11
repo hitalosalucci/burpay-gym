@@ -21,7 +21,7 @@ export function MaisDaEquipe() {
   const perfil = sessao?.perfilAtivo;
 
   return (
-    <CascaDaEquipe aba="mais">
+    <CascaDaEquipe>
       <h1 className="m-0 font-display text-[44px] leading-none font-extrabold uppercase">Mais</h1>
       {sessao ? (
         <section className="flex items-center gap-3">

@@ -35,7 +35,7 @@ export function HojeDaRecepcaoTela() {
   const proxima = hoje.data?.proxima;
 
   return (
-    <CascaDaEquipe aba="hoje">
+    <CascaDaEquipe>
       <header className="flex items-center gap-3">
         <BrandMark sigla={academia.marca.sigla} tamanho="medio" />
         <span className="flex min-w-0 flex-col">

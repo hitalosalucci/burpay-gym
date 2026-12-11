@@ -111,7 +111,7 @@ export function BaixaNoBalcao() {
   }
 
   return (
-    <CascaDaEquipe aba="cobrancas">
+    <CascaDaEquipe>
       <header className="flex flex-col gap-0.5">
         <span className="text-[12px] font-semibold tracking-[1px] text-text-muted uppercase">
           Receber no balcão

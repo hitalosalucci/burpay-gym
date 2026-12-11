@@ -14,7 +14,11 @@ export function Aula({ aulaId }: { aulaId: string }) {
   const [quem, setQuem] = useState(false);
   const [feito, setFeito] = useState(false);
   return (
-    <main className="mx-auto flex min-h-dvh max-w-md flex-col gap-4 px-4 pt-5 pb-8">
+    <main
+      data-tela
+      data-tela-interna
+      className="mx-auto flex min-h-dvh max-w-md flex-col gap-4 px-4 pt-5 pb-8"
+    >
       <TopoDaAula titulo="Aula" />
       {aula.isPending ? (
         <Carregando rotulo="Carregando a aula">

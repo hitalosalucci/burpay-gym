@@ -23,7 +23,7 @@ import { ErroDaTela } from '../aluno/estados';
 export function Evolucao() {
   const evolucao = useEvolucao();
   return (
-    <CascaDoAluno entrada aba="evolucao" className="gap-4">
+    <CascaDoAluno entrada className="gap-4">
       <h1 className="m-0 font-display text-[36px] leading-none font-extrabold">EVOLUÇÃO</h1>
       {evolucao.isPending ? (
         <Carregando rotulo="Carregando sua evolução">

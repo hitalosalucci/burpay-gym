@@ -55,7 +55,7 @@ export function WodDaSemanaTela() {
 
   if (academia.tipo !== 'box') {
     return (
-      <CascaDaEquipe aba="alunos">
+      <CascaDaEquipe>
         <EmptyState
           tamanho="tela"
           objeto="kettlebell"
@@ -73,7 +73,7 @@ export function WodDaSemanaTela() {
   const semanaAtual = segunda === diasDaSemana(agora)[0];
 
   return (
-    <CascaDaEquipe aba="treinos">
+    <CascaDaEquipe>
       <header className="flex flex-col gap-0.5">
         <span className="text-[12px] font-semibold tracking-[1px] text-text-muted uppercase">
           {semanaAtual ? 'Esta semana' : `Semana de ${formatarData(`${segunda}T12:00:00-03:00`)}`}

@@ -36,7 +36,7 @@ const parametros = {
 export function Treino() {
   const { academia } = useAcademiaAtual();
   return (
-    <CascaDoAluno aba="treino" className="gap-4">
+    <CascaDoAluno className="gap-4">
       {academia.tipo === 'box' ? <WodDoDia /> : <FichaDaSemana />}
     </CascaDoAluno>
   );

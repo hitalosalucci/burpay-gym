@@ -44,7 +44,7 @@ const FOLHAS = ['cartao'] as const;
 export function MeuPlanoTela() {
   const meu = useMeuPlano();
   return (
-    <CascaDoAluno aba="conta" className="gap-4">
+    <CascaDoAluno className="gap-4">
       <h1 className="m-0 font-display text-[36px] leading-none font-extrabold">MEU PLANO</h1>
       {meu.isPending ? (
         <Carregando rotulo="Carregando seu plano">

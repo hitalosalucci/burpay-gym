@@ -39,7 +39,7 @@ export function Conta() {
   const inscricoes = eventos.data?.filter((e) => e.minhaInscricao).length ?? 0;
 
   return (
-    <CascaDoAluno aba="conta" className="gap-5">
+    <CascaDoAluno className="gap-5">
       <header className="flex items-center gap-3.5">
         {s ? (
           <Avatar nome={s.nome} iniciais={s.iniciais} cor={s.corAvatar as CorAvatar} tamanho={56} />

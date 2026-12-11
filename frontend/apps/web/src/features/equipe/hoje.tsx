@@ -49,7 +49,7 @@ export function HojeDoProfessor() {
   const proxima = hoje.data?.aulas.find((a) => !aulaPassou(a, agora));
 
   return (
-    <CascaDaEquipe aba="hoje">
+    <CascaDaEquipe>
       <header className="flex items-center gap-3">
         {sessao ? (
           <Avatar

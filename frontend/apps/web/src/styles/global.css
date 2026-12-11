@@ -277,6 +277,28 @@
   }
 }
 
+/* Tela interna com a barra de abas do layout: reserva o espaço da barra no fim. */
+body:has(nav[data-barra-abas]) main[data-tela-interna] {
+  padding-bottom: calc(72px + 24px + env(safe-area-inset-bottom, 0px));
+}
+
+/*
+ * Celular com teclado aberto: a barra de abas sai da frente do campo, como nos apps nativos.
+ * Vale só para campos de texto (checkbox, rádio, cor e arquivo não abrem teclado).
+ */
+@media (pointer: coarse) {
+  body:has(
+      :is(
+        input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']),
+        textarea,
+        [contenteditable='true']
+      ):focus
+    )
+    nav[data-barra-abas] {
+    display: none;
+  }
+}
+
 /* Abertura já vista nesta aba (script antes da pintura): não pisca na recarga. */
 html[data-abertura-vista] [data-abertura]:not([data-boas-vindas]) {
   display: none;

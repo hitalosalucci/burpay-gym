@@ -52,7 +52,7 @@ export function AgendaDoProfessor() {
   const comAulas = agenda.data?.filter((d) => d.aulas.length) ?? [];
 
   return (
-    <CascaDaEquipe aba="agenda">
+    <CascaDaEquipe>
       <header className="flex items-end justify-between gap-3">
         <span className="flex flex-col gap-0.5">
           <span className="text-[12px] font-semibold tracking-[1px] text-text-muted uppercase">

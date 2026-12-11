@@ -1,23 +1,13 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { Banner, TabBar, cn, type ItemDeAba } from '@burpay/ui';
-import { Agenda, Evolucao, Inicio, Pessoa, SemSinal, Treino } from '@burpay/ui/icones';
+import { Banner, cn } from '@burpay/ui';
+import { SemSinal } from '@burpay/ui/icones';
 import { useSemInternet } from '@/data/rede/rede.hooks';
-import { LinkAcademia } from '@/lib/endereco/link-academia';
 
-export type AbaDoAluno = 'inicio' | 'agenda' | 'treino' | 'evolucao' | 'conta';
-
-const ABAS: (Omit<ItemDeAba, 'atual'> & { id: AbaDoAluno })[] = [
-  { id: 'inicio', rotulo: 'Início', icone: Inicio, href: '/' },
-  { id: 'agenda', rotulo: 'Agenda', icone: Agenda, href: '/schedule' },
-  { id: 'treino', rotulo: 'Treino', icone: Treino, href: '/workout' },
-  { id: 'evolucao', rotulo: 'Evolução', icone: Evolucao, href: '/progress' },
-  { id: 'conta', rotulo: 'Conta', icone: Pessoa, href: '/account' },
-];
+export type { AbaDoAluno } from './navegacao';
 
 export interface CascaDoAlunoProps {
-  aba: AbaDoAluno;
   children: ReactNode;
   /** Aviso de sem internet próprio da tela (ex.: "Agenda salva às 16:50"); senão, o padrão. */
   avisoSemInternet?: ReactNode;
@@ -26,9 +16,11 @@ export interface CascaDoAlunoProps {
   className?: string;
 }
 
-/** Casca das abas do aluno: conteúdo rolável e barra de 5 abas fixa embaixo. */
+/**
+ * Casca das abas do aluno: conteúdo rolável com o espaço da barra de abas, que vem do layout da
+ * área (`NavegacaoDoAluno`) e fica parada entre as telas.
+ */
 export function CascaDoAluno({
-  aba,
   children,
   avisoSemInternet,
   entrada,
@@ -40,7 +32,10 @@ export function CascaDoAluno({
       <main
         data-tela={entrada ? undefined : ''}
         data-entrada={entrada ? '' : undefined}
-        className={cn('flex flex-1 flex-col gap-3 px-4 pt-4 pb-[calc(72px+16px)]', className)}
+        className={cn(
+          'flex flex-1 flex-col gap-3 px-4 pt-4 pb-[calc(72px+16px+env(safe-area-inset-bottom,0px))]',
+          className,
+        )}
       >
         {semInternet
           ? (avisoSemInternet ?? (
@@ -51,11 +46,6 @@ export function CascaDoAluno({
           : null}
         {children}
       </main>
-      <TabBar
-        className="fixed inset-x-0 bottom-0 z-10 mx-auto max-w-md"
-        link={LinkAcademia}
-        itens={ABAS.map((a) => ({ ...a, atual: a.id === aba }))}
-      />
     </div>
   );
 }

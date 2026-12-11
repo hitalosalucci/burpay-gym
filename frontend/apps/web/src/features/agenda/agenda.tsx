@@ -124,7 +124,6 @@ export function Agenda() {
 
   return (
     <CascaDoAluno
-      aba="agenda"
       className="gap-2.5 pt-[18px]"
       avisoSemInternet={
         <Banner tom="atencao" icone={SemSinal}>

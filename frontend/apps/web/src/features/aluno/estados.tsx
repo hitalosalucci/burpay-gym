@@ -65,11 +65,15 @@ export function TopoDaTela({
   );
 }
 
-/** Página interna sem abas (telas que saem de uma aba): coluna central com respiro. */
+/**
+ * Página interna (sai de uma aba): coluna central com respiro. A barra de abas vem do layout da
+ * área; quando ela aparece, o CSS global reserva o espaço dela no fim (`data-tela-interna`).
+ */
 export function TelaInterna({ children }: { children: ReactNode }) {
   return (
     <main
       data-tela
+      data-tela-interna
       className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 pt-5 pb-8"
     >
       {children}

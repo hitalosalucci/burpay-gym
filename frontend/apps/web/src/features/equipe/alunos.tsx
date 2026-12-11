@@ -50,7 +50,7 @@ export function AlunosDaEquipe() {
   const contar = (f: Filtro) => todos.filter((a) => f === 'todos' || a.grupos.includes(f)).length;
 
   return (
-    <CascaDaEquipe aba="alunos">
+    <CascaDaEquipe>
       <header className="flex items-end justify-between gap-3">
         <span className="flex flex-col gap-0.5">
           <h1 className="m-0 font-display text-[44px] leading-none font-extrabold uppercase">

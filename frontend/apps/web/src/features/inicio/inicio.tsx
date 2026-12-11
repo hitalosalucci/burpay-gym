@@ -58,7 +58,7 @@ export function rotaDaFolha(aula: Pick<AulaParaAluno, 'id' | 'inicio'>, folha?: 
 export function Inicio() {
   const { academia } = useAcademiaAtual();
   return (
-    <CascaDoAluno entrada aba="inicio">
+    <CascaDoAluno entrada>
       <Cabecalho />
       <AvisoObrigatorio />
       <Destaque />
