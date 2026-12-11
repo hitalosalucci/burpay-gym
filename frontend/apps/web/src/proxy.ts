@@ -45,6 +45,8 @@ export async function proxy(req: NextRequest) {
     }
     case 'academia': {
       const { endereco, rota } = r;
+      // Rotas de desenvolvimento chamadas de dentro da academia (modo caminho leva o cookie).
+      if (rota.startsWith('/api/')) return reescrever(rota);
       const nova = rotaAtual(rota, req.nextUrl.search);
       if (nova) return redirecionar(rotaDaAcademia(endereco, nova), 308);
       const interna = rota === '/' ? `/${endereco.slug}` : `/${endereco.slug}${rota}`;
