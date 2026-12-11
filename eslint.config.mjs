@@ -265,7 +265,8 @@ export default tseslint.config(
       'no-restricted-syntax': [
         'error',
         {
-          selector: 'JSXAttribute[name.name="href"] Literal[value=/^\\//]',
+          selector:
+            'JSXOpeningElement:not([name.name="LinkAcademia"]) > JSXAttribute[name.name="href"] Literal[value=/^\\//]',
           message: 'Link interno de academia: use <LinkAcademia> ou rotaDaAcademia() (ADR 0004).',
         },
         {
