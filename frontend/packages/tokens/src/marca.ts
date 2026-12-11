@@ -115,3 +115,6 @@ export const MARCA_PLATAFORMA: EntradaMarca = {
   tema: 'escuro',
   cantos: 'suaves',
 };
+
+/** Cores sugeridas no editor de marca do painel (o dono pode digitar qualquer outra). */
+export const CORES_SUGERIDAS = ['#C8F03C', '#FF6A13', '#3D5AFE', '#E0322F', '#18B6A4'] as const;

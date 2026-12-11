@@ -47,8 +47,6 @@ export function destinoDaAcao(a: AlunoNaGestao): string {
       return `/painel/financeiro?aluno=${a.contaId}`;
     case 'aviso':
       return '/painel/avisos/novo?publico=em-risco';
-    case 'renovar':
-      return `/painel/alunos?aluno=${a.contaId}`;
     default:
       return `/professor/alunos/${a.contaId}`;
   }

@@ -194,6 +194,14 @@ const ROTULO_DO_PERIODO: Record<string, string> = {
   anual: 'anual',
 };
 
+/** Plano estável de quem não tem plano nas fixtures (aluno da turma de exemplo). */
+function planoDeExemplo(academia: Academia, p: PessoaDoDiretorio): string | null {
+  const planos = planosDa(academia).filter((x) => x.vendaNoApp);
+  if (!planos.length) return null;
+  const plano = planos[hash(p.contaId) % planos.length]!;
+  return `${plano.nome} · mensal`;
+}
+
 export function financeiro(academia: Academia, p: PessoaDoDiretorio): Financeiro {
   const fx = fixturesDa(academia);
   const t = agora();
@@ -218,7 +226,9 @@ export function financeiro(academia: Academia, p: PessoaDoDiretorio): Financeiro
   const devedor = pago ? undefined : fx.equipe.devedores.find((d) => d.id === p.contaId);
   const dias = devedor ? Math.max(0, diasEntre(emDiaEHora(devedor.venceuEm, '00:00'), t)) : 0;
   return {
-    plano: devedor?.plano ?? (info?.plano ? `${info.plano} · mensal` : null),
+    plano:
+      devedor?.plano ??
+      (info?.plano ? `${info.plano} · mensal` : p.convite ? null : planoDeExemplo(academia, p)),
     diasDeAtraso: dias,
     emAbertoCentavos: devedor?.centavos ?? 0,
     venceuEm: devedor?.venceuEm ?? null,
