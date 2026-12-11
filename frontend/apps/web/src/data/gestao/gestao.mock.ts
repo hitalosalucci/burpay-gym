@@ -478,6 +478,11 @@ function membrosDa(academia: Academia): MembroDaEquipe[] {
 
 /* ------------------------------------------------------------------ rede */
 
+/** Alunos ativos da rede (todas as unidades), para o painel da plataforma. */
+export function alunosDaRede(academia: Academia): number {
+  return redeDa(academia, alunosCalculados(academia)).unidades.reduce((t, u) => t + u.alunos, 0);
+}
+
 function redeDa(academia: Academia, alunos: AlunoCalculado[]) {
   const fx = fixturesDaGestao(academia);
   const g = lerGestao(academia);

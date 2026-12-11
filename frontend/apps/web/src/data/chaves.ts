@@ -91,6 +91,12 @@ export const chaves = {
     rascunho: (slug: string) => ['cadastro', slug, 'rascunho'] as const,
     convite: (slug: string, codigo: string) => ['cadastro', slug, 'convite', codigo] as const,
   },
+  plataforma: {
+    tudo: ['plataforma'] as const,
+    academias: ['plataforma', 'academias'] as const,
+    cobranca: ['plataforma', 'cobranca'] as const,
+    saude: ['plataforma', 'saude'] as const,
+  },
   /** Chaves de mutação que sobrevivem a recarregar a página (pausadas sem internet). */
   mutacoes: { checkin: ['mutacao', 'checkin'] as const },
 };
