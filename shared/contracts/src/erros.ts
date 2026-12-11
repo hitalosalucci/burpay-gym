@@ -20,6 +20,10 @@ export const CodigoErro = z.enum([
   'VAGAS_ESGOTADAS',
   'JA_INSCRITO',
   'TROCA_INVALIDA',
+  'CHAMADA_ENCERRADA',
+  'HORARIO_OCUPADO',
+  'JA_NA_AULA',
+  'VALOR_INSUFICIENTE',
   'SEM_INTERNET',
   'ERRO_INTERNO',
 ]);

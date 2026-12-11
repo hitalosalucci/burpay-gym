@@ -16,3 +16,4 @@ export * from './frequencia';
 export * from './evolucao';
 export * from './evento';
 export * from './preferencias';
+export * from './equipe';

@@ -14,3 +14,4 @@ export * from './resultado';
 export * from './conquistas';
 export * from './ranking';
 export * from './recordes';
+export * from './equipe';

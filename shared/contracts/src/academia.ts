@@ -94,6 +94,8 @@ export const RegrasAgenda = z.object({
   bloqueioAtrasoDias: z.number().int().min(1),
   /** Meta semanal mínima que o aluno pode escolher. */
   metaMinimaSemanal: z.number().int().min(1).max(7),
+  /** Modo B: horas depois do fim da aula para fazer a chamada; depois, "não confirmadas". */
+  prazoChamadaHoras: z.number().int().min(1).max(24),
 });
 export type RegrasAgenda = z.infer<typeof RegrasAgenda>;
 

@@ -105,7 +105,13 @@ describe('recorrência cancelada', () => {
 const FRAN: Pick<WodDoDia, 'resultado'> = {
   resultado: { tipo: 'tempo', capMin: 12, totalReps: 90, movimentoDeCarga: 'Thruster' },
 };
-const vazio = { capEstourado: false, tempoSeg: null, rounds: null, reps: null, cargaKg: null };
+const vazio: {
+  capEstourado: boolean;
+  tempoSeg: number | null;
+  rounds: number | null;
+  reps: number | null;
+  cargaKg: number | null;
+} = { capEstourado: false, tempoSeg: null, rounds: null, reps: null, cargaKg: null };
 
 describe('resultado do WOD', () => {
   it('formata e lê tempo', () => {
