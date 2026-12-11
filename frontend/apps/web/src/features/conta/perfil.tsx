@@ -21,13 +21,7 @@ const DESCRICAO: Record<PerfilAcademia, string> = {
 /** /conta/perfil: trocar entre os perfis da mesma conta. Cada um abre o seu início. */
 export function TrocarDePerfil() {
   const { academia } = useAcademiaAtual();
-  const sessao = useSessao();
-  const trocar = useTrocarPerfil();
-  const router = useRouter();
-  const rota = useRotaDaAcademia();
-  const { mostrar } = useToast();
-  const s = sessao.data;
-  const perfis = (s?.perfis ?? []) as PerfilAcademia[];
+  const perfis = (useSessao().data?.perfis ?? []) as PerfilAcademia[];
 
   return (
     <TelaInterna>
@@ -46,51 +40,66 @@ export function TrocarDePerfil() {
             Você tem {perfis.length} perfis na {academia.marca.nomeCurto}. Cada um abre o seu
             início.
           </p>
-          <ul
-            className="m-0 flex list-none flex-col gap-2 p-0"
-            aria-label={`Perfis na ${academia.marca.nomeCurto}`}
-          >
-            {perfis.map((p) => {
-              const atual = s?.perfilAtivo === p;
-              return (
-                <li key={p}>
-                  <button
-                    type="button"
-                    aria-current={atual ? 'true' : undefined}
-                    disabled={trocar.isPending}
-                    onClick={() => {
-                      if (atual) return router.push(rota(INICIO_DO_PERFIL[p]));
-                      trocar.mutate(p, {
-                        onSuccess: () => router.replace(rota(INICIO_DO_PERFIL[p])),
-                        onError: (e) => mostrar({ texto: textoDoErro(e), tom: 'erro' }),
-                      });
-                    }}
-                    className={cn(
-                      'flex min-h-16 w-full cursor-pointer items-center gap-3 rounded-ctl border-solid bg-surface px-3.5 text-left font-body text-text',
-                      atual ? 'border-2 border-accent' : 'border border-border',
-                    )}
-                  >
-                    <BrandMark sigla={academia.marca.sigla} className="size-9 text-[15px]" />
-                    <span className="flex flex-1 flex-col">
-                      <span className="font-display text-[20px] leading-tight font-bold uppercase">
-                        {NOME_DO_PERFIL[p]}
-                      </span>
-                      <span className="text-[13px] text-text-muted">{DESCRICAO[p]}</span>
-                    </span>
-                    {atual ? (
-                      <span className="text-[12px] font-semibold tracking-[1px] text-accent-ink">
-                        AQUI
-                      </span>
-                    ) : (
-                      <Avancar tamanho={18} className="text-text-muted" />
-                    )}
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+          <ListaDePerfis />
         </>
       )}
     </TelaInterna>
+  );
+}
+
+/** Perfis da conta: o atual marcado; tocar em outro troca e abre o início dele. */
+export function ListaDePerfis() {
+  const { academia } = useAcademiaAtual();
+  const sessao = useSessao();
+  const trocar = useTrocarPerfil();
+  const router = useRouter();
+  const rota = useRotaDaAcademia();
+  const { mostrar } = useToast();
+  const s = sessao.data;
+  const perfis = (s?.perfis ?? []) as PerfilAcademia[];
+  return (
+    <ul
+      className="m-0 flex list-none flex-col gap-2 p-0"
+      aria-label={`Perfis na ${academia.marca.nomeCurto}`}
+    >
+      {perfis.map((p) => {
+        const atual = s?.perfilAtivo === p;
+        return (
+          <li key={p}>
+            <button
+              type="button"
+              aria-current={atual ? 'true' : undefined}
+              disabled={trocar.isPending}
+              onClick={() => {
+                if (atual) return router.push(rota(INICIO_DO_PERFIL[p]));
+                trocar.mutate(p, {
+                  onSuccess: () => router.replace(rota(INICIO_DO_PERFIL[p])),
+                  onError: (e) => mostrar({ texto: textoDoErro(e), tom: 'erro' }),
+                });
+              }}
+              className={cn(
+                'flex min-h-16 w-full cursor-pointer items-center gap-3 rounded-ctl border-solid bg-surface px-3.5 text-left font-body text-text',
+                atual ? 'border-2 border-accent' : 'border border-border',
+              )}
+            >
+              <BrandMark sigla={academia.marca.sigla} className="size-9 text-[15px]" />
+              <span className="flex flex-1 flex-col">
+                <span className="font-display text-[20px] leading-tight font-bold uppercase">
+                  {NOME_DO_PERFIL[p]}
+                </span>
+                <span className="text-[13px] text-text-muted">{DESCRICAO[p]}</span>
+              </span>
+              {atual ? (
+                <span className="text-[12px] font-semibold tracking-[1px] text-accent-ink">
+                  AQUI
+                </span>
+              ) : (
+                <Avancar tamanho={18} className="text-text-muted" />
+              )}
+            </button>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

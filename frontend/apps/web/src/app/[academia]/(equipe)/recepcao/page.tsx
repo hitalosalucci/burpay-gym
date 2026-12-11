@@ -1,11 +1,5 @@
-import { notFound } from 'next/navigation';
-import { PaginaDeTeste } from '@/componentes/pagina-de-teste';
-import { academiaDoServidor } from '@/data/academias/academias.servidor';
-import { sessaoDoServidor } from '@/data/sessao/sessao.servidor';
+import { HojeDaRecepcaoTela } from '@/features/equipe/recepcao';
 
-export default async function Pagina({ params }: { params: Promise<{ academia: string }> }) {
-  const academia = await academiaDoServidor((await params).academia);
-  if (!academia) notFound();
-  const sessao = await sessaoDoServidor(academia.id);
-  return <PaginaDeTeste grupo="equipe · recepção" academia={academia} sessao={sessao} />;
+export default function PaginaRecepcao() {
+  return <HojeDaRecepcaoTela />;
 }

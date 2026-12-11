@@ -22,6 +22,10 @@ const TEXTOS: Partial<Record<CodigoErro, string>> = {
   VAGAS_ESGOTADAS: 'As vagas acabaram. Escolha outra categoria.',
   JA_INSCRITO: 'Você já está inscrito neste evento.',
   TROCA_INVALIDA: 'Essa troca não está disponível agora. Fale com a recepção.',
+  CHAMADA_ENCERRADA: 'O prazo da chamada acabou. As reservas ficaram como não confirmadas.',
+  HORARIO_OCUPADO: 'Esse horário não está livre. Escolha outro.',
+  JA_NA_AULA: 'Essa pessoa já está na aula.',
+  VALOR_INSUFICIENTE: 'O valor não cobre a mensalidade em aberto. Confira e tente de novo.',
 };
 
 export function textoDoErro(e: unknown, padrao = 'Algo deu errado. Tente de novo.'): string {

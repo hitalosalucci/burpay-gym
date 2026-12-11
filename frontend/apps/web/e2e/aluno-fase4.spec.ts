@@ -6,7 +6,10 @@ import { entrarComo, expect, url } from './apoio';
 async function avancarHoras(page: Page, horas: number) {
   await page.getByRole('button', { name: 'Abrir barra de desenvolvimento' }).click();
   for (let i = 0; i < horas; i++) await page.getByRole('button', { name: '+1 h' }).click();
-  await page.keyboard.press('Escape');
+  await page
+    .getByRole('region', { name: 'Barra de desenvolvimento' })
+    .getByRole('button', { name: 'Fechar' })
+    .click();
 }
 
 test.describe('aluno · fase 4', () => {
