@@ -46,3 +46,13 @@ export function opcoesDoCookieDeAjustes(
     maxAge: 60 * 60 * 24 * 30,
   };
 }
+
+/** A sessão leva as liberações que o dono ajustou no painel, para `pode()` valer na hora. */
+export function sessaoComAjustes<S extends { academiaId: string | null }>(
+  sessao: S | null,
+  valor: string | undefined,
+): S | null {
+  if (!sessao?.academiaId) return sessao;
+  const liberacoes = lerAjustes(valor, sessao.academiaId)?.liberacoes;
+  return liberacoes ? { ...sessao, liberacoes } : sessao;
+}

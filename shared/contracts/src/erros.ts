@@ -27,6 +27,7 @@ export const CodigoErro = z.enum([
   'HORARIO_OCUPADO',
   'JA_NA_AULA',
   'VALOR_INSUFICIENTE',
+  'NOME_EM_USO',
   'SEM_INTERNET',
   'ERRO_INTERNO',
 ]);

@@ -30,6 +30,7 @@ const TEXTOS: Partial<Record<CodigoErro, string>> = {
   HORARIO_OCUPADO: 'Esse horário não está livre. Escolha outro.',
   JA_NA_AULA: 'Essa pessoa já está na aula.',
   VALOR_INSUFICIENTE: 'O valor não cobre a mensalidade em aberto. Confira e tente de novo.',
+  NOME_EM_USO: 'Já existe uma com esse nome. Escolha outro.',
 };
 
 export function textoDoErro(e: unknown, padrao = 'Algo deu errado. Tente de novo.'): string {

@@ -1231,6 +1231,10 @@ export const gestaoMock: GestaoService = {
     invalido(r);
     const { academia } = ctx;
     const rede = redeDa(academia, alunosCalculados(academia));
+    const nome = r.data!.nome.toLocaleLowerCase('pt-BR');
+    if (rede.unidades.some((u) => u.nome.toLocaleLowerCase('pt-BR') === nome)) {
+      throw new FalhaApi('NOME_EM_USO');
+    }
     const nova: Unidade = {
       id: `un-${academia.endereco.slug}-${rede.unidades.length + 1}`,
       nome: r.data!.nome,

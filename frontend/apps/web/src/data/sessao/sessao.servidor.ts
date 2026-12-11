@@ -1,13 +1,17 @@
 import { cache } from 'react';
 import { cookies } from 'next/headers';
 import type { Sessao } from '@burpay/contracts';
+import { NOME_COOKIE_AJUSTES, sessaoComAjustes } from '@/lib/academia/ajustes';
 import { lerSessao, NOME_COOKIE_SESSAO, segredoDaSessao } from '@/lib/sessao/cookie';
+import { fonte, mockPermitido } from '../config';
 import { servicos } from '../servicos';
 
 /** Sessão da requisição atual, lida do cookie no servidor. */
 export const sessaoDoServidor = cache(async (academiaId: string | null): Promise<Sessao | null> => {
-  const valor = (await cookies()).get(NOME_COOKIE_SESSAO)?.value;
-  const cookie = await lerSessao(valor, segredoDaSessao());
+  const potes = await cookies();
+  const cookie = await lerSessao(potes.get(NOME_COOKIE_SESSAO)?.value, segredoDaSessao());
   if (!cookie || cookie.academiaId !== academiaId) return null;
-  return servicos.sessao.montar(cookie);
+  const sessao = await servicos.sessao.montar(cookie);
+  if (fonte.academias !== 'mock' || !mockPermitido()) return sessao;
+  return sessaoComAjustes(sessao, potes.get(NOME_COOKIE_AJUSTES)?.value);
 });

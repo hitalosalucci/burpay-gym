@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { Perfil, type CookieSessao, type ErroApi } from '@burpay/contracts';
 import { fonte, mockPermitido } from '@/data/config';
 import { servicos } from '@/data/servicos';
+import { NOME_COOKIE_AJUSTES, sessaoComAjustes } from '@/lib/academia/ajustes';
 import { idDaContaNova } from '@/data/mock/conta-nova.mock';
 import {
   CODIGO_LOGIN_MOCK,
@@ -73,7 +74,11 @@ const slugDaBusca = (req: NextRequest) => req.nextUrl.searchParams.get('academia
 export async function GET(req: NextRequest) {
   if (!disponivel()) return erro('NAO_ENCONTRADO', 404);
   const cookie = await atual(req, slugDaBusca(req));
-  return NextResponse.json(cookie ? montarSessaoMock(cookie) : null);
+  return NextResponse.json(
+    cookie
+      ? sessaoComAjustes(montarSessaoMock(cookie), req.cookies.get(NOME_COOKIE_AJUSTES)?.value)
+      : null,
+  );
 }
 
 /** Entrar: por celular + código (tela Entrar) ou direto por conta (barra de desenvolvimento). */
