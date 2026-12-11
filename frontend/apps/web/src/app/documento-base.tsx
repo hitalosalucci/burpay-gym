@@ -58,7 +58,11 @@ export function DocumentoBase({
       className={`${barlow.variable} ${barlowCondensed.variable}`}
       suppressHydrationWarning
     >
-      <body>
+      {/*
+        Extensões do navegador (ColorZilla, Grammarly…) escrevem atributos no <body> antes do React.
+        Vale só para os atributos do próprio <body>: os filhos continuam checados.
+      */}
+      <body suppressHydrationWarning>
         {academia ? <ProvedorAcademia academia={academia}>{conteudo}</ProvedorAcademia> : conteudo}
       </body>
     </html>
