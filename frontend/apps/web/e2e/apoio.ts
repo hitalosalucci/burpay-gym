@@ -13,8 +13,12 @@ export const url = {
 /** Entra como uma pessoa de exemplo pela barra de desenvolvimento. */
 export async function entrarComo(page: Page, contaId: string) {
   await page.getByRole('button', { name: 'Abrir barra de desenvolvimento' }).click();
-  await page.locator(`[data-pessoa="${contaId}"]`).click();
-  await page.waitForLoadState('networkidle');
+  // A barra troca a sessão e recarrega. Sem networkidle: o service worker baixa o pré-cache.
+  await Promise.all([
+    page.waitForEvent('framenavigated'),
+    page.locator(`[data-pessoa="${contaId}"]`).click(),
+  ]);
+  await page.waitForLoadState('domcontentloaded');
 }
 
 export async function corPrincipal(page: Page) {

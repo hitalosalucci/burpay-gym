@@ -10,12 +10,14 @@ test.describe('fundação', () => {
     await expect(page).toHaveURL(url.usina('/boas-vindas'));
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'escuro');
     expect(await corPrincipal(page)).toBe('#C8F03C');
-    await expect(page.getByTestId('titulo')).toHaveText('Usina Box');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(/USINA/i);
+    // A abertura segue sozinha para o login.
+    await expect(page).toHaveURL(url.usina('/entrar'));
   });
 
   test('Maré em caminho abre clara, laranja e arredondada', async ({ page }) => {
     await page.goto(url.mare());
-    await expect(page).toHaveURL(url.mare('/boas-vindas'));
+    await expect(page).toHaveURL(/\/mare\/(boas-vindas|entrar)$/);
     const html = page.locator('html');
     await expect(html).toHaveAttribute('data-theme', 'claro');
     await expect(html).toHaveAttribute('data-corners', 'arredondados');
@@ -23,21 +25,21 @@ test.describe('fundação', () => {
   });
 
   test('endereço no modo errado redireciona para o canônico', async ({ page }) => {
-    await page.goto(url.plataforma('/usinabox/boas-vindas'));
-    await expect(page).toHaveURL(url.usina('/boas-vindas'));
-    await page.goto(`http://mare.${new URL(url.plataforma()).host}/boas-vindas`);
-    await expect(page).toHaveURL(url.mare('/boas-vindas'));
+    await page.goto(url.plataforma('/usinabox/entrar'));
+    await expect(page).toHaveURL(url.usina('/entrar'));
+    await page.goto(`http://mare.${new URL(url.plataforma()).host}/entrar`);
+    await expect(page).toHaveURL(url.mare('/entrar'));
     await page.goto(url.plataforma('/c/FORJA'));
-    await expect(page).toHaveURL(url.forja('/boas-vindas'));
+    await expect(page).toHaveURL(/forja\..*\/(boas-vindas|entrar)$/);
   });
 
   test('cada perfil abre o próprio shell e a permissão fecha o que não é dele', async ({
     page,
   }) => {
-    await page.goto(url.usina('/boas-vindas'));
+    await page.goto(url.usina('/entrar'));
     await entrarComo(page, 'us-rafa');
     await expect(page).toHaveURL(url.usina('/'));
-    await expect(page.getByTestId('teste-perfil')).toHaveText('Rafael Nunes · aluno');
+    await expect(page.getByRole('heading', { name: /Boa (tarde|noite|dia), Rafa/ })).toBeVisible();
 
     await page.goto(url.usina('/painel'));
     await expect(page.getByText('Só o dono da Usina libera esta área.')).toBeVisible();
@@ -48,11 +50,11 @@ test.describe('fundação', () => {
   });
 
   test('a sessão é da academia: conta da Maré não abre a Usina', async ({ page }) => {
-    await page.goto(url.mare('/boas-vindas'));
+    await page.goto(url.mare('/entrar'));
     await entrarComo(page, 'am-rafa');
     await expect(page).toHaveURL(url.mare());
     await page.goto(url.usina('/agenda'));
-    await expect(page).toHaveURL(url.usina('/entrar'));
+    await expect(page).toHaveURL(url.usina('/entrar?volta=%2Fagenda'));
   });
 
   test('busca do box e super-admin usam a marca da plataforma', async ({ page }) => {
@@ -60,7 +62,7 @@ test.describe('fundação', () => {
     await expect(page.locator('html')).toHaveAttribute('data-plataforma', '');
     expect(await corPrincipal(page)).toBe('#3D5AFE');
     await page.goto(url.plataforma('/naoexiste'));
-    await expect(page.getByRole('heading', { name: 'Box não encontrado' })).toBeVisible();
+    await expect(page.getByText('Não achamos “naoexiste”.')).toBeVisible();
 
     await page.goto(url.admin('/'));
     await expect(page).toHaveURL(url.admin('/entrar'));
