@@ -9,6 +9,7 @@ export * from './attendees-sheet';
 export * from './avatar';
 export * from './avatar-stack';
 export * from './banner';
+export * from './abertura';
 export * from './brand-mark';
 export * from './button';
 export * from './checkbox';
