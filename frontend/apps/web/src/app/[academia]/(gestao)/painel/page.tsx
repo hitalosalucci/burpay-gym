@@ -1,11 +1,10 @@
-import { notFound } from 'next/navigation';
-import { PaginaDeTeste } from '@/componentes/pagina-de-teste';
-import { academiaDoServidor } from '@/data/academias/academias.servidor';
-import { sessaoDoServidor } from '@/data/sessao/sessao.servidor';
+import { GuardaDePermissao } from '@/componentes/guarda-de-area';
+import { PainelDoDonoTela } from '@/features/gestao/painel';
 
-export default async function Pagina({ params }: { params: Promise<{ academia: string }> }) {
-  const academia = await academiaDoServidor((await params).academia);
-  if (!academia) notFound();
-  const sessao = await sessaoDoServidor(academia.id);
-  return <PaginaDeTeste grupo="gestão" academia={academia} sessao={sessao} />;
+export default async function PaginaPainel({ params }: { params: Promise<{ academia: string }> }) {
+  return (
+    <GuardaDePermissao slug={(await params).academia} permissao="financeiro:ver" nome="Painel">
+      <PainelDoDonoTela />
+    </GuardaDePermissao>
+  );
 }
