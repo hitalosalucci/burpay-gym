@@ -37,7 +37,7 @@ A visão geral, que junta tudo num desenho só, está em [`docs/frontend/ARQUITE
 | [0020](0020-rotas-em-ingles.md) | Rotas do app em inglês | Aceito | frontend e compartilhado |
 | [0021](0021-testes-por-escopo.md) | Testes por escopo no dia a dia, suíte completa nos marcos | Aceito | frontend e compartilhado |
 | [0022](0022-abertura-e-tema-do-aluno.md) | Abertura configurável, boas-vindas e tema escolhido pelo aluno | Aceito | frontend e compartilhado |
-| [0023](0023-abertura-entrada-transicoes-por-academia.md) | Abertura, tela de entrada, transições e carregando com a marca de cada academia | Proposto | frontend e compartilhado |
+| [0023](0023-abertura-entrada-transicoes-por-academia.md) | Abertura, tela de entrada, transições e carregando com a marca de cada academia | Aceito | frontend e compartilhado |
 
 ## Decisões que ficam para a fase do backend
 

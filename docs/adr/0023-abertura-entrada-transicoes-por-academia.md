@@ -1,9 +1,9 @@
 # 0023. Abertura, tela de entrada, transições e carregando com a marca de cada academia
 
-- **Status:** Proposto
+- **Status:** Aceito
 - **Data:** 2026-12-11
 - **Área:** frontend e compartilhado
-- **Decisores:** dono do produto e time Burpay Gym
+- **Decisores:** dono do produto e time Burpay Gym (aceito em 2026-12-11)
 - **Complementa:** [0022](0022-abertura-e-tema-do-aluno.md). Veio do pacote da Box Prata, onde estava numerado como "0020"; aqui foi renumerado e ajustado aos ADRs do repositório.
 
 ## Contexto
